@@ -1,0 +1,69 @@
+
+
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HESAPLAMA VE TAKİP PROGRAMLARI PORTALI</title>
+<style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; }
+    body { margin: 0; padding: 20px; background-color: #eef2f6; color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .portal-container { max-width: 900px; width: 100%; background: #ffffff; border: 1px solid #cfd8e3; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); overflow: hidden; }
+    .header-banner { background-color: #1f4e78; color: #ffffff; padding: 20px 24px; text-align: center; }
+    .header-banner h1 { margin: 0 0 6px 0; font-size: 20px; letter-spacing: 0.5px; }
+    .header-banner p { margin: 0; font-size: 13.5px; color: #dbeafe; }
+    .modules-grid { padding: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+    .module-card { display: block; text-decoration: none; background-color: #f8fafc; border: 1px solid #cbd5e1; border-left: 5px solid #1f4e78; border-radius: 6px; padding: 18px; transition: all 0.2s ease; }
+    .module-card:hover { background-color: #eff6ff; border-color: #93c5fd; border-left-color: #15803d; transform: translateY(-2px); box-shadow: 0 4px 8px rgba(31, 78, 120, 0.12); }
+    .module-badge { display: inline-block; background-color: #1f4e78; color: #ffffff; font-size: 11.5px; font-weight: bold; padding: 3px 8px; border-radius: 4px; margin-bottom: 8px; }
+    .module-card:hover .module-badge { background-color: #15803d; }
+    .module-title { font-size: 15.5px; font-weight: bold; color: #0f172a; margin: 0 0 6px 0; }
+    .module-desc { font-size: 13px; color: #475569; margin: 0; line-height: 1.4; }
+    .footer-info { background-color: #f1f5f9; border-top: 1px solid #cbd5e1; padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #334155; }
+</style>
+</head>
+<body>
+
+<div class="portal-container">
+    <div class="header-banner">
+        <h1>HESAPLAMA VE TAKİP PROGRAMLARI</h1>
+        <p>Lütfen işlem yapmak istediğiniz programı seçiniz</p>
+    </div>
+
+    <div class="modules-grid">
+        <a href="faiz-hesaplama.html" target="_blank" class="module-card">
+            <span class="module-badge">1. MODÜL</span>
+            <h2 class="module-title">FAİZ HESAPLAMA PROGRAMI</h2>
+            <p class="module-desc">Yasal faiz, gecikme zammı, TCMB avans ve reeskont (iskonto) faiz hesaplama modülü</p>
+        </a>
+
+        <a href="taksitli-alacak.html" target="_blank" class="module-card">
+            <span class="module-badge">2. MODÜL</span>
+            <h2 class="module-title">TAKSİTLİ ALACAK TAKİP PROGRAMI</h2>
+            <p class="module-desc">Taksitli ödemeler, dönem bazlı faiz dağılımı ve kalan borç hesaplama tablosu</p>
+        </a>
+
+        <a href="ilama-bagli-borclar.html" target="_blank" class="module-card">
+            <span class="module-badge">3. MODÜL</span>
+            <h2 class="module-title">İLAMA BAĞLI BORÇLAR HESAPLAMA PROGRAMI</h2>
+            <p class="module-desc">Mahkeme ve icra ilamları, serbest meslek makbuzu ve vergi kesintisi hesaplama tablosu</p>
+        </a>
+
+        <a href="serbest-meslek-makbuzu.html" target="_blank" class="module-card">
+            <span class="module-badge">4. MODÜL</span>
+            <h2 class="module-title">SERBEST MESLEK MAKBUZU HESAPLAMA PROGRAMI</h2>
+            <p class="module-desc">Karar ve icra vekalet ücretleri için yasal faiz, KDV, stopaj, tevkifat ve net ödenecek tutar hesabı</p>
+        </a>
+    </div>
+
+    <div class="footer-info">
+        <span><strong>Hazırlayan:</strong> Mikail KORKMAZ (Muhasebe Uzmanı)</span>
+        <span><strong>Versiyon:</strong> 25/11/2026</span>
+    </div>
+</div>
+
+</body>
+</html>
