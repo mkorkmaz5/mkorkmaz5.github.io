@@ -686,7 +686,7 @@
             <div id="rateUpdateDiffList" class="update-diff-list"></div>
         </div>
         <div class="modal-footer">
-            <button type="button" class="btn-save-all" id="btnApplyRemoteUpdate" onclick="applyRemoteRatesAndDownload()"><span>💾</span><span>Güncelle ve Yeni Sürümü İndir (V6)</span></button>
+            <button type="button" class="btn-save-all" id="btnApplyRemoteUpdate" onclick="applyRemoteRatesAndDownload()"><span>💾</span><span>Güncelle ve Yeni Sürümü İndir (V7)</span></button>
             <button type="button" class="btn-ok" onclick="closeRateUpdateModal()">
                 <span>✕</span><span>Şimdi Değil</span>
             </button>
@@ -743,7 +743,7 @@
 </div>
 
 <script id="mainAppScript">
-    var CURRENT_VERSION_NUM = 6;
+    var CURRENT_VERSION_NUM = 7;
     var BASE_FILE_NAME = "Ilama_Bagli_Borclar_Hesaplama_Programi";
     var STORAGE_KEY_SETTINGS = "ilam_settings_v1";
     var STORAGE_KEY_RATES = "ilam_f_rates_v1";
@@ -768,7 +768,7 @@
     ];
 
     /* UZAKTAN GÜNCELLENEBİLİR BİLGİ & DUYURU METNİ */
-    var DUYURU_METNI = ["Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir. Ayrıca içinde bulunulan tarih dışında, çok ileri bir tahih bilgisi de yazarak hesaplama yapabilirsiniz.","Bu Program herhangi bir kurulum gerektirmeden doğrudan internet sağlayıcılar (Chrome, Firefox, .. vb.) tarafından sorunsuz bir şekilde çalışmaktadır. Programın içerisinde bulunan faiz oranları ve diğer hesaplamalarla ilgili oranlar değiştikçe, programı her açtığınızda (internet bağlı ise) güncellemeleri kontrol edilip, oranlarda değişiklik var ise program uyarı penceresini açarak Oran ve Ayarlarda Güncelleme Tespit Edildi uyarısı vermektedir. Sizin tek yapmanız gereken Güncelle ve Yeni Sürümü İndir butonuna basmak olacaktır.","Not: Yeni sürüm indirildikten sonra eski sürümü bilgisayarınızdan silmeyi ve internet sağlayıcınızın geçmişini silmeyi unutmayın.","En güncel versiyon ve yeni programları takip için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."];
+    var DUYURU_METNI = ["Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir. Ayrıca içinde bulunulan tarih dışında, çok ileri bir tarih bilgisi de yazarak hesaplama yapabilirsiniz.","Bu Program herhangi bir kurulum gerektirmeden doğrudan internet sağlayıcılar (Chrome, Firefox, .. vb.) tarafından sorunsuz bir şekilde çalışmaktadır. Programın içerisinde bulunan faiz oranları ve diğer hesaplamalarla ilgili oranlar değiştikçe, programı her açtığınızda (internet bağlı ise) güncellemeleri kontrol edilip, oranlarda değişiklik var ise program uyarı penceresini açarak Oran ve Ayarlarda Güncelleme Tespit Edildi uyarısı vermektedir. Sizin tek yapmanız gereken Güncelle ve Yeni Sürümü İndir butonuna basmak olacaktır.","Not: Yeni sürüm indirildikten sonra eski sürümü bilgisayarınızdan silmeyi ve internet sağlayıcınızın geçmişini silmeyi unutmayın.","En güncel versiyon ve yeni programları takip için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."];
 
     function escapeHtmlSafe(str) {
         return String(str || "")
