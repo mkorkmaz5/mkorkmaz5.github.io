@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>1. MODÜL | FAİZ HESAPLAMA PROGRAMI</title>
+<style>
+    * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background-color: #eef2f6; color: #0f172a; }
+    .module-wrapper { padding: 14px; }
+    .container-f { max-width: 1180px; margin: 0 auto; }
+    .card { background: #ffffff; border: 1px solid #cfd8e3; border-radius: 6px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); overflow: hidden; }
+    .banner { background-color: #1f4e78; color: #ffffff; padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; font-weight: bold; }
+    .btn-hakkinda { background-color: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.45); padding: 4px 12px; border-radius: 4px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+    .btn-hakkinda:hover { background-color: rgba(255,255,255,0.28); }
+
+    .criteria-bar-f { padding: 10px 14px; background-color: #f8fafc; border-bottom: 1px solid #cbd5e1; display: flex; flex-wrap: nowrap; align-items: center; gap: 10px; }
+    .criteria-group { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; min-width: 0; }
+    .criteria-group.tur-group { flex: 0 1 545px; min-width: 360px; }
+    .criteria-group.yontem-group { flex: 1 1 465px; min-width: 340px; }
+    .criteria-group label { font-size: 12.5px; font-weight: bold; color: #1f4e78; white-space: nowrap; }
+    .criteria-group select.sel-tur { width: 100%; background-color: #eff6ff; border-color: #93c5fd; font-size: 12.5px; padding: 7px 26px 7px 8px; }
+    .criteria-group select.sel-yontem { width: 100%; background-color: #fefce8; border-color: #facc15; font-size: 12.5px; padding: 7px 26px 7px 8px; }
+    .criteria-divider { width: 1px; height: 28px; background-color: #cbd5e1; flex-shrink: 0; }
+
+    .form-area { padding: 12px 14px 14px 14px; }
+    .inputs-grid { display: grid; grid-template-columns: 145px 1.2fr 1fr 1fr; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+    .field-col { display: flex; flex-direction: column; gap: 5px; }
+    .field-col label { font-size: 13px; font-weight: bold; color: #2c3e50; }
+
+    input[type="text"], select { width: 100%; padding: 8px 10px; font-size: 15.5px; font-weight: bold; color: #0f172a; background-color: #f8fafc; border: 1px solid #94a3b8; border-radius: 4px; outline: none; -webkit-appearance: none; }
+    select { background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23334155' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 8px center; background-size: 16px; padding-right: 30px; cursor: pointer; }
+    input[type="text"]:focus, select:focus { border-color: #1f4e78; background-color: #ffffff; box-shadow: 0 0 0 2px rgba(31,78,120,0.15); }
+
+    .btn-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+    button { border: none; border-radius: 4px; font-weight: bold; cursor: pointer; transition: opacity 0.15s; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+    button:hover { opacity: 0.92; }
+    .btn-add { background-color: #2e7d32; color: #fff; font-size: 13px; padding: 9px 15px; }
+    .btn-upd { background-color: #d97706; color: #fff; font-size: 13px; padding: 9px 14px; }
+    .btn-del { background-color: #b91c1c; color: #fff; font-size: 13px; padding: 9px 14px; }
+    .btn-clear { background-color: #64748b; color: #fff; font-size: 13px; padding: 9px 15px; }
+    .btn-rapor { background-color: #1f4e78; color: #fff; font-size: 13px; padding: 9px 16px; }
+
+    .table-card { background-color: #f1f7fd; border: 1px solid #93c5fd; border-radius: 6px; margin-bottom: 12px; max-height: 310px; overflow: auto; -webkit-overflow-scrolling: touch; }
+    table.data-table { width: 100%; min-width: 780px; border-collapse: collapse; }
+    table.data-table thead th { position: sticky; top: 0; background-color: #1f4e78; color: #fff; font-size: 13px; font-weight: bold; padding: 10px 8px; text-align: center; border-right: 1px solid #2d6291; z-index: 2; }
+    table.data-table tbody tr { cursor: pointer; border-bottom: 1px solid #d7e6f5; }
+    table.data-table tbody tr:nth-child(odd) { background-color: #f1f7fd; }
+    table.data-table tbody tr:nth-child(even) { background-color: #e3effb; }
+    table.data-table tbody tr:hover { background-color: #d0e5fa; }
+    table.data-table tbody tr.selected { background-color: #bfdbfe !important; outline: 2px solid #1f4e78; }
+    table.data-table tbody tr.row-sum { cursor: default; background-color: #dbeafe !important; color: #1e40af; border-top: 2px solid #93c5fd; }
+    table.data-table tbody td { padding: 9px 8px; font-size: 15px; font-weight: bold; text-align: center; }
+    table.data-table tbody td.right { text-align: right; padding-right: 10px; }
+
+    .panel-box { background: #fff; border: 1px solid #cfd8e3; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 12px; }
+    .panel-title { background-color: #334155; color: #fff; padding: 8px 14px; font-size: 13px; font-weight: bold; }
+    .result-table { width: 100%; border-collapse: collapse; }
+    .result-table tr { border-bottom: 1px solid #d7e6f5; }
+    .result-table tr:nth-child(odd) { background-color: #f8fafc; }
+    .result-table tr:nth-child(even) { background-color: #f1f7fd; }
+    .result-table td { padding: 12px 16px; font-size: 14.5px; }
+    .result-table td.lbl { font-weight: bold; color: #1e293b; width: 72%; }
+    .result-table td.val { text-align: right; font-weight: bold; font-size: 15.5px; color: #0f172a; width: 28%; }
+    .result-table tr.row-total-faiz td { background-color: #eff6ff; color: #1e40af; border-top: 2px solid #93c5fd; }
+    .result-table tr.row-grand-total td { background-color: #ecfdf5; color: #15803d; font-size: 15.5px; border-top: 2px solid #86efac; }
+
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.55); z-index: 10500; align-items: center; justify-content: center; padding: 16px; overflow: auto; }
+    .modal-dialog { background: #fff; width: 100%; max-width: 600px; border-radius: 8px; border: 1px solid #cbd5e1; box-shadow: 0 12px 30px rgba(0,0,0,0.25); overflow: hidden; }
+    .modal-header { background-color: #991b1b; color: #fff; padding: 12px 18px; font-size: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
+    .modal-header.navy { background-color: #1f4e78; }
+    .modal-body { padding: 18px 20px; font-size: 14px; line-height: 1.55; color: #1e293b; max-height: 78vh; overflow-y: auto; }
+    .about-text-block p { margin: 0 0 10px 0; }
+    .about-text-block p:last-child { margin-bottom: 0; }
+    .about-note-line { padding: 8px 11px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 5px; color: #92400e; font-size: 13px; font-weight: bold; margin: 10px 0; }
+    .about-info-box { margin-top: 14px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
+    .about-info-box table { width: 100%; border-collapse: collapse; }
+    .about-info-box td { padding: 4px 2px; font-size: 13.5px; font-weight: bold; color: #0f172a; vertical-align: top; }
+    .about-info-box a { color: #1f4e78; text-decoration: none; border-bottom: 1px dashed #64748b; }
+    .about-footer-row, .modal-footer { padding: 12px 20px; background-color: #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid #e2e8f0; }
+    .modal-footer { justify-content: flex-end; }
+    .about-author-text { font-size: 13px; font-style: italic; color: #334155; }
+    .btn-ok { background-color: #1f4e78; color: #fff; padding: 8px 20px; font-size: 13.5px; }
+
+    #printModal { display: none; position: fixed; inset: 0; background: #f4f4f4; z-index: 9999; overflow: auto; padding: 15px; -webkit-overflow-scrolling: touch; }
+    .print-toolbar { max-width: 210mm; margin: 0 auto 15px auto; background: #1f4e78; color: #fff; padding: 10px 15px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; }
+    .print-toolbar button { background: #fff; color: #1f4e78; padding: 8px 16px; font-size: 13px; margin-left: 6px; }
+    .a4-page { background: #fff; width: 210mm; min-height: 270mm; margin: 0 auto; padding: 12mm; box-shadow: 0 0 10px rgba(0,0,0,0.15); color: #000; }
+    .a4-page table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    .a4-page th, .a4-page td { border: 1px solid #444; padding: 4px 5px; font-size: 10px; word-wrap: break-word; }
+    .a4-title { background-color: #d9d9d9; font-size: 14px !important; font-weight: bold; text-align: center; padding: 7px !important; }
+    .a4-sub { background-color: #e9e9e9; font-weight: bold; text-align: center; font-size: 10.5px !important; }
+    .a4-th th { background-color: #d9d9d9; font-weight: bold; text-align: center; font-size: 9px !important; padding: 5px 3px !important; }
+    .a4-total td { background-color: #e9e9e9; font-weight: bold; }
+    .signature-box { margin-top: 24px; width: 100%; }
+    .signature-box table, .signature-box td { border: none !important; font-size: 11px !important; padding: 4px !important; }
+    .center { text-align: center; } .right { text-align: right; } .left { text-align: left; }
+
+    @media (max-width: 1100px) {
+        .criteria-bar-f { flex-wrap: wrap; }
+        .criteria-group, .criteria-group.tur-group, .criteria-group.yontem-group { flex: 1 1 100%; min-width: 0; }
+        .criteria-divider { display: none; }
+    }
+    @media (max-width: 820px) {
+        .inputs-grid { grid-template-columns: 1fr; }
+        .btn-row { flex-direction: column; align-items: stretch; }
+        .btn-row button { width: 100%; }
+    }
+    @media print {
+        body.printing-modal > *:not(#printModal) { display: none !important; }
+        body.printing-modal #printModal { position: static !important; padding: 0 !important; background: #fff !important; display: block !important; }
+        body.printing-modal .print-toolbar { display: none !important; }
+        body.printing-modal .a4-page { box-shadow: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+    }
+</style>
+</head>
+<body>
+
+<div class="module-wrapper">
+    <div class="container-f">
+        <div class="card">
+            <div class="banner">
+                <span>FAİZ HESAPLAMA PROGRAMI &nbsp;|&nbsp; FAİZ HESAPLAMA KRİTERİ VE VERİ GİRİŞİ</span>
+                <button type="button" class="btn-hakkinda" onclick="openAboutModal()">Bilgi &amp; Duyurular</button>
+            </div>
+
+            <div class="criteria-bar-f">
+                <div class="criteria-group tur-group">
+                    <label for="f_selFaizTuru">Faiz Hesaplama Türü:</label>
+                    <select id="f_selFaizTuru" class="sel-tur" onchange="f_recalculate()">
+                        <option value="yasal" selected>1- Yasal / Kanuni / Adi Faiz Oranı (3095 s.K)</option>
+                        <option value="gecikme">2- Gecikme Zammı / Gecikme Faizi / Pişmanlık Zammı (6183 s.K. m. 51/VUK)</option>
+                        <option value="tecil">3- Tecil Faizi (GİB)</option>
+                        <option value="avans">4- Merkez Bankası Avans Faiz Oranı</option>
+                        <option value="reeskont">5- Reeskont (İskontolu) Faiz Oranı</option>
+                    </select>
+                </div>
+                <div class="criteria-divider"></div>
+                <div class="criteria-group yontem-group">
+                    <label for="f_selYontem">Faiz Hesaplama Yöntemi:</label>
+                    <select id="f_selYontem" class="sel-yontem" onchange="f_recalculate()">
+                        <option value="once_faiz" selected>Önce Faiz Sonra Anapara Tahsilatı Yap (TBK m. 100)</option>
+                        <option value="birlikte">Anapara + Faiz Tahsilatını Birlikte Hesapla</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-area">
+                <div class="inputs-grid">
+                    <div class="field-col">
+                        <label for="f_selYilHesabi">Yıl Gün Hesabı:</label>
+                        <select id="f_selYilHesabi" onchange="f_recalculate()">
+                            <option value="360" selected>360 Gün</option>
+                            <option value="365">365 Gün</option>
+                        </select>
+                    </div>
+                    <div class="field-col">
+                        <label for="f_entTutar">Alacak Tutarı (TL):</label>
+                        <input type="text" id="f_entTutar" inputmode="decimal" placeholder="0,00" autocomplete="off"
+                               oninput="f_onAmountInput('f_entTutar')"
+                               onblur="f_onAmountBlur('f_entTutar')"
+                               onkeydown="if(event.key==='Enter'){if(f_onAmountBlur('f_entTutar')) f_addItem();}">
+                    </div>
+                    <div class="field-col">
+                        <label for="f_entBasTar">Faiz Başlangıç Tarihi:</label>
+                        <input type="text" id="f_entBasTar" placeholder="GG/AA/YYYY" autocomplete="off"
+                               onfocus="f_formatAmountOnFocus()"
+                               oninput="f_onDateInput('f_entBasTar')"
+                               onblur="f_onDateBlur('f_entBasTar')"
+                               onkeydown="if(event.key==='Enter'){if(f_onDateBlur('f_entBasTar')) f_addItem();}">
+                    </div>
+                    <div class="field-col">
+                        <label for="f_entBitTar">Tahsilat Tarihi:</label>
+                        <input type="text" id="f_entBitTar" placeholder="GG/AA/YYYY" autocomplete="off"
+                               oninput="f_onDateInput('f_entBitTar')"
+                               onblur="f_onDateBlur('f_entBitTar')"
+                               onkeydown="if(event.key==='Enter'){if(f_onDateBlur('f_entBitTar')) f_addItem();}">
+                    </div>
+                </div>
+
+                <div class="btn-row">
+                    <button type="button" class="btn-add" onclick="f_addItem()"><span>&#10133;</span><span>Hesapla / Ekle</span></button>
+                    <button type="button" class="btn-upd" onclick="f_updateSelected()"><span>&#9998;</span><span>Kaydı Düzelt</span></button>
+                    <button type="button" class="btn-del" onclick="f_deleteSelected()"><span>&#128465;</span><span>Seçili Satırı Sil</span></button>
+                    <button type="button" class="btn-clear" onclick="f_clearAll()"><span>&#8634;</span><span>Temizle</span></button>
+                    <button type="button" class="btn-rapor" onclick="f_openReportPreview()"><span>&#128424;</span><span>Rapor Al / Yazdır</span></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-card">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th style="width:6%;">Sıra</th>
+                        <th>Alacak Tutarı</th>
+                        <th>Faiz Başlangıç Tarihi</th>
+                        <th>Tahsilat Tarihi</th>
+                        <th>Toplam Gün</th>
+                        <th>Anapara Tutarı</th>
+                        <th>Faiz Tutarı</th>
+                        <th>Toplam Tutar</th>
+                    </tr>
+                </thead>
+                <tbody id="f_tableBody"></tbody>
+            </table>
+        </div>
+
+        <div class="panel-box">
+            <div class="panel-title" id="f_detailTitle">HESAPLAMADA GEÇEN GÜN VE FAİZ ORANLARINA GÖRE TOPLAM DAĞILIM (1- YASAL / KANUNİ / ADİ FAİZ ORANI (3095 S.K) | 360 GÜN ESASI)</div>
+            <table class="result-table">
+                <tbody id="f_detailBody">
+                    <tr>
+                        <td class="lbl" style="color:#64748b; font-weight:normal;">Henüz hesaplama kaydı eklenmedi.</td>
+                        <td class="val">0,00 TL</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- BİLGİ & DUYURULAR MODALI -->
+<div id="aboutModal" class="modal-overlay" onclick="if(event.target===this) closeAboutModal()">
+    <div class="modal-dialog">
+        <div class="modal-header navy"><span id="aboutModalTitle"></span><span style="cursor:pointer; font-size:20px;" onclick="closeAboutModal()">&times;</span></div>
+        <div class="modal-body" id="aboutModalBody"></div>
+        <div class="about-footer-row" id="aboutModalFooter"></div>
+    </div>
+</div>
+
+<!-- UYARI MODALI -->
+<div id="customAlertModal" class="modal-overlay" onclick="if(event.target===this) closeCustomAlert()">
+    <div class="modal-dialog">
+        <div class="modal-header"><span id="customAlertTitle">UYARI / BİLGİLENDİRME</span><span style="cursor:pointer; font-size:20px;" onclick="closeCustomAlert()">&times;</span></div>
+        <div class="modal-body"><div id="customAlertMessage"></div></div>
+        <div class="modal-footer"><button type="button" class="btn-ok" id="customAlertOkBtn" onclick="closeCustomAlert()"><span>&#10004;</span><span>Tamam</span></button></div>
+    </div>
+</div>
+
+<!-- A4 BASKI ÖNİZLEME MODALI -->
+<div id="printModal">
+    <div class="print-toolbar">
+        <span><strong>Baskı Önizleme:</strong> Yazdırmak veya PDF olarak kaydetmek için sağdaki butona tıklayınız.</span>
+        <div>
+            <button type="button" onclick="triggerModalPrint()"><span>&#128424;</span><span>Yazdır / PDF Kaydet</span></button>
+            <button type="button" onclick="closeReportPreview()" style="background:#e2e8f0; color:#0f172a;"><span>&#10005;</span><span>Kapat</span></button>
+        </div>
+    </div>
+    <div class="a4-page" id="a4Content"></div>
+</div>
+
+<script id="mainAppScript">
+    var STORAGE_KEY_RATES = "faiz_mod1_rates_web";
+    var STORAGE_KEY_DUYURU = "faiz_mod1_duyuru_web";
+    var REMOTE_RATES_URL = "./faiz_oranlari.json";
+
+    var _0xa81f = [
+        "BİLGİ & DUYURULAR","Email Adresi","mkorkmaz5@gmail.com","Kullanıcı Adı","@HesaplamaTabloları",
+        "YouTube URL adresi","www.youtube.com/@HesaplamaTabloları","https://",
+        "Hazırlayan : Mikail KORKMAZ (Muhasebe Uzmanı)","Tamam"
+    ];
+
+    var DUYURU_METNI = [
+        "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
+        "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları üzerinden sorunsuz çalışmaktadır. Faiz oranları ve duyurular merkezi olarak otomatik güncellenir.",
+        "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
+    ];
+
+    var DEFAULT_F_RATES = {
+        yasal: [
+            {start:"01.01.1900",end:"18.12.1984",rate:5,aylik:0.42},{start:"19.12.1984",end:"31.12.1997",rate:30,aylik:2.5},{start:"01.01.1998",end:"31.12.1999",rate:50,aylik:4.17},
+            {start:"01.07.2003",end:"31.12.2003",rate:50,aylik:4.17},{start:"01.01.2000",end:"30.06.2002",rate:60,aylik:5},{start:"01.07.2002",end:"30.06.2003",rate:55,aylik:4.58},
+            {start:"01.01.2004",end:"30.06.2004",rate:43,aylik:3.58},{start:"01.07.2004",end:"30.04.2005",rate:38,aylik:3.17},{start:"01.05.2005",end:"31.12.2005",rate:12,aylik:1},
+            {start:"01.01.2006",end:"31.05.2024",rate:9,aylik:0.75},{start:"01.06.2024",end:"30.07.2026",rate:24,aylik:2},{start:"31.07.2026",end:"31.12.2099",rate:31,aylik:2.58}
+        ],
+        gecikme: [
+            {start:"01.01.1900",end:"28.03.2001",rate:120,aylik:10},{start:"29.03.2001",end:"30.01.2002",rate:120,aylik:10},{start:"31.01.2002",end:"11.11.2003",rate:84,aylik:7},
+            {start:"12.11.2003",end:"01.03.2005",rate:48,aylik:4},{start:"02.03.2005",end:"20.04.2006",rate:36,aylik:3},{start:"21.04.2006",end:"18.11.2009",rate:30,aylik:2.5},
+            {start:"01.07.2019",end:"01.10.2019",rate:30,aylik:2.5},{start:"21.07.2022",end:"13.11.2023",rate:30,aylik:2.5},{start:"19.11.2009",end:"18.10.2010",rate:23.4,aylik:1.95},
+            {start:"19.10.2010",end:"04.09.2018",rate:16.8,aylik:1.4},{start:"05.09.2018",end:"30.06.2019",rate:24,aylik:2},{start:"02.10.2019",end:"29.12.2019",rate:24,aylik:2},
+            {start:"30.12.2019",end:"20.07.2022",rate:19.2,aylik:1.6},{start:"14.11.2023",end:"20.05.2024",rate:42,aylik:3.5},{start:"21.05.2024",end:"12.11.2025",rate:54,aylik:4.5},
+            {start:"13.11.2025",end:"31.12.2099",rate:44.4,aylik:3.7}
+        ],
+        tecil: [
+            {start:"01.01.2019",end:"24.10.2019",rate:22,aylik:1.83},{start:"25.10.2019",end:"29.12.2019",rate:19,aylik:1.58},{start:"30.12.2019",end:"20.07.2022",rate:15,aylik:1.25},
+            {start:"21.07.2022",end:"13.11.2023",rate:24,aylik:2},{start:"14.11.2023",end:"20.05.2024",rate:36,aylik:3},{start:"21.05.2024",end:"12.11.2025",rate:48,aylik:4},
+            {start:"13.11.2025",end:"31.12.2099",rate:39,aylik:3.25}
+        ],
+        avans: [
+            {start:"01.01.1900",end:"30.12.2021",rate:15.75,aylik:1.31},{start:"31.12.2021",end:"30.12.2022",rate:15.75,aylik:1.31},{start:"31.12.2022",end:"23.06.2023",rate:10.75,aylik:0.9},
+            {start:"24.06.2023",end:"31.08.2023",rate:16.75,aylik:1.4},{start:"01.09.2023",end:"27.09.2023",rate:26.75,aylik:2.23},{start:"28.09.2023",end:"31.10.2023",rate:31.75,aylik:2.65},
+            {start:"01.11.2023",end:"30.11.2023",rate:36.75,aylik:3.06},{start:"01.12.2023",end:"22.12.2023",rate:41.75,aylik:3.48},{start:"23.12.2023",end:"31.03.2024",rate:44.25,aylik:3.69},
+            {start:"08.03.2025",end:"16.09.2025",rate:44.25,aylik:3.69},{start:"01.04.2024",end:"27.12.2024",rate:51.75,aylik:4.31},{start:"28.12.2024",end:"07.03.2025",rate:49.25,aylik:4.1},
+            {start:"17.09.2025",end:"19.12.2025",rate:42.25,aylik:3.52},{start:"20.12.2025",end:"31.12.2099",rate:39.75,aylik:3.31}
+        ],
+        reeskont: [
+            {start:"01.01.1900",end:"30.12.2021",rate:14.75,aylik:1.23},{start:"31.12.2021",end:"30.12.2022",rate:14.75,aylik:1.23},{start:"31.12.2022",end:"23.06.2023",rate:9.75,aylik:0.81},
+            {start:"24.06.2023",end:"31.08.2023",rate:15.75,aylik:1.31},{start:"01.09.2023",end:"27.09.2023",rate:25.75,aylik:2.15},{start:"28.09.2023",end:"31.10.2023",rate:30.75,aylik:2.56},
+            {start:"01.11.2023",end:"30.11.2023",rate:35.75,aylik:2.98},{start:"01.12.2023",end:"22.12.2023",rate:40.75,aylik:3.4},{start:"23.12.2023",end:"31.03.2024",rate:43.25,aylik:3.6},
+            {start:"08.03.2025",end:"16.09.2025",rate:43.25,aylik:3.6},{start:"01.04.2024",end:"27.12.2024",rate:50.75,aylik:4.23},{start:"28.12.2024",end:"07.03.2025",rate:48.25,aylik:4.02},
+            {start:"17.09.2025",end:"19.12.2025",rate:41.25,aylik:3.44},{start:"20.12.2025",end:"31.12.2099",rate:38.75,aylik:3.23}
+        ]
+    };
+
+    var RATE_KEYS = ["yasal","gecikme","tecil","avans","reeskont"];
+    var F_TUR_LABELS = {
+        yasal: "1- YASAL / KANUNİ / ADİ FAİZ ORANI (3095 S.K)",
+        gecikme: "2- GECİKME ZAMMI / GECİKME FAİZİ / PİŞMANLIK ZAMMI (6183 S.K. M. 51/VUK)",
+        tecil: "3- TECİL FAİZİ (GİB)",
+        avans: "4- MERKEZ BANKASI AVANS FAİZ ORANI",
+        reeskont: "5- REESKONT (İSKONTOLU) FAİZ ORANI"
+    };
+    var F_YONTEM_LABELS = {
+        once_faiz: "Önce Faiz Sonra Anapara Tahsilatı Yap (TBK m. 100)",
+        birlikte: "Anapara + Faiz Tahsilatını Birlikte Hesapla"
+    };
+
+    function escapeHtmlSafe(str) { return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function round2(num) { return Math.round((num + 1e-12) * 100) / 100; }
+    function fmtTr(val) { return val.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtRate(val) { var isInt = Math.abs(val - Math.round(val)) < 1e-9; return "%" + val.toLocaleString("tr-TR", { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 }); }
+    function fillMissingMonthlyRates(obj) { for (var k=0;k<RATE_KEYS.length;k++){ var l=obj[RATE_KEYS[k]]; if(!Array.isArray(l)) continue; for(var i=0;i<l.length;i++){ if((l[i].aylik===undefined||l[i].aylik===null||l[i].aylik==="")&&typeof l[i].rate==="number") l[i].aylik=round2(l[i].rate/12); } } return obj; }
+    function hasAllRequiredRates(obj) { if (!obj || typeof obj !== "object") return false; for (var k=0;k<RATE_KEYS.length;k++){ if (!Array.isArray(obj[RATE_KEYS[k]])) return false; } return true; }
+    function normalizeDuyuru(val) { if (!val) return null; if (Array.isArray(val)) { var a = val.map(function(x){return String(x||"").trim();}).filter(Boolean); return a.length ? a : null; } if (typeof val === "string" && val.trim()) { var b = val.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean); return b.length ? b : null; } return null; }
+
+    var F_RATES = fillMissingMonthlyRates(JSON.parse(JSON.stringify(DEFAULT_F_RATES)));
+    var f_items = [], f_selectedIndex = null, f_lastCalcData = null;
+
+    function loadSavedState() {
+        try {
+            var r = localStorage.getItem(STORAGE_KEY_RATES);
+            if (r) { var pr = JSON.parse(r); if (hasAllRequiredRates(pr)) F_RATES = fillMissingMonthlyRates(pr); }
+            var d = localStorage.getItem(STORAGE_KEY_DUYURU);
+            if (d) { var pd = JSON.parse(d); if (Array.isArray(pd) && pd.length) DUYURU_METNI = pd; }
+        } catch (e) {}
+    }
+
+    function buildDuyuruHtml(linesArr) {
+        var list = Array.isArray(linesArr) ? linesArr : [String(linesArr || "")];
+        var html = "<div class='about-text-block'>";
+        for (var i = 0; i < list.length; i++) {
+            var line = String(list[i] || "").trim();
+            if (!line) continue;
+            html += /^Not\s*:/i.test(line) ? "<div class='about-note-line'>" + escapeHtmlSafe(line) + "</div>" : "<p>" + escapeHtmlSafe(line) + "</p>";
+        }
+        return html + "</div>";
+    }
+    function renderProtectedAbout() {
+        document.getElementById("aboutModalTitle").innerText = _0xa81f[0];
+        document.getElementById("aboutModalBody").innerHTML =
+            buildDuyuruHtml(DUYURU_METNI) +
+            "<div class='about-info-box'><table>" +
+            "<tr><td style='width:155px;'>" + _0xa81f[1] + "</td><td style='width:12px;'>:</td><td><a href='mailto:" + _0xa81f[2] + "'>" + _0xa81f[2] + "</a></td></tr>" +
+            "<tr><td>" + _0xa81f[3] + "</td><td>:</td><td>" + _0xa81f[4] + "</td></tr>" +
+            "<tr><td>" + _0xa81f[5] + "</td><td>:</td><td><a href='" + _0xa81f[7] + _0xa81f[6] + "' target='_blank' rel='noopener noreferrer'>" + _0xa81f[6] + "</a></td></tr>" +
+            "</table></div>";
+        document.getElementById("aboutModalFooter").innerHTML =
+            "<span class='about-author-text'>" + _0xa81f[8] + "</span>" +
+            "<button type='button' class='btn-ok' onclick='closeAboutModal()'><span>&#10004;</span><span>" + _0xa81f[9] + "</span></button>";
+    }
+    function openAboutModal() { renderProtectedAbout(); document.getElementById("aboutModal").style.display = "flex"; checkRemoteRates(true); }
+    function closeAboutModal() { document.getElementById("aboutModal").style.display = "none"; }
+
+    function showCustomAlert(title, message) {
+        document.getElementById("customAlertTitle").innerText = title;
+        document.getElementById("customAlertMessage").innerText = message;
+        document.getElementById("customAlertModal").style.display = "flex";
+        setTimeout(function() { document.getElementById("customAlertOkBtn").focus(); }, 30);
+    }
+    function closeCustomAlert() { document.getElementById("customAlertModal").style.display = "none"; }
+    function triggerModalPrint() { document.body.classList.add("printing-modal"); window.print(); setTimeout(function() { document.body.classList.remove("printing-modal"); }, 500); }
+    function closeReportPreview() { document.getElementById("printModal").style.display = "none"; document.body.classList.remove("printing-modal"); }
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeCustomAlert(); closeAboutModal(); closeReportPreview(); } });
+
+    function validateAmountCharsAndValue(str) {
+        if (str === null || str === undefined) return { status: "empty", value: NaN };
+        var clean = String(str).trim();
+        if (!clean) return { status: "empty", value: NaN };
+        if (!/^[0-9.,]+$/.test(clean)) return { status: "invalid_char", value: NaN, reason: "Yalnızca rakam, nokta (.) ve virgül (,) girilebilir." };
+        var cc = (clean.match(/,/g) || []).length;
+        if (cc > 1) return { status: "invalid_format", value: NaN, reason: "Birden fazla virgül (,) kullanılamaz." };
+        var norm = clean;
+        if (cc === 1) {
+            var p = clean.split(",");
+            if (!p[0] || !/^\d[\d.]*$/.test(p[0]) || !/^\d*$/.test(p[1])) return { status: "invalid_format", value: NaN, reason: "Geçerli bir tutar giriniz (Örn: 25.000,00)." };
+            norm = p[0].replace(/\./g, "") + (p[1] ? "." + p[1] : "");
+        } else {
+            if (!/^\d[\d.]*$/.test(clean)) return { status: "invalid_format", value: NaN, reason: "Geçerli bir tutar giriniz (Örn: 25.000,00)." };
+            norm = clean.replace(/\./g, "");
+        }
+        var num = parseFloat(norm);
+        return isNaN(num) ? { status: "invalid_format", value: NaN, reason: "Geçerli bir tutar giriniz." } : { status: "ok", value: num };
+    }
+    function validateDateStrict(dateStr) {
+        if (!dateStr || !dateStr.trim()) return { valid: false, dt: null, reason: "Tarih alanı boş bırakılamaz." };
+        var s = dateStr.trim();
+        if (!/^[0-9./]+$/.test(s)) return { valid: false, dt: null, reason: "Tarih alanına yalnızca rakam ve (/) veya (.) işareti girilebilir." };
+        var d, mo, y;
+        if (/^\d{8}$/.test(s)) { d = parseInt(s.slice(0,2),10); mo = parseInt(s.slice(2,4),10); y = parseInt(s.slice(4,8),10); }
+        else {
+            var m = s.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
+            if (!m) return { valid: false, dt: null, reason: "Tarih formatı GG/AA/YYYY olmalıdır (Örn: 01/01/2006 veya 01012006)." };
+            d = parseInt(m[1],10); mo = parseInt(m[2],10); y = parseInt(m[3],10);
+        }
+        var dt = new Date(y, mo - 1, d);
+        if (dt.getFullYear() !== y || dt.getMonth() !== mo - 1 || dt.getDate() !== d) return { valid: false, dt: null, reason: "Geçersiz takvim tarihi girdiniz." };
+        return { valid: true, dt: { d: d, m: mo, y: y, dateObj: dt }, reason: "" };
+    }
+    function parseDate(s) { var r = validateDateStrict(s); return r.valid ? r.dt : null; }
+    function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+    function fmtDateObj(dt) { return dt ? pad2(dt.d) + "/" + pad2(dt.m) + "/" + dt.y : ""; }
+    function addOneDay(dt) { var n = new Date(dt.y, dt.m - 1, dt.d + 1); return { d: n.getDate(), m: n.getMonth() + 1, y: n.getFullYear(), dateObj: n }; }
+    function days360(a, b) { return (b.y - a.y) * 360 + (b.m - a.m) * 30 + (b.d - a.d); }
+    function daysActual(a, b) { return Math.round((Date.UTC(b.y, b.m - 1, b.d) - Date.UTC(a.y, a.m - 1, a.d)) / 86400000); }
+    function daysByBasis(a, b, basis) { return basis === 365 ? daysActual(a, b) : days360(a, b); }
+    function minDate(a, b) { return a.dateObj <= b.dateObj ? a : b; }
+    function maxDate(a, b) { return a.dateObj >= b.dateObj ? a : b; }
+
+    function f_onAmountInput(id) {
+        var inp = document.getElementById(id), chk = validateAmountCharsAndValue(inp.value);
+        if (chk.status === "invalid_char") { inp.value = ""; showCustomAlert("GEÇERSİZ KARAKTER GİRİŞİ", chk.reason); }
+    }
+    function f_onAmountBlur(id) {
+        var inp = document.getElementById(id), chk = validateAmountCharsAndValue(inp.value);
+        if (chk.status === "empty") return true;
+        if (chk.status !== "ok") { inp.value = ""; showCustomAlert("GEÇERSİZ TUTAR", chk.reason); return false; }
+        inp.value = fmtTr(chk.value); return true;
+    }
+    function f_formatAmountOnFocus() {
+        var inp = document.getElementById("f_entTutar");
+        if (inp.value.trim()) f_onAmountBlur("f_entTutar");
+    }
+    function f_onDateInput(id) {
+        var inp = document.getElementById(id), v = inp.value.trim();
+        if (!v) return;
+        if (!/^[0-9./]+$/.test(v)) { inp.value = ""; showCustomAlert("GEÇERSİZ TARİH GİRİŞİ", "Yalnızca rakam ve (/) veya (.) işareti girilebilir."); return; }
+        if (v.indexOf(".") !== -1) { inp.value = v.replace(/\./g, "/"); v = inp.value; }
+        if (/^\d{8}$/.test(v)) { var r = validateDateStrict(v); if (r.valid) inp.value = fmtDateObj(r.dt); }
+    }
+    function f_onDateBlur(id) {
+        var inp = document.getElementById(id);
+        if (!inp.value.trim()) return true;
+        var r = validateDateStrict(inp.value);
+        if (!r.valid) { inp.value = ""; showCustomAlert("GEÇERSİZ TARİH", r.reason); return false; }
+        inp.value = fmtDateObj(r.dt); return true;
+    }
+
+    function f_getRateSegments(startDt, endDt, tur, gunEsasi) {
+        var brackets = (F_RATES[tur] || F_RATES.yasal).slice();
+        brackets.sort(function(a, b) {
+            var da = parseDate(a.start), db = parseDate(b.start);
+            return (da ? da.dateObj.getTime() : 0) - (db ? db.dateObj.getTime() : 0);
+        });
+        var segs = [];
+        if (!startDt || !endDt || endDt.dateObj <= startDt.dateObj) return segs;
+        for (var i = 0; i < brackets.length; i++) {
+            var b = brackets[i], bStart = parseDate(b.start), bEndObj = parseDate(b.end);
+            if (!bStart || !bEndObj) continue;
+            var effStart = maxDate(startDt, bStart), effEnd = minDate(endDt, addOneDay(bEndObj));
+            var gun = Math.max(0, daysByBasis(effStart, effEnd, gunEsasi));
+            if (gun > 0) {
+                var aylikVal = (b.aylik !== undefined && b.aylik !== null) ? b.aylik : round2(b.rate / 12);
+                segs.push({ rate: b.rate, aylik: aylikVal, gun: gun, factor: gun * (b.rate / 100) / gunEsasi, effStart: effStart, effEnd: effEnd });
+            }
+        }
+        return segs;
+    }
+
+    function f_readInputs() {
+        var amtCheck = validateAmountCharsAndValue(document.getElementById("f_entTutar").value.trim());
+        if (amtCheck.status !== "ok" || amtCheck.value <= 0) {
+            document.getElementById("f_entTutar").value = "";
+            showCustomAlert("GEÇERSİZ ALACAK TUTARI", amtCheck.reason || "Lütfen 0'dan büyük geçerli bir alacak tutarı giriniz.");
+            return null;
+        }
+        var basCheck = validateDateStrict(document.getElementById("f_entBasTar").value.trim());
+        if (!basCheck.valid) { document.getElementById("f_entBasTar").value = ""; showCustomAlert("GEÇERSİZ BAŞLANGIÇ TARİHİ", basCheck.reason); return null; }
+        var bitCheck = validateDateStrict(document.getElementById("f_entBitTar").value.trim());
+        if (!bitCheck.valid) { document.getElementById("f_entBitTar").value = ""; showCustomAlert("GEÇERSİZ TAHSİLAT TARİHİ", bitCheck.reason); return null; }
+        if (bitCheck.dt.dateObj < basCheck.dt.dateObj) { showCustomAlert("TARİH SIRASI HATASI", "Tahsilat Tarihi, Faiz Başlangıç Tarihinden önce olamaz."); return null; }
+        return { tutar: amtCheck.value, basStr: fmtDateObj(basCheck.dt), bitStr: fmtDateObj(bitCheck.dt) };
+    }
+
+    function f_selectRow(idx) {
+        if (f_selectedIndex === idx) {
+            f_selectedIndex = null;
+            document.getElementById("f_entTutar").value = "";
+            document.getElementById("f_entBasTar").value = "";
+            document.getElementById("f_entBitTar").value = "";
+        } else {
+            f_selectedIndex = idx;
+            var it = f_items[idx];
+            document.getElementById("f_entTutar").value = fmtTr(it.tutar);
+            document.getElementById("f_entBasTar").value = it.basStr;
+            document.getElementById("f_entBitTar").value = it.bitStr;
+        }
+        f_recalculate();
+    }
+
+    function f_addItem() {
+        var obj = f_readInputs(); if (!obj) return;
+        f_items.push(obj); f_selectedIndex = null;
+        document.getElementById("f_entTutar").value = ""; document.getElementById("f_entBasTar").value = ""; document.getElementById("f_entBitTar").value = "";
+        f_recalculate();
+    }
+    function f_updateSelected() {
+        if (f_selectedIndex === null) { showCustomAlert("SATIR SEÇİLMEDİ", "Lütfen düzeltmek istediğiniz satırı tablodan tıklayarak seçiniz."); return; }
+        var obj = f_readInputs(); if (!obj) return;
+        f_items[f_selectedIndex] = obj; f_selectedIndex = null;
+        document.getElementById("f_entTutar").value = ""; document.getElementById("f_entBasTar").value = ""; document.getElementById("f_entBitTar").value = "";
+        f_recalculate();
+    }
+    function f_deleteSelected() {
+        if (f_selectedIndex === null) { showCustomAlert("SATIR SEÇİLMEDİ", "Lütfen silmek istediğiniz satırı tablodan tıklayarak seçiniz."); return; }
+        f_items.splice(f_selectedIndex, 1); f_selectedIndex = null;
+        document.getElementById("f_entTutar").value = ""; document.getElementById("f_entBasTar").value = ""; document.getElementById("f_entBitTar").value = "";
+        f_recalculate();
+    }
+    function f_clearAll() {
+        f_items = []; f_selectedIndex = null;
+        document.getElementById("f_selYilHesabi").value = "360";
+        document.getElementById("f_selFaizTuru").value = "yasal";
+        document.getElementById("f_selYontem").value = "once_faiz";
+        document.getElementById("f_entTutar").value = ""; document.getElementById("f_entBasTar").value = ""; document.getElementById("f_entBitTar").value = "";
+        f_recalculate();
+    }
+
+    function f_recalculate() {
+        var gunEsasi = parseInt(document.getElementById("f_selYilHesabi").value, 10) === 365 ? 365 : 360;
+        var tur = document.getElementById("f_selFaizTuru").value || "yasal";
+        var yontem = document.getElementById("f_selYontem").value || "once_faiz";
+        var turAdi = F_TUR_LABELS[tur] || F_TUR_LABELS.yasal;
+        var yontemAdi = F_YONTEM_LABELS[yontem] || F_YONTEM_LABELS.once_faiz;
+
+        document.getElementById("f_detailTitle").innerText = "HESAPLAMADA GEÇEN GÜN VE FAİZ ORANLARINA GÖRE TOPLAM DAĞILIM (" + turAdi + " | " + gunEsasi + " GÜN ESASI)";
+
+        var tbody = document.getElementById("f_tableBody"); tbody.innerHTML = "";
+        var detailBody = document.getElementById("f_detailBody");
+
+        if (f_items.length === 0) {
+            detailBody.innerHTML = "<tr><td class='lbl' style='color:#64748b; font-weight:normal;'>Henüz hesaplama kaydı eklenmedi.</td><td class='val'>0,00 TL</td></tr>";
+            f_lastCalcData = null;
+            return;
+        }
+
+        var topAlacak = 0, topGunGenel = 0, topAnaparaGenel = 0, topFaizGenel = 0, topGenel = 0;
+        var rowsData = [], rateAggMap = {}, rateOrder = [];
+
+        for (var idx = 0; idx < f_items.length; idx++) {
+            (function(index) {
+                var it = f_items[index], dBas = parseDate(it.basStr), dBit = parseDate(it.bitStr);
+                var segs = f_getRateSegments(dBas, dBit, tur, gunEsasi);
+                var gun = Math.max(0, daysByBasis(dBas, dBit, gunEsasi));
+                var satirFaiz = 0, anapara = it.tutar;
+
+                if (yontem === "birlikte") {
+                    var toplamFactor = 0;
+                    for (var sf = 0; sf < segs.length; sf++) toplamFactor += segs[sf].factor;
+                    var payda = 1 + toplamFactor;
+                    for (var s1 = 0; s1 < segs.length; s1++) {
+                        var sg1 = segs[s1], sfTutar = round2(it.tutar * (sg1.factor / payda));
+                        satirFaiz = round2(satirFaiz + sfTutar);
+                        addRateAgg(sg1, sfTutar);
+                    }
+                    anapara = round2(it.tutar - satirFaiz);
+                } else {
+                    for (var s2 = 0; s2 < segs.length; s2++) {
+                        var sg2 = segs[s2], sfTutar2 = round2(it.tutar * sg2.factor);
+                        satirFaiz = round2(satirFaiz + sfTutar2);
+                        addRateAgg(sg2, sfTutar2);
+                    }
+                    anapara = round2(it.tutar);
+                }
+
+                function addRateAgg(segObj, faizPayi) {
+                    var rKey = segObj.rate.toFixed(2) + "_" + (segObj.aylik ? segObj.aylik.toFixed(2) : "0");
+                    if (!rateAggMap[rKey]) {
+                        rateAggMap[rKey] = { rate: segObj.rate, aylik: segObj.aylik, minStart: segObj.effStart, maxEnd: segObj.effEnd, toplamGun: 0, toplamFaiz: 0 };
+                        rateOrder.push(rKey);
+                    } else {
+                        if (segObj.effStart.dateObj < rateAggMap[rKey].minStart.dateObj) rateAggMap[rKey].minStart = segObj.effStart;
+                        if (segObj.effEnd.dateObj > rateAggMap[rKey].maxEnd.dateObj) rateAggMap[rKey].maxEnd = segObj.effEnd;
+                    }
+                    rateAggMap[rKey].toplamGun += segObj.gun;
+                    rateAggMap[rKey].toplamFaiz = round2(rateAggMap[rKey].toplamFaiz + faizPayi);
+                }
+
+                var satirToplam = round2(anapara + satirFaiz);
+                topAlacak = round2(topAlacak + it.tutar);
+                topGunGenel += gun;
+                topAnaparaGenel = round2(topAnaparaGenel + anapara);
+                topFaizGenel = round2(topFaizGenel + satirFaiz);
+                topGenel = round2(topGenel + satirToplam);
+
+                var rObj = {
+                    sira: index + 1, alacakStr: fmtTr(it.tutar), basStr: it.basStr, bitStr: it.bitStr,
+                    gunStr: gun.toLocaleString("tr-TR"), anaparaStr: fmtTr(anapara), faizStr: fmtTr(satirFaiz), toplamStr: fmtTr(satirToplam)
+                };
+                rowsData.push(rObj);
+
+                var tr = document.createElement("tr");
+                if (f_selectedIndex === index) tr.classList.add("selected");
+                tr.onclick = function() { f_selectRow(index); };
+                tr.innerHTML =
+                    "<td>" + rObj.sira + "</td>" +
+                    "<td class='right'>" + rObj.alacakStr + " TL</td>" +
+                    "<td>" + rObj.basStr + "</td>" +
+                    "<td>" + rObj.bitStr + "</td>" +
+                    "<td>" + rObj.gunStr + "</td>" +
+                    "<td class='right'>" + rObj.anaparaStr + " TL</td>" +
+                    "<td class='right'>" + rObj.faizStr + " TL</td>" +
+                    "<td class='right'>" + rObj.toplamStr + " TL</td>";
+                tbody.appendChild(tr);
+            })(idx);
+        }
+
+        var sumTr = document.createElement("tr");
+        sumTr.className = "row-sum";
+        sumTr.innerHTML =
+            "<td>TOPLAM</td>" +
+            "<td class='right'>" + fmtTr(topAlacak) + " TL</td>" +
+            "<td colspan='2'>" + f_items.length + " Adet Hesaplama</td>" +
+            "<td>" + topGunGenel.toLocaleString("tr-TR") + " Gün</td>" +
+            "<td class='right'>" + fmtTr(topAnaparaGenel) + " TL</td>" +
+            "<td class='right'>" + fmtTr(topFaizGenel) + " TL</td>" +
+            "<td class='right'>" + fmtTr(topGenel) + " TL</td>";
+        tbody.appendChild(sumTr);
+
+        var rateBreakdowns = [], dHtml = "";
+        for (var rIdx = 0; rIdx < rateOrder.length; rIdx++) {
+            var item = rateAggMap[rateOrder[rIdx]];
+            rateBreakdowns.push(item);
+            var aylikStr = item.aylik ? " [Aylık " + fmtRate(item.aylik) + "]" : "";
+            var aralikStr = fmtDateObj(item.minStart) + " - " + fmtDateObj(item.maxEnd);
+            dHtml +=
+                "<tr>" +
+                "<td class='lbl'>" + (rIdx + 1) + ". " + fmtRate(item.rate) + " Faiz Oranı" + aylikStr + " (" + aralikStr + " | Toplam " + item.toplamGun.toLocaleString("tr-TR") + " Gün)</td>" +
+                "<td class='val'>" + fmtTr(item.toplamFaiz) + " TL</td>" +
+                "</tr>";
+        }
+        dHtml +=
+            "<tr class='row-total-faiz'>" +
+            "<td class='lbl'>Toplam Faiz Gün Sayısı (" + gunEsasi + " gün Esası | Toplam " + topGunGenel.toLocaleString("tr-TR") + " Gün) ve Toplam Faiz Tutarı</td>" +
+            "<td class='val'>" + fmtTr(topFaizGenel) + " TL</td>" +
+            "</tr>" +
+            "<tr class='row-grand-total'>" +
+            "<td class='lbl'>GENEL TOPLAM TUTAR (Anapara + Toplam Faiz)</td>" +
+            "<td class='val'>" + fmtTr(topGenel) + " TL</td>" +
+            "</tr>";
+        detailBody.innerHTML = dHtml;
+
+        f_lastCalcData = {
+            turAdi: turAdi, yontemAdi: yontemAdi, gunEsasi: gunEsasi, rows: rowsData,
+            topAlacak: topAlacak, topGunGenel: topGunGenel, topAnaparaGenel: topAnaparaGenel,
+            topFaizGenel: topFaizGenel, topGenel: topGenel, rateBreakdowns: rateBreakdowns
+        };
+    }
+
+    function f_openReportPreview() {
+        f_recalculate();
+        if (!f_lastCalcData) { showCustomAlert("RAPOR OLUŞTURULAMADI", "Rapor alabilmek için lütfen önce en az bir hesaplama kaydı ekleyiniz."); return; }
+        var d = f_lastCalcData, rowsHtml = "", bdHtml = "";
+        for (var i = 0; i < d.rows.length; i++) {
+            var r = d.rows[i];
+            rowsHtml +=
+                "<tr><td class='center'>" + r.sira + "</td><td class='right'>" + r.alacakStr + "</td><td class='center'>" + r.basStr + "</td>" +
+                "<td class='center'>" + r.bitStr + "</td><td class='center'>" + r.gunStr + "</td><td class='right'>" + r.anaparaStr + "</td>" +
+                "<td class='right'>" + r.faizStr + "</td><td class='right' style='font-weight:bold;'>" + r.toplamStr + "</td></tr>";
+        }
+        for (var j = 0; j < d.rateBreakdowns.length; j++) {
+            var b = d.rateBreakdowns[j];
+            var aylikStr = b.aylik ? " [Aylık " + fmtRate(b.aylik) + "]" : "";
+            var aralikStr = fmtDateObj(b.minStart) + " - " + fmtDateObj(b.maxEnd);
+            bdHtml +=
+                "<tr><td colspan='6' class='left' style='font-weight:bold;'>" + (j + 1) + ". " + fmtRate(b.rate) + " Faiz Oranı" + aylikStr + " (" + aralikStr + " | Toplam " + b.toplamGun.toLocaleString("tr-TR") + " Gün)</td>" +
+                "<td colspan='2' class='right' style='font-weight:bold;'>" + fmtTr(b.toplamFaiz) + " TL</td></tr>";
+        }
+
+        document.getElementById("a4Content").innerHTML =
+            "<table><colgroup><col style='width:6%;'><col style='width:14%;'><col style='width:12%;'><col style='width:12%;'><col style='width:10%;'><col style='width:15%;'><col style='width:15%;'><col style='width:16%;'></colgroup>" +
+            "<tr><td colspan='8' class='a4-title'>FAİZ HESAPLAMA TABLOSU</td></tr>" +
+            "<tr><td colspan='8' class='a4-sub'>" + escapeHtmlSafe(d.turAdi) + " (" + d.gunEsasi + " GÜN ESASI)</td></tr>" +
+            "<tr><td colspan='8' class='a4-sub'>Hesaplama Yöntemi : " + escapeHtmlSafe(d.yontemAdi) + "</td></tr>" +
+            "<tr class='a4-th'><th>SIRA</th><th>ALACAK<br>TUTARI</th><th>FAİZ BAŞLAMA<br>TARİHİ</th><th>TAHSİLAT<br>TARİHİ</th><th>TOPLAM<br>GÜN</th><th>ANAPARA<br>TUTARI</th><th>FAİZ<br>TUTARI</th><th>TOPLAM<br>TUTAR</th></tr>" +
+            rowsHtml +
+            "<tr class='a4-total'><td class='center'>TOP.</td><td class='right'>" + fmtTr(d.topAlacak) + "</td><td colspan='2' class='center'>" + d.rows.length + " Adet Hesaplama</td><td class='center'>" + d.topGunGenel.toLocaleString("tr-TR") + "</td><td class='right'>" + fmtTr(d.topAnaparaGenel) + "</td><td class='right'>" + fmtTr(d.topFaizGenel) + "</td><td class='right'>" + fmtTr(d.topGenel) + "</td></tr>" +
+            "<tr><td colspan='8' style='height:8px; border:none;'></td></tr>" +
+            "<tr><td colspan='8' class='a4-sub'>HESAPLAMADA GEÇEN GÜN VE FAİZ ORANLARINA GÖRE TOPLAM DAĞILIM</td></tr>" +
+            bdHtml +
+            "<tr class='a4-total'><td colspan='6' class='left'>Toplam Faiz Gün Sayısı (" + d.gunEsasi + " gün Esası | Toplam " + d.topGunGenel.toLocaleString("tr-TR") + " Gün) ve Toplam Faiz Tutarı</td><td colspan='2' class='right'>" + fmtTr(d.topFaizGenel) + " TL</td></tr>" +
+            "<tr class='a4-total'><td colspan='6' class='left'>GENEL TOPLAM TUTAR (Anapara + Toplam Faiz)</td><td colspan='2' class='right'>" + fmtTr(d.topGenel) + " TL</td></tr>" +
+            "</table>" +
+            "<div class='signature-box'><table>" +
+            "<tr><td style='width:55%;'></td><td style='width:45%; text-align:center;'>…… / …… / 20….</td></tr>" +
+            "<tr><td></td><td style='padding-top:12px;'><strong>Adı ve Soyadı :</strong></td></tr>" +
+            "<tr><td></td><td><strong>Ünvanı :</strong></td></tr>" +
+            "<tr><td></td><td><strong>İmza :</strong></td></tr>" +
+            "</table></div>";
+        document.getElementById("printModal").style.display = "block";
+    }
+
+    function checkRemoteRates(fromAboutButton) {
+        if (!REMOTE_RATES_URL || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
+        fetch(REMOTE_RATES_URL + "?t=" + Date.now(), { cache: "no-store" })
+            .then(function(resp) { if (!resp.ok) throw new Error("HTTP " + resp.status); return resp.json(); })
+            .then(function(data) {
+                if (hasAllRequiredRates(data)) {
+                    F_RATES = fillMissingMonthlyRates({ yasal: data.yasal, gecikme: data.gecikme, tecil: data.tecil, avans: data.avans, reeskont: data.reeskont });
+                    try { localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(F_RATES)); } catch (e) {}
+                }
+                var remoteDuyuru = normalizeDuyuru(data.duyuru);
+                if (remoteDuyuru) {
+                    DUYURU_METNI = remoteDuyuru;
+                    try { localStorage.setItem(STORAGE_KEY_DUYURU, JSON.stringify(DUYURU_METNI)); } catch (e) {}
+                }
+                f_recalculate();
+                if (fromAboutButton) renderProtectedAbout();
+            })
+            .catch(function() {});
+    }
+
+    loadSavedState();
+    f_recalculate();
+    checkRemoteRates(false);
+</script>
+</body>
+</html>

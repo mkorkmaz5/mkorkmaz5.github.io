@@ -1,0 +1,86 @@
+{
+  "ayarlar": {
+    "vergiBorcuSinir": 5000,
+    "tevkifatSinir": 12000,
+    "kdvOrani": 20,
+    "stopajOrani": 20
+  },
+  "duyuru": [
+    "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
+    "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir.",
+    "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
+  ],
+  "yasal": [
+    { "start": "01.01.1900", "end": "18.12.1984", "rate": 5.00, "aylik": 0.42 },
+    { "start": "19.12.1984", "end": "31.12.1997", "rate": 30.00, "aylik": 2.50 },
+    { "start": "01.01.1998", "end": "31.12.1999", "rate": 50.00, "aylik": 4.17 },
+    { "start": "01.07.2003", "end": "31.12.2003", "rate": 50.00, "aylik": 4.17 },
+    { "start": "01.01.2000", "end": "30.06.2002", "rate": 60.00, "aylik": 5.00 },
+    { "start": "01.07.2002", "end": "30.06.2003", "rate": 55.00, "aylik": 4.58 },
+    { "start": "01.01.2004", "end": "30.06.2004", "rate": 43.00, "aylik": 3.58 },
+    { "start": "01.07.2004", "end": "30.04.2005", "rate": 38.00, "aylik": 3.17 },
+    { "start": "01.05.2005", "end": "31.12.2005", "rate": 12.00, "aylik": 1.00 },
+    { "start": "01.01.2006", "end": "31.05.2024", "rate": 9.00, "aylik": 0.75 },
+    { "start": "01.06.2024", "end": "30.07.2026", "rate": 24.00, "aylik": 2.00 },
+    { "start": "31.07.2026", "end": "31.12.2099", "rate": 31.00, "aylik": 2.58 }
+  ],
+  "gecikme": [
+    { "start": "01.01.1900", "end": "28.03.2001", "rate": 120.00, "aylik": 10.00 },
+    { "start": "29.03.2001", "end": "30.01.2002", "rate": 120.00, "aylik": 10.00 },
+    { "start": "31.01.2002", "end": "11.11.2003", "rate": 84.00, "aylik": 7.00 },
+    { "start": "12.11.2003", "end": "01.03.2005", "rate": 48.00, "aylik": 4.00 },
+    { "start": "02.03.2005", "end": "20.04.2006", "rate": 36.00, "aylik": 3.00 },
+    { "start": "21.04.2006", "end": "18.11.2009", "rate": 30.00, "aylik": 2.50 },
+    { "start": "01.07.2019", "end": "01.10.2019", "rate": 30.00, "aylik": 2.50 },
+    { "start": "21.07.2022", "end": "13.11.2023", "rate": 30.00, "aylik": 2.50 },
+    { "start": "19.11.2009", "end": "18.10.2010", "rate": 23.40, "aylik": 1.95 },
+    { "start": "19.10.2010", "end": "04.09.2018", "rate": 16.80, "aylik": 1.40 },
+    { "start": "05.09.2018", "end": "30.06.2019", "rate": 24.00, "aylik": 2.00 },
+    { "start": "02.10.2019", "end": "29.12.2019", "rate": 24.00, "aylik": 2.00 },
+    { "start": "30.12.2019", "end": "20.07.2022", "rate": 19.20, "aylik": 1.60 },
+    { "start": "14.11.2023", "end": "20.05.2024", "rate": 42.00, "aylik": 3.50 },
+    { "start": "21.05.2024", "end": "12.11.2025", "rate": 54.00, "aylik": 4.50 },
+    { "start": "13.11.2025", "end": "31.12.2099", "rate": 44.40, "aylik": 3.70 }
+  ],
+  "tecil": [
+    { "start": "01.01.2019", "end": "24.10.2019", "rate": 22.00, "aylik": 1.83 },
+    { "start": "25.10.2019", "end": "29.12.2019", "rate": 19.00, "aylik": 1.58 },
+    { "start": "30.12.2019", "end": "20.07.2022", "rate": 15.00, "aylik": 1.25 },
+    { "start": "21.07.2022", "end": "13.11.2023", "rate": 24.00, "aylik": 2.00 },
+    { "start": "14.11.2023", "end": "20.05.2024", "rate": 36.00, "aylik": 3.00 },
+    { "start": "21.05.2024", "end": "12.11.2025", "rate": 48.00, "aylik": 4.00 },
+    { "start": "13.11.2025", "end": "31.12.2099", "rate": 39.00, "aylik": 3.25 }
+  ],
+  "avans": [
+    { "start": "01.01.1900", "end": "30.12.2021", "rate": 15.75, "aylik": 1.31 },
+    { "start": "31.12.2021", "end": "30.12.2022", "rate": 15.75, "aylik": 1.31 },
+    { "start": "31.12.2022", "end": "23.06.2023", "rate": 10.75, "aylik": 0.90 },
+    { "start": "24.06.2023", "end": "31.08.2023", "rate": 16.75, "aylik": 1.40 },
+    { "start": "01.09.2023", "end": "27.09.2023", "rate": 26.75, "aylik": 2.23 },
+    { "start": "28.09.2023", "end": "31.10.2023", "rate": 31.75, "aylik": 2.65 },
+    { "start": "01.11.2023", "end": "30.11.2023", "rate": 36.75, "aylik": 3.06 },
+    { "start": "01.12.2023", "end": "22.12.2023", "rate": 41.75, "aylik": 3.48 },
+    { "start": "23.12.2023", "end": "31.03.2024", "rate": 44.25, "aylik": 3.69 },
+    { "start": "08.03.2025", "end": "16.09.2025", "rate": 44.25, "aylik": 3.69 },
+    { "start": "01.04.2024", "end": "27.12.2024", "rate": 51.75, "aylik": 4.31 },
+    { "start": "28.12.2024", "end": "07.03.2025", "rate": 49.25, "aylik": 4.10 },
+    { "start": "17.09.2025", "end": "19.12.2025", "rate": 42.25, "aylik": 3.52 },
+    { "start": "20.12.2025", "end": "31.12.2099", "rate": 39.75, "aylik": 3.31 }
+  ],
+  "reeskont": [
+    { "start": "01.01.1900", "end": "30.12.2021", "rate": 14.75, "aylik": 1.23 },
+    { "start": "31.12.2021", "end": "30.12.2022", "rate": 14.75, "aylik": 1.23 },
+    { "start": "31.12.2022", "end": "23.06.2023", "rate": 9.75, "aylik": 0.81 },
+    { "start": "24.06.2023", "end": "31.08.2023", "rate": 15.75, "aylik": 1.31 },
+    { "start": "01.09.2023", "end": "27.09.2023", "rate": 25.75, "aylik": 2.15 },
+    { "start": "28.09.2023", "end": "31.10.2023", "rate": 30.75, "aylik": 2.56 },
+    { "start": "01.11.2023", "end": "30.11.2023", "rate": 35.75, "aylik": 2.98 },
+    { "start": "01.12.2023", "end": "22.12.2023", "rate": 40.75, "aylik": 3.40 },
+    { "start": "23.12.2023", "end": "31.03.2024", "rate": 43.25, "aylik": 3.60 },
+    { "start": "08.03.2025", "end": "16.09.2025", "rate": 43.25, "aylik": 3.60 },
+    { "start": "01.04.2024", "end": "27.12.2024", "rate": 50.75, "aylik": 4.23 },
+    { "start": "28.12.2024", "end": "07.03.2025", "rate": 48.25, "aylik": 4.02 },
+    { "start": "17.09.2025", "end": "19.12.2025", "rate": 41.25, "aylik": 3.44 },
+    { "start": "20.12.2025", "end": "31.12.2099", "rate": 38.75, "aylik": 3.23 }
+  ]
+}
