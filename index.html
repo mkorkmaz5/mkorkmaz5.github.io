@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>HESAPLAMA PROGRAMLARI | ANA MENÜ</title>
+<title>HESAPLAMA VE TAKİP PROGRAMLARI PORTALI</title>
 <style>
     * {
         box-sizing: border-box;
@@ -19,191 +19,160 @@
         color: #0f172a;
     }
 
-    .portal-wrapper {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 20px 16px 32px 16px;
-    }
-
-    /* ÜST BAŞLIK BANNER */
-    .hero-card {
-        background: linear-gradient(135deg, #1f4e78 0%, #163a5a 100%);
-        color: #ffffff;
-        border-radius: 10px;
-        padding: 22px 24px;
-        margin-bottom: 16px;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-    .hero-title-group h1 {
-        margin: 0 0 6px 0;
-        font-size: 21px;
-        letter-spacing: 0.4px;
-    }
-    .hero-title-group p {
-        margin: 0;
-        font-size: 13.5px;
-        color: #dbeafe;
-    }
-    .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-    .btn-header {
-        background-color: rgba(255, 255, 255, 0.16);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        padding: 8px 14px;
-        border-radius: 6px;
-        font-size: 13px;
-        font-weight: bold;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: background-color 0.15s;
-    }
-    .btn-header:hover {
-        background-color: rgba(255, 255, 255, 0.28);
-    }
-
-    /* CANLI DUYURU ŞERİDİ */
-    .duyuru-bar {
-        background: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-left: 5px solid #1f4e78;
-        border-radius: 6px;
-        padding: 12px 16px;
-        margin-bottom: 18px;
-        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    }
-    .duyuru-bar-title {
-        font-size: 12.5px;
-        font-weight: bold;
-        color: #1f4e78;
-        margin-bottom: 5px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 8px;
-    }
-    .duyuru-bar-content {
-        font-size: 13.5px;
-        line-height: 1.5;
-        color: #334155;
-    }
-    .duyuru-bar-content p {
-        margin: 0 0 4px 0;
-    }
-    .duyuru-bar-content p:last-child {
-        margin-bottom: 0;
-    }
-
-    /* 2x3 MODÜL KART IZGARASI */
-    .menu-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
-    .module-card {
-        background: #ffffff;
-        border: 1px solid #cfd8e3;
-        border-radius: 8px;
-        padding: 20px 18px;
+    #homeView {
+        min-height: 100vh;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .top-bar {
+        background-color: #1f4e78;
+        color: #ffffff;
+        padding: 14px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+    .top-bar-title {
+        font-size: 15px;
+        font-weight: bold;
+        letter-spacing: 0.4px;
+    }
+    .top-bar-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .btn-hakkinda {
+        background-color: #ffffff;
+        color: #1f4e78;
+        font-size: 12.5px;
+        font-weight: bold;
+        padding: 7px 15px;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+    .btn-hakkinda:hover { background-color: #e2e8f0; }
+
+    .portal-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 16px;
+    }
+    .portal-header {
+        text-align: center;
+        margin-bottom: 26px;
+    }
+    .portal-header h1 {
+        margin: 0 0 8px 0;
+        font-size: 22px;
+        color: #1f4e78;
+        letter-spacing: 0.4px;
+    }
+    .portal-header p {
+        margin: 0;
+        font-size: 14px;
+        color: #475569;
+        font-weight: 500;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        width: 100%;
+        max-width: 1120px;
+    }
+    @media (max-width: 900px) {
+        .cards-grid {
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 720px;
+        }
+    }
+    @media (max-width: 600px) {
+        .cards-grid {
+            grid-template-columns: 1fr;
+            max-width: 480px;
+        }
+        .top-bar-title { font-size: 13px; }
+    }
+
+    .menu-btn {
+        background: #ffffff;
+        border: 2px solid #cbd5e1;
+        border-top: 6px solid #1f4e78;
+        border-radius: 8px;
+        padding: 26px 20px;
+        text-align: center;
         cursor: pointer;
         text-decoration: none;
         color: inherit;
-        position: relative;
-        overflow: hidden;
+        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 200px;
+        width: 100%;
     }
-    .module-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background-color: #1f4e78;
-    }
-    .module-card.accent-green::before { background-color: #2e7d32; }
-    .module-card.accent-amber::before { background-color: #d97706; }
-    .module-card.accent-indigo::before { background-color: #4338ca; }
-    .module-card.accent-teal::before { background-color: #0f766e; }
-    .module-card.accent-slate::before { background-color: #334155; }
-
-    .module-card:hover {
+    .menu-btn:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
-        border-color: #93c5fd;
+        box-shadow: 0 10px 24px rgba(31, 78, 120, 0.16);
+        border-color: #1f4e78;
     }
+    .menu-btn.btn-2 { border-top-color: #2e7d32; }
+    .menu-btn.btn-2:hover { border-color: #2e7d32; }
+    .menu-btn.btn-3 { border-top-color: #d97706; }
+    .menu-btn.btn-3:hover { border-color: #d97706; }
+    .menu-btn.btn-4 { border-top-color: #4338ca; }
+    .menu-btn.btn-4:hover { border-color: #4338ca; }
+    .menu-btn.btn-5 { border-top-color: #334155; }
+    .menu-btn.btn-5:hover { border-color: #334155; }
 
-    .card-badge {
+    .menu-badge {
         display: inline-block;
-        font-size: 11px;
+        font-size: 12px;
         font-weight: bold;
-        color: #1f4e78;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-bottom: 14px;
         background-color: #eff6ff;
-        border: 1px solid #bfdbfe;
-        padding: 3px 9px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-        width: fit-content;
+        color: #1f4e78;
     }
-    .module-card.accent-green .card-badge { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
-    .module-card.accent-amber .card-badge { color: #92400e; background: #fffbeb; border-color: #fde68a; }
-    .module-card.accent-indigo .card-badge { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
-    .module-card.accent-teal .card-badge { color: #115e59; background: #f0fdfa; border-color: #99f6e4; }
-    .module-card.accent-slate .card-badge { color: #1e293b; background: #f1f5f9; border-color: #cbd5e1; }
+    .menu-btn.btn-2 .menu-badge { background-color: #ecfdf5; color: #15803d; }
+    .menu-btn.btn-3 .menu-badge { background-color: #fef3c7; color: #b45309; }
+    .menu-btn.btn-4 .menu-badge { background-color: #eef2ff; color: #3730a3; }
+    .menu-btn.btn-5 .menu-badge { background-color: #f1f5f9; color: #1e293b; }
 
-    .card-title {
-        font-size: 16px;
+    .menu-title {
+        font-size: 16.5px;
         font-weight: bold;
         color: #0f172a;
-        margin: 0 0 8px 0;
-        line-height: 1.35;
+        line-height: 1.4;
+        margin-bottom: 8px;
     }
-    .card-desc {
+    .menu-desc {
         font-size: 13px;
-        color: #475569;
-        line-height: 1.5;
-        margin: 0 0 16px 0;
-    }
-    .card-action {
-        font-size: 13px;
-        font-weight: bold;
-        color: #1f4e78;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 10px;
-        border-top: 1px solid #e2e8f0;
+        color: #64748b;
+        line-height: 1.45;
     }
 
-    /* ALT BİLGİ ŞERİDİ */
     .portal-footer {
-        margin-top: 22px;
-        padding: 12px 16px;
-        background: #ffffff;
-        border: 1px solid #cfd8e3;
-        border-radius: 6px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
+        text-align: center;
+        padding: 14px;
         font-size: 12.5px;
-        color: #475569;
+        color: #64748b;
+        border-top: 1px solid #d8e1eb;
+        background-color: #f8fafc;
     }
     .portal-footer a {
         color: #1f4e78;
@@ -214,22 +183,21 @@
         text-decoration: underline;
     }
 
-    /* MODAL */
+    /* MODALLAR */
     .modal-overlay {
         display: none;
         position: fixed;
         inset: 0;
         background: rgba(15, 23, 42, 0.55);
-        z-index: 10500;
+        z-index: 10000;
         align-items: center;
         justify-content: center;
         padding: 16px;
-        overflow: auto;
     }
     .modal-dialog {
         background: #ffffff;
         width: 100%;
-        max-width: 660px;
+        max-width: 640px;
         border-radius: 8px;
         border: 1px solid #cbd5e1;
         box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
@@ -246,9 +214,9 @@
         align-items: center;
     }
     .modal-body {
-        padding: 18px 20px;
+        padding: 20px 22px;
         font-size: 14px;
-        line-height: 1.55;
+        line-height: 1.6;
         color: #1e293b;
         max-height: 76vh;
         overflow-y: auto;
@@ -266,20 +234,14 @@
         margin: 10px 0;
     }
     .about-info-box {
-        margin-top: 14px;
+        margin-top: 16px;
         padding: 12px 14px;
         background-color: #f8fafc;
         border: 1px solid #cbd5e1;
-        border-radius: 6px;
+        border-radius: 5px;
     }
     .about-info-box table { width: 100%; border-collapse: collapse; }
-    .about-info-box td {
-        padding: 4px 2px;
-        font-size: 13.5px;
-        font-weight: bold;
-        color: #0f172a;
-        vertical-align: top;
-    }
+    .about-info-box td { padding: 4px 2px; font-size: 13.5px; font-weight: bold; color: #0f172a; }
     .about-info-box a {
         color: #1f4e78;
         text-decoration: none;
@@ -344,130 +306,78 @@
         font-style: italic;
         color: #334155;
     }
-    .btn-ok {
+    .modal-footer button {
         background-color: #1f4e78;
         color: #ffffff;
         border: none;
         border-radius: 4px;
-        padding: 8px 20px;
+        padding: 8px 22px;
         font-size: 13.5px;
         font-weight: bold;
         cursor: pointer;
     }
-    .btn-ok:hover { opacity: 0.92; }
-
-    @media (max-width: 900px) {
-        .menu-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 600px) {
-        .menu-grid { grid-template-columns: 1fr; }
-        .hero-card { padding: 18px 16px; }
-        .hero-title-group h1 { font-size: 18px; }
-    }
+    .modal-footer button:hover { opacity: 0.92; }
 </style>
 </head>
 <body>
 
-<div class="portal-wrapper">
-    <!-- ÜST BANNER -->
-    <div class="hero-card">
-        <div class="hero-title-group">
-            <h1>HESAPLAMA PROGRAMLARI PORTALI</h1>
-            <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
-        </div>
-        <div class="hero-actions">
-            <button type="button" class="btn-header" onclick="openRatesModal()">
-                <span>&#128202;</span><span>Güncel Faiz Oranları</span>
-            </button>
-            <button type="button" class="btn-header" onclick="openAboutModal()">
-                <span>&#8505;</span><span>Bilgi &amp; Duyurular</span>
-            </button>
+<!-- ANA MENÜ EKRANI -->
+<div id="homeView">
+    <div class="top-bar">
+        <span class="top-bar-title">MUHASEBE VE ALACAK HESAPLAMA MODÜLLERİ</span>
+        <div class="top-bar-actions">
+            <button type="button" class="btn-hakkinda" onclick="openRatesModal()">GÜNCEL FAİZ ORANLARI</button>
+            <button type="button" class="btn-hakkinda" onclick="openAboutModal()">BİLGİ &amp; DUYURULAR</button>
         </div>
     </div>
 
-    <!-- CANLI DUYURU ALANI (faiz_oranlari.json dosyasından otomatik yüklenir) -->
-    <div class="duyuru-bar" id="duyuruBar">
-        <div class="duyuru-bar-title">
-            <span>DUYURU &amp; BİLGİLENDİRME</span>
+    <div class="portal-main">
+        <div class="portal-header">
+            <h1>HESAPLAMA VE TAKİP PROGRAMLARI</h1>
+            <p>Lütfen işlem yapmak istediğiniz programı seçiniz (Seçilen program yeni sekmede açılır)</p>
         </div>
-        <div class="duyuru-bar-content" id="duyuruBarContent">
-            <p>Güncel duyurular yükleniyor...</p>
-        </div>
-    </div>
 
-    <!-- MODÜL KARTLARI (2x3) -->
-    <div class="menu-grid">
-        <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
-            <div>
-                <span class="card-badge">1. MODÜL</span>
-                <h2 class="card-title">Faiz Hesaplama Programı</h2>
-                <p class="card-desc">Yasal, Gecikme Zammı, Tecil, Avans ve Reeskont faizlerini 360/365 gün esasına göre dönemsel kırılımlarla hesaplayın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+        <div class="cards-grid">
+            <a class="menu-btn btn-1" href="./Faiz_Hesaplama_Programi.html" target="_blank" rel="noopener noreferrer">
+                <span class="menu-badge">1. MODÜL</span>
+                <div class="menu-title">FAİZ HESAPLAMA PROGRAMI</div>
+                <div class="menu-desc">Yasal faiz, gecikme zammı, tecil, TCMB avans ve reeskont (iskonto) faiz hesaplama modülü</div>
+            </a>
 
-        <a class="module-card accent-green" href="./Taksitli_Alacak_Takip_Programi.html">
-            <div>
-                <span class="card-badge">2. MODÜL</span>
-                <h2 class="card-title">Taksitli Alacak Takip Programı</h2>
-                <p class="card-desc">Önce faiz sonra anapara (TBK m.100) veya birlikte tahsilat yöntemleriyle taksitli borç takibi ve A4 raporlama yapın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+            <a class="menu-btn btn-2" href="./Taksitli_Alacak_Takip_Programi.html" target="_blank" rel="noopener noreferrer">
+                <span class="menu-badge">2. MODÜL</span>
+                <div class="menu-title">TAKSİTLİ ALACAK TAKİP PROGRAMI</div>
+                <div class="menu-desc">Taksitli ödemeler, dönem bazlı faiz dağılımı ve kalan borç hesaplama tablosu</div>
+            </a>
 
-        <a class="module-card accent-amber" href="./Ilama_Bagli_Borclar_Programi.html">
-            <div>
-                <span class="card-badge">3. MODÜL</span>
-                <h2 class="card-title">İlama Bağlı Borçlar Hesaplama Programı</h2>
-                <p class="card-desc">Mahkeme ve icra dosyalarına ait alacak, faiz, serbest meslek makbuzu ve vergi borcu kesintilerini tek ekranda hesaplayın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+            <a class="menu-btn btn-3" href="./Ilama_Bagli_Borclar_Programi.html" target="_blank" rel="noopener noreferrer">
+                <span class="menu-badge">3. MODÜL</span>
+                <div class="menu-title">İLAMA BAĞLI BORÇLAR HESAPLAMA PROGRAMI</div>
+                <div class="menu-desc">Mahkeme ve icra ilamları, serbest meslek makbuzu ve vergi kesintisi hesaplama tablosu</div>
+            </a>
 
-        <a class="module-card accent-indigo" href="./Serbest_Meslek_Makbuzu_Programi.html">
-            <div>
-                <span class="card-badge">4. MODÜL</span>
-                <h2 class="card-title">Serbest Meslek Makbuzu Hesaplama</h2>
-                <p class="card-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+            <a class="menu-btn btn-4" href="./Serbest_Meslek_Makbuzu_Programi.html" target="_blank" rel="noopener noreferrer">
+                <span class="menu-badge">4. MODÜL</span>
+                <div class="menu-title">SERBEST MESLEK MAKBUZU HESAPLAMA</div>
+                <div class="menu-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplama tablosu</div>
+            </a>
 
-        <a class="module-card accent-teal" href="./Kalem_Servisi_Is_ve_Islemleri.html">
-            <div>
-                <span class="card-badge">5. MODÜL</span>
-                <h2 class="card-title">Kalem Servisi İş ve İşlemleri</h2>
-                <p class="card-desc">Kalem servisi evrak, kayıt, izin ve takip işlemlerine yönelik yardımcı hesaplama ve kayıt modülü.</p>
+            <div class="menu-btn btn-5" onclick="openRatesModal()">
+                <span class="menu-badge">ORAN TABLOSU</span>
+                <div class="menu-title">GÜNCEL FAİZ ORANLARI</div>
+                <div class="menu-desc">Yasal, gecikme zammı, tecil, avans ve reeskont faiz oranları ile geçerlilik tarihleri</div>
             </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
 
-        <div class="module-card accent-slate" onclick="openRatesModal()">
-            <div>
-                <span class="card-badge">VERİ MERKEZİ</span>
-                <h2 class="card-title">Güncel Faiz Oranları Tablosu</h2>
-                <p class="card-desc">Sistemde tanımlı güncel Yasal, Gecikme, Tecil, Avans ve Reeskont faiz oranları ile geçerlilik tarihlerini görüntüleyin.</p>
-            </div>
-            <div class="card-action">
-                <span>Tabloyu Görüntüle</span><span>&rarr;</span>
+            <div class="menu-btn btn-1" onclick="openAboutModal()">
+                <span class="menu-badge">DUYURULAR</span>
+                <div class="menu-title">BİLGİ &amp; DUYURULAR</div>
+                <div class="menu-desc">Program kullanım bilgileri, güncel duyurular ve iletişim kanalları</div>
             </div>
         </div>
     </div>
 
-    <!-- ALT BİLGİ -->
     <div class="portal-footer">
-        <span id="footerAuthor"></span>
-        <span>YouTube: <a href="https://www.youtube.com/@HesaplamaTabloları" target="_blank" rel="noopener noreferrer">@HesaplamaTabloları</a></span>
+        <span id="footerAuthor"></span> &nbsp;|&nbsp; YouTube: <a href="https://www.youtube.com/@HesaplamaTabloları" target="_blank" rel="noopener noreferrer">@HesaplamaTabloları</a>
     </div>
 </div>
 
@@ -516,7 +426,7 @@
         </div>
         <div class="modal-footer">
             <span style="font-size:12px; color:#475569;">Oranlar <strong>faiz_oranlari.json</strong> dosyasından otomatik alınmaktadır.</span>
-            <button type="button" class="btn-ok" onclick="closeRatesModal()">Kapat</button>
+            <button type="button" onclick="closeRatesModal()">Tamam</button>
         </div>
     </div>
 </div>
@@ -541,7 +451,8 @@
 
     var DUYURU_METNI = [
         "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
-        "Tüm modüller doğrudan tarayıcı üzerinden çalışır; faiz oranları ve duyurular merkezi olarak otomatik güncellenir."
+        "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları ve duyurular merkezi olarak otomatik güncellenir.",
+        "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
     ];
 
     var F_RATES = {
@@ -592,12 +503,6 @@
         return html;
     }
 
-    function renderDuyuruBar() {
-        var barContent = document.getElementById("duyuruBarContent");
-        if (!barContent) return;
-        barContent.innerHTML = buildDuyuruHtml(DUYURU_METNI);
-    }
-
     function renderProtectedAbout() {
         var tEl = document.getElementById("aboutModalTitle");
         var bEl = document.getElementById("aboutModalBody");
@@ -614,7 +519,7 @@
             "</table></div>";
         fEl.innerHTML =
             "<span class='about-author-text'>" + _0xa81f[8] + "</span>" +
-            "<button type='button' class='btn-ok' onclick='closeAboutModal()'>&#10004; " + _0xa81f[9] + "</button>";
+            "<button type='button' onclick='closeAboutModal()'>" + _0xa81f[9] + "</button>";
     }
 
     function renderRatesTable() {
@@ -703,18 +608,14 @@
                     DUYURU_METNI = remoteDuyuru;
                     try { localStorage.setItem(STORAGE_KEY_DUYURU, JSON.stringify(DUYURU_METNI)); } catch (e) {}
                 }
-                renderDuyuruBar();
                 renderProtectedAbout();
                 renderRatesTable();
             })
-            .catch(function() {
-                /* Çevrimdışıysa önbellekteki verilerle sessizce devam et */
-            });
+            .catch(function() {});
     }
 
     document.getElementById("footerAuthor").innerText = _0xa81f[8];
     loadCachedData();
-    renderDuyuruBar();
     loadRemoteData();
 </script>
 </body>
