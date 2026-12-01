@@ -238,7 +238,7 @@
     }
     .about-info-box table { width: 100%; border-collapse: collapse; }
     .about-info-box td {
-        padding: 4px 2px;
+        padding: 5px 2px;
         font-size: 13.5px;
         font-weight: bold;
         color: #0f172a;
@@ -248,6 +248,7 @@
         color: #1f4e78;
         text-decoration: none;
         border-bottom: 1px dashed #64748b;
+        word-break: break-all;
     }
     .about-info-box a:hover { border-bottom-style: solid; }
 
@@ -367,10 +368,8 @@
         gap: 10px;
         border-top: 1px solid #e2e8f0;
     }
-    .about-author-text {
-        font-size: 13px;
-        font-style: italic;
-        color: #334155;
+    .modal-footer.end-only {
+        justify-content: flex-end;
     }
     .btn-ok {
         background-color: #1f4e78;
@@ -465,7 +464,7 @@
     <!-- ALT BİLGİ -->
     <div class="portal-footer">
         <span id="footerAuthor"></span>
-        <span>YouTube: <a href="https://www.youtube.com/@HesaplamaTabloları" target="_blank" rel="noopener noreferrer">@HesaplamaTabloları</a></span>
+        <span id="footerYoutube"></span>
     </div>
 </div>
 
@@ -520,11 +519,13 @@
 <div id="aboutModal" class="modal-overlay" onclick="if(event.target===this) closeAboutModal()">
     <div class="modal-dialog">
         <div class="modal-header">
-            <span id="aboutModalTitle"></span>
+            <span>BİLGİ &amp; DUYURULAR</span>
             <span style="cursor:pointer; font-size:20px;" onclick="closeAboutModal()">&times;</span>
         </div>
         <div class="modal-body" id="aboutModalBody"></div>
-        <div class="modal-footer" id="aboutModalFooter"></div>
+        <div class="modal-footer end-only">
+            <button type="button" class="btn-ok" onclick="closeAboutModal()">&#10004; Tamam</button>
+        </div>
     </div>
 </div>
 
@@ -570,25 +571,22 @@
     var REMOTE_RATES_URL = "https://mkorkmaz5.github.io/faiz_oranlari.json";
     var STORAGE_KEY_RATES = "portal_f_rates_web";
     var STORAGE_KEY_DUYURU = "portal_duyuru_web";
+    var STORAGE_KEY_HAKKINDA = "portal_hakkinda_web";
     var STORAGE_KEY_SETTINGS = "ilam_settings_web";
-
-    var _0xa81f = [
-        "BİLGİ & DUYURULAR",
-        "Email Adresi",
-        "mkorkmaz5@gmail.com",
-        "Kullanıcı Adı",
-        "@HesaplamaTabloları",
-        "YouTube URL adresi",
-        "www.youtube.com/@HesaplamaTabloları",
-        "https://",
-        "Hazırlayan : Mikail KORKMAZ (Muhasebe Uzmanı)",
-        "Tamam"
-    ];
 
     var DUYURU_METNI = [
         "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
-        "Tüm modüller doğrudan tarayıcı üzerinden çalışır; faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir."
+        "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir.",
+        "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
     ];
+
+    var HAKKINDA_BILGI = {
+        hazirlayan: "Mikail KORKMAZ (Muhasebe Uzmanı)",
+        email: "mkorkmaz5@gmail.com",
+        kullaniciAdi: "@HesaplamaTabloları",
+        youtubeUrl: "www.youtube.com/@HesaplamaTabloları",
+        webAdresi: "https://mkorkmaz5.github.io/index.html"
+    };
 
     var ILAM_SETTINGS = { vergiBorcuSinir: 5000.00, tevkifatSinir: 12000.00, kdvOrani: 20, stopajOrani: 20 };
 
@@ -612,6 +610,11 @@
     function fmtRatePlain(val) {
         var isInt = Math.abs(val - Math.round(val)) < 1e-9;
         return val.toLocaleString("tr-TR", { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 });
+    }
+    function toHrefUrl(urlStr) {
+        var s = String(urlStr || "").trim();
+        if (!s) return "";
+        return /^https?:\/\//i.test(s) ? s : "https://" + s;
     }
 
     function normalizeDuyuru(val) {
@@ -646,23 +649,41 @@
         return html;
     }
 
-    function renderProtectedAbout() {
-        var tEl = document.getElementById("aboutModalTitle");
+    function renderAboutModalContent() {
         var bEl = document.getElementById("aboutModalBody");
-        var fEl = document.getElementById("aboutModalFooter");
-        if (!tEl || !bEl || !fEl) return;
+        if (!bEl) return;
 
-        tEl.innerText = _0xa81f[0];
+        var h = HAKKINDA_BILGI || {};
+        var rowsHtml = "";
+
+        if (h.hazirlayan) {
+            rowsHtml += "<tr><td style='width:165px;'>Hazırlayan</td><td style='width:12px;'>:</td><td>" + escapeHtmlSafe(h.hazirlayan) + "</td></tr>";
+        }
+        if (h.email) {
+            rowsHtml += "<tr><td>Email Adresi</td><td>:</td><td><a href='mailto:" + escapeHtmlSafe(h.email) + "'>" + escapeHtmlSafe(h.email) + "</a></td></tr>";
+        }
+        if (h.kullaniciAdi) {
+            rowsHtml += "<tr><td>Kullanıcı Adı</td><td>:</td><td>" + escapeHtmlSafe(h.kullaniciAdi) + "</td></tr>";
+        }
+        if (h.youtubeUrl) {
+            rowsHtml += "<tr><td>YouTube URL adresi</td><td>:</td><td><a href='" + escapeHtmlSafe(toHrefUrl(h.youtubeUrl)) + "' target='_blank' rel='noopener noreferrer'>" + escapeHtmlSafe(h.youtubeUrl) + "</a></td></tr>";
+        }
+        if (h.webAdresi) {
+            rowsHtml += "<tr><td>Program Web adresi</td><td>:</td><td><a href='" + escapeHtmlSafe(toHrefUrl(h.webAdresi)) + "' target='_blank' rel='noopener noreferrer'>" + escapeHtmlSafe(h.webAdresi) + "</a></td></tr>";
+        }
+
         bEl.innerHTML =
             buildDuyuruHtml(DUYURU_METNI) +
-            "<div class='about-info-box'><table>" +
-            "<tr><td style='width:155px;'>" + _0xa81f[1] + "</td><td style='width:12px;'>:</td><td><a href='mailto:" + _0xa81f[2] + "'>" + _0xa81f[2] + "</a></td></tr>" +
-            "<tr><td>" + _0xa81f[3] + "</td><td>:</td><td>" + _0xa81f[4] + "</td></tr>" +
-            "<tr><td>" + _0xa81f[5] + "</td><td>:</td><td><a href='" + _0xa81f[7] + _0xa81f[6] + "' target='_blank' rel='noopener noreferrer'>" + _0xa81f[6] + "</a></td></tr>" +
-            "</table></div>";
-        fEl.innerHTML =
-            "<span class='about-author-text'>" + _0xa81f[8] + "</span>" +
-            "<button type='button' class='btn-ok' onclick='closeAboutModal()'>&#10004; " + _0xa81f[9] + "</button>";
+            (rowsHtml ? "<div class='about-info-box'><table>" + rowsHtml + "</table></div>" : "");
+
+        var footerAuthor = document.getElementById("footerAuthor");
+        if (footerAuthor && h.hazirlayan) {
+            footerAuthor.innerText = "Hazırlayan : " + h.hazirlayan;
+        }
+        var footerYoutube = document.getElementById("footerYoutube");
+        if (footerYoutube && h.youtubeUrl) {
+            footerYoutube.innerHTML = "YouTube: <a href='" + escapeHtmlSafe(toHrefUrl(h.youtubeUrl)) + "' target='_blank' rel='noopener noreferrer'>" + escapeHtmlSafe(h.kullaniciAdi || h.youtubeUrl) + "</a>";
+        }
     }
 
     function renderRatesTable() {
@@ -707,7 +728,7 @@
         document.getElementById("taxSettingsModal").style.display = "none";
     }
     function openAboutModal() {
-        renderProtectedAbout();
+        renderAboutModalContent();
         document.getElementById("aboutModal").style.display = "flex";
         loadRemoteData();
     }
@@ -739,6 +760,11 @@
             if (d) {
                 var parsedD = JSON.parse(d);
                 if (Array.isArray(parsedD) && parsedD.length > 0) DUYURU_METNI = parsedD;
+            }
+            var h = localStorage.getItem(STORAGE_KEY_HAKKINDA);
+            if (h) {
+                var parsedH = JSON.parse(h);
+                if (parsedH && typeof parsedH === "object") HAKKINDA_BILGI = parsedH;
             }
             var s = localStorage.getItem(STORAGE_KEY_SETTINGS);
             if (s) {
@@ -782,7 +808,17 @@
                     DUYURU_METNI = remoteDuyuru;
                     try { localStorage.setItem(STORAGE_KEY_DUYURU, JSON.stringify(DUYURU_METNI)); } catch (e) {}
                 }
-                renderProtectedAbout();
+                if (data.hakkinda && typeof data.hakkinda === "object") {
+                    HAKKINDA_BILGI = {
+                        hazirlayan: String(data.hakkinda.hazirlayan || "").trim(),
+                        email: String(data.hakkinda.email || "").trim(),
+                        kullaniciAdi: String(data.hakkinda.kullaniciAdi || "").trim(),
+                        youtubeUrl: String(data.hakkinda.youtubeUrl || "").trim(),
+                        webAdresi: String(data.hakkinda.webAdresi || "").trim()
+                    };
+                    try { localStorage.setItem(STORAGE_KEY_HAKKINDA, JSON.stringify(HAKKINDA_BILGI)); } catch (e) {}
+                }
+                renderAboutModalContent();
                 renderRatesTable();
                 renderTaxSettingsInputs();
             })
@@ -791,8 +827,8 @@
             });
     }
 
-    document.getElementById("footerAuthor").innerText = _0xa81f[8];
     loadCachedData();
+    renderAboutModalContent();
     loadRemoteData();
 </script>
 </body>

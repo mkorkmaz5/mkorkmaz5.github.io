@@ -10,6 +10,13 @@
     "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir.",
     "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
   ],
+  "hakkinda": {
+    "hazirlayan": "Mikail KORKMAZ (Muhasebe Uzmanı)",
+    "email": "mkorkmaz5@gmail.com",
+    "kullaniciAdi": "@HesaplamaTabloları",
+    "youtubeUrl": "www.youtube.com/@HesaplamaTabloları",
+    "webAdresi": "https://mkorkmaz5.github.io/index.html"
+  },
   "yasal": [
     { "start": "01.01.1900", "end": "18.12.1984", "rate": 5.00, "aylik": 0.42 },
     { "start": "19.12.1984", "end": "31.12.1997", "rate": 30.00, "aylik": 2.50 },
