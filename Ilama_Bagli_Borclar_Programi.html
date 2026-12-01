@@ -77,16 +77,7 @@
     .modal-header { background-color: #991b1b; color: #fff; padding: 12px 18px; font-size: 15px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; }
     .modal-header.navy { background-color: #1f4e78; }
     .modal-body { padding: 18px 20px; font-size: 14px; line-height: 1.55; color: #1e293b; max-height: 80vh; overflow-y: auto; }
-    .about-text-block p { margin: 0 0 10px 0; }
-    .about-text-block p:last-child { margin-bottom: 0; }
-    .about-note-line { padding: 8px 11px; background-color: #fef3c7; border: 1px solid #f59e0b; border-radius: 5px; color: #92400e; font-size: 13px; font-weight: bold; margin: 10px 0; }
-    .about-info-box { margin-top: 14px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
-    .about-info-box table { width: 100%; border-collapse: collapse; }
-    .about-info-box td { padding: 4px 2px; font-size: 13.5px; font-weight: bold; color: #0f172a; vertical-align: top; }
-    .about-info-box a { color: #1f4e78; text-decoration: none; border-bottom: 1px dashed #64748b; }
-    .about-footer-row, .modal-footer { padding: 12px 20px; background-color: #f1f5f9; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid #e2e8f0; }
-    .modal-footer { justify-content: flex-end; }
-    .about-author-text { font-size: 13px; font-style: italic; color: #334155; }
+    .modal-footer { padding: 12px 20px; background-color: #f1f5f9; display: flex; justify-content: flex-end; align-items: center; flex-wrap: wrap; gap: 10px; border-top: 1px solid #e2e8f0; }
     .alert-highlight-box { margin-top: 12px; padding: 11px 14px; background-color: #fef2f2; border: 1px solid #fecaca; border-radius: 5px; font-size: 13.5px; font-weight: bold; color: #991b1b; }
     .info-highlight-box { margin-top: 12px; padding: 11px 14px; background-color: #eff6ff; border: 1px solid #93c5fd; border-radius: 5px; font-size: 13.5px; font-weight: bold; color: #1e3a8a; }
     .btn-ok { background-color: #1f4e78; color: #fff; padding: 9px 18px; font-size: 13.5px; }
@@ -146,7 +137,7 @@
         <div class="card">
             <div class="banner">
                 <span>İLAMA BAĞLI BORÇLAR HESAPLAMA TABLOSU &nbsp;|&nbsp; ÖDEME YAPILACAK DOSYAYA AİT BİLGİLER</span>
-                <button type="button" class="btn-hakkinda no-print" onclick="openAboutModal()">Bilgi &amp; Duyurular</button>
+                <button type="button" class="btn-hakkinda no-print" onclick="window.location.href='./index.html'">&#8592; Geri Dön</button>
             </div>
 
             <div class="criteria-bar-f">
@@ -275,14 +266,6 @@
     </div>
 </div>
 
-<div id="aboutModal" class="modal-overlay" onclick="if(event.target===this) closeAboutModal()">
-    <div class="modal-dialog">
-        <div class="modal-header navy"><span id="aboutModalTitle"></span><span style="cursor:pointer; font-size:20px;" onclick="closeAboutModal()">&times;</span></div>
-        <div class="modal-body" id="aboutModalBody"></div>
-        <div class="about-footer-row" id="aboutModalFooter"></div>
-    </div>
-</div>
-
 <div id="ilamSettingsModal" class="modal-overlay" onclick="if(event.target===this) closeIlamSettingsModal()">
     <div class="modal-dialog">
         <div class="modal-header navy"><span>&#9881; VERGİ BORCU SINIRI VE VERGİ ORANLARI AYARLARI</span><span style="cursor:pointer; font-size:20px;" onclick="closeIlamSettingsModal()">&times;</span></div>
@@ -344,16 +327,7 @@
 <script id="mainAppScript">
     var STORAGE_KEY_SETTINGS = "ilam_settings_web";
     var STORAGE_KEY_RATES = "ilam_f_rates_web";
-    var STORAGE_KEY_DUYURU = "ilam_duyuru_web";
     var REMOTE_RATES_URL = "./faiz_oranlari.json";
-
-    var _0xa81f = ["BİLGİ & DUYURULAR","Email Adresi","mkorkmaz5@gmail.com","Kullanıcı Adı","@HesaplamaTabloları","YouTube URL adresi","www.youtube.com/@HesaplamaTabloları","https://","Hazırlayan : Mikail KORKMAZ (Muhasebe Uzmanı)","Tamam"];
-
-    var DUYURU_METNI = [
-        "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
-        "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları üzerinden sorunsuz çalışmaktadır. Faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir.",
-        "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
-    ];
 
     var DEFAULT_ILAM_SETTINGS = { vergiBorcuSinir: 5000.00, tevkifatSinir: 12000.00, kdvOrani: 20, stopajOrani: 20 };
     var ILAM_SETTINGS = { vergiBorcuSinir: 5000.00, tevkifatSinir: 12000.00, kdvOrani: 20, stopajOrani: 20 };
@@ -410,36 +384,9 @@
     function fmtRatePlain(val) { var isInt = Math.abs(val - Math.round(val)) < 1e-9; return val.toLocaleString("tr-TR", { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 }); }
     function fillMissingMonthlyRates(obj) { for (var k=0;k<RATE_KEYS.length;k++){ var l=obj[RATE_KEYS[k]]; if(!Array.isArray(l)) continue; for(var i=0;i<l.length;i++){ if((l[i].aylik===undefined||l[i].aylik===null||l[i].aylik==="")&&typeof l[i].rate==="number") l[i].aylik=round2(l[i].rate/12); } } return obj; }
     function hasAllRequiredRates(obj) { if (!obj || typeof obj !== "object") return false; for (var k=0;k<RATE_KEYS.length;k++){ if (!Array.isArray(obj[RATE_KEYS[k]])) return false; } return true; }
-    function normalizeDuyuru(val) { if (!val) return null; if (Array.isArray(val)) { var a = val.map(function(x){return String(x||"").trim();}).filter(Boolean); return a.length ? a : null; } if (typeof val === "string" && val.trim()) { var b = val.split(/\r?\n/).map(function(x){return x.trim();}).filter(Boolean); return b.length ? b : null; } return null; }
 
     var F_RATES = fillMissingMonthlyRates(JSON.parse(JSON.stringify(DEFAULT_F_RATES)));
     var i_items = [], i_selectedIndex = null, i_lastCalcData = null;
-
-    function buildDuyuruHtml(linesArr) {
-        var list = Array.isArray(linesArr) ? linesArr : [String(linesArr || "")];
-        var html = "<div class='about-text-block'>";
-        for (var i = 0; i < list.length; i++) {
-            var line = String(list[i] || "").trim();
-            if (!line) continue;
-            html += /^Not\s*:/i.test(line) ? "<div class='about-note-line'>" + escapeHtmlSafe(line) + "</div>" : "<p>" + escapeHtmlSafe(line) + "</p>";
-        }
-        return html + "</div>";
-    }
-    function renderProtectedAbout() {
-        document.getElementById("aboutModalTitle").innerText = _0xa81f[0];
-        document.getElementById("aboutModalBody").innerHTML =
-            buildDuyuruHtml(DUYURU_METNI) +
-            "<div class='about-info-box'><table>" +
-            "<tr><td style='width:155px;'>" + _0xa81f[1] + "</td><td style='width:12px;'>:</td><td><a href='mailto:" + _0xa81f[2] + "'>" + _0xa81f[2] + "</a></td></tr>" +
-            "<tr><td>" + _0xa81f[3] + "</td><td>:</td><td>" + _0xa81f[4] + "</td></tr>" +
-            "<tr><td>" + _0xa81f[5] + "</td><td>:</td><td><a href='" + _0xa81f[7] + _0xa81f[6] + "' target='_blank' rel='noopener noreferrer'>" + _0xa81f[6] + "</a></td></tr>" +
-            "</table></div>";
-        document.getElementById("aboutModalFooter").innerHTML =
-            "<span class='about-author-text'>" + _0xa81f[8] + "</span>" +
-            "<button type='button' class='btn-ok' onclick='closeAboutModal()'><span>&#10004;</span><span>" + _0xa81f[9] + "</span></button>";
-    }
-    function openAboutModal() { renderProtectedAbout(); document.getElementById("aboutModal").style.display = "flex"; checkRemoteRates(true); }
-    function closeAboutModal() { document.getElementById("aboutModal").style.display = "none"; }
 
     function showCustomAlert(title, message, detailText, infoText, isInfoMode) {
         document.getElementById("customAlertHeader").className = isInfoMode ? "modal-header navy" : "modal-header";
@@ -455,7 +402,7 @@
     function closeCustomAlert() { document.getElementById("customAlertModal").style.display = "none"; }
     function triggerModalPrint() { document.body.classList.add("printing-modal"); window.print(); setTimeout(function() { document.body.classList.remove("printing-modal"); }, 500); }
     function closeReportPreview() { document.getElementById("printModal").style.display = "none"; document.body.classList.remove("printing-modal"); }
-    document.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeCustomAlert(); closeAboutModal(); closeIlamSettingsModal(); closeReportPreview(); } });
+    document.addEventListener("keydown", function(e) { if (e.key === "Escape") { closeCustomAlert(); closeIlamSettingsModal(); closeReportPreview(); } });
 
     function i_onIbanInput() {
         var inp = document.getElementById("i_entIban"), raw = inp.value;
@@ -589,8 +536,6 @@
             }
             var r = localStorage.getItem(STORAGE_KEY_RATES);
             if (r) { var pr = JSON.parse(r); if (hasAllRequiredRates(pr)) F_RATES = fillMissingMonthlyRates(pr); }
-            var d = localStorage.getItem(STORAGE_KEY_DUYURU);
-            if (d) { var pd = JSON.parse(d); if (Array.isArray(pd) && pd.length) DUYURU_METNI = pd; }
         } catch (e) {}
     }
 
@@ -862,7 +807,7 @@
         closeIlamSettingsModal();
     }
 
-    function checkRemoteRates(fromAboutButton) {
+    function checkRemoteRates() {
         if (!REMOTE_RATES_URL || (typeof navigator !== "undefined" && navigator.onLine === false)) return;
         fetch(REMOTE_RATES_URL + "?t=" + Date.now(), { cache: "no-store" })
             .then(function(resp) { if (!resp.ok) throw new Error("HTTP " + resp.status); return resp.json(); })
@@ -878,20 +823,14 @@
                     if (typeof data.ayarlar.stopajOrani === "number" && data.ayarlar.stopajOrani >= 0) ILAM_SETTINGS.stopajOrani = round2(data.ayarlar.stopajOrani);
                     try { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(ILAM_SETTINGS)); } catch (e) {}
                 }
-                var remoteDuyuru = normalizeDuyuru(data.duyuru);
-                if (remoteDuyuru) {
-                    DUYURU_METNI = remoteDuyuru;
-                    try { localStorage.setItem(STORAGE_KEY_DUYURU, JSON.stringify(DUYURU_METNI)); } catch (e) {}
-                }
                 i_recalculate(false, false);
-                if (fromAboutButton) renderProtectedAbout();
             })
             .catch(function() {});
     }
 
     loadSavedSettings();
     i_recalculate(false, false);
-    checkRemoteRates(false);
+    checkRemoteRates();
 </script>
 </body>
 </html>

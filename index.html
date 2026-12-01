@@ -293,6 +293,70 @@
     }
     .rates-table tbody tr:nth-child(even) { background-color: #f1f7fd; }
 
+    /* VERGİ ORANLARI AYARI STİLLERİ */
+    .settings-section-title {
+        font-size: 13px;
+        font-weight: bold;
+        color: #1f4e78;
+        background-color: #eff6ff;
+        border: 1px solid #bfdbfe;
+        padding: 7px 12px;
+        border-radius: 5px;
+        margin-bottom: 12px;
+    }
+    .settings-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background-color: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        padding: 12px 14px;
+    }
+    .settings-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding-bottom: 8px;
+        border-bottom: 1px dashed #cbd5e1;
+    }
+    .settings-row:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+    .settings-row label {
+        font-size: 13.5px;
+        font-weight: bold;
+        color: #1e293b;
+        flex: 1;
+    }
+    .settings-input-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 210px;
+        flex-shrink: 0;
+    }
+    .settings-input-group input {
+        width: 100%;
+        text-align: right;
+        background-color: #ffffff;
+        border: 1px solid #cbd5e1;
+        border-radius: 4px;
+        font-size: 15px;
+        font-weight: bold;
+        color: #0f172a;
+        padding: 6px 10px;
+        outline: none;
+    }
+    .settings-unit {
+        font-size: 13.5px;
+        font-weight: bold;
+        color: #1f4e78;
+        min-width: 26px;
+    }
+
     .modal-footer {
         padding: 12px 20px;
         background-color: #f1f5f9;
@@ -324,6 +388,8 @@
         .menu-grid { grid-template-columns: 1fr; }
         .hero-card { padding: 18px 16px; }
         .hero-title-group h1 { font-size: 18px; }
+        .settings-row { flex-direction: column; align-items: stretch; }
+        .settings-input-group { width: 100%; }
     }
 </style>
 </head>
@@ -337,6 +403,9 @@
             <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
         </div>
         <div class="hero-actions">
+            <button type="button" class="btn-header" onclick="openTaxSettingsModal()">
+                <span>&#9881;</span><span>Vergi Oranları Ayarı</span>
+            </button>
             <button type="button" class="btn-header" onclick="openRatesModal()">
                 <span>&#128202;</span><span>Güncel Faiz Oranları</span>
             </button>
@@ -348,7 +417,7 @@
 
     <!-- MODÜL KARTLARI (2x2) -->
     <div class="menu-grid">
-        <a class="module-card" href="./Faiz_Hesaplama_Programi.html" target="_blank" rel="noopener noreferrer">
+        <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
             <div>
                 <span class="card-badge">1. MODÜL</span>
                 <h2 class="card-title">Faiz Hesaplama Programı</h2>
@@ -359,7 +428,7 @@
             </div>
         </a>
 
-        <a class="module-card accent-green" href="./Taksitli_Alacak_Takip_Programi.html" target="_blank" rel="noopener noreferrer">
+        <a class="module-card accent-green" href="./Taksitli_Alacak_Takip_Programi.html">
             <div>
                 <span class="card-badge">2. MODÜL</span>
                 <h2 class="card-title">Taksitli Alacak Takip Programı</h2>
@@ -370,7 +439,7 @@
             </div>
         </a>
 
-        <a class="module-card accent-amber" href="./Ilama_Bagli_Borclar_Programi.html" target="_blank" rel="noopener noreferrer">
+        <a class="module-card accent-amber" href="./Ilama_Bagli_Borclar_Programi.html">
             <div>
                 <span class="card-badge">3. MODÜL</span>
                 <h2 class="card-title">İlama Bağlı Borçlar Hesaplama Programı</h2>
@@ -381,7 +450,7 @@
             </div>
         </a>
 
-        <a class="module-card accent-indigo" href="./Serbest_Meslek_Makbuzu_Programi.html" target="_blank" rel="noopener noreferrer">
+        <a class="module-card accent-indigo" href="./Serbest_Meslek_Makbuzu_Programi.html">
             <div>
                 <span class="card-badge">4. MODÜL</span>
                 <h2 class="card-title">Serbest Meslek Makbuzu Hesaplama</h2>
@@ -397,6 +466,53 @@
     <div class="portal-footer">
         <span id="footerAuthor"></span>
         <span>YouTube: <a href="https://www.youtube.com/@HesaplamaTabloları" target="_blank" rel="noopener noreferrer">@HesaplamaTabloları</a></span>
+    </div>
+</div>
+
+<!-- VERGİ ORANLARI AYARI MODALI -->
+<div id="taxSettingsModal" class="modal-overlay" onclick="if(event.target===this) closeTaxSettingsModal()">
+    <div class="modal-dialog">
+        <div class="modal-header">
+            <span>&#9881; VERGİ BORCU SINIRI VE VERGİ ORANLARI</span>
+            <span style="cursor:pointer; font-size:20px;" onclick="closeTaxSettingsModal()">&times;</span>
+        </div>
+        <div class="modal-body">
+            <div class="settings-section-title">VERGİ BORCU SINIRI, KDV TEVKİFAT VE VERGİ ORANLARI</div>
+            <div class="settings-rows">
+                <div class="settings-row">
+                    <label for="cfg_vergiBorcuSinir">Vergi Borcu Kesintisi Sınırı :</label>
+                    <div class="settings-input-group">
+                        <input type="text" id="cfg_vergiBorcuSinir" value="5.000,00" readonly>
+                        <span class="settings-unit">TL</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <label for="cfg_tevkifatSinir">KDV Tevkifat Oranı %50 Sınırı :</label>
+                    <div class="settings-input-group">
+                        <input type="text" id="cfg_tevkifatSinir" value="12.000,00" readonly>
+                        <span class="settings-unit">TL</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <label for="cfg_kdvOrani">KDV Oranı :</label>
+                    <div class="settings-input-group">
+                        <input type="text" id="cfg_kdvOrani" value="20" readonly>
+                        <span class="settings-unit">%</span>
+                    </div>
+                </div>
+                <div class="settings-row">
+                    <label for="cfg_stopajOrani">Gelir Stopaj Vergisi Oranı :</label>
+                    <div class="settings-input-group">
+                        <input type="text" id="cfg_stopajOrani" value="20" readonly>
+                        <span class="settings-unit">%</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <span style="font-size:12px; color:#475569;">Oranlar GitHub üzerinden (<strong>faiz_oranlari.json</strong>) otomatik alınmaktadır.</span>
+            <button type="button" class="btn-ok" onclick="closeTaxSettingsModal()">Kapat</button>
+        </div>
     </div>
 </div>
 
@@ -454,6 +570,7 @@
     var REMOTE_RATES_URL = "https://mkorkmaz5.github.io/faiz_oranlari.json";
     var STORAGE_KEY_RATES = "portal_f_rates_web";
     var STORAGE_KEY_DUYURU = "portal_duyuru_web";
+    var STORAGE_KEY_SETTINGS = "ilam_settings_web";
 
     var _0xa81f = [
         "BİLGİ & DUYURULAR",
@@ -470,8 +587,10 @@
 
     var DUYURU_METNI = [
         "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
-        "Tüm modüller doğrudan tarayıcı üzerinden çalışır; faiz oranları ve duyurular merkezi olarak otomatik güncellenir."
+        "Tüm modüller doğrudan tarayıcı üzerinden çalışır; faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir."
     ];
+
+    var ILAM_SETTINGS = { vergiBorcuSinir: 5000.00, tevkifatSinir: 12000.00, kdvOrani: 20, stopajOrani: 20 };
 
     var F_RATES = {
         yasal: [],
@@ -487,6 +606,12 @@
             .replace(/</g, "&lt;")
             .replace(/>/g, "&gt;")
             .replace(/"/g, "&quot;");
+    }
+    function round2(num) { return Math.round((num + 1e-12) * 100) / 100; }
+    function fmtTr(val) { return val.toLocaleString("tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+    function fmtRatePlain(val) {
+        var isInt = Math.abs(val - Math.round(val)) < 1e-9;
+        return val.toLocaleString("tr-TR", { minimumFractionDigits: isInt ? 0 : 2, maximumFractionDigits: 2 });
     }
 
     function normalizeDuyuru(val) {
@@ -566,6 +691,21 @@
         tbody.innerHTML = html;
     }
 
+    function renderTaxSettingsInputs() {
+        document.getElementById("cfg_vergiBorcuSinir").value = fmtTr(ILAM_SETTINGS.vergiBorcuSinir);
+        document.getElementById("cfg_tevkifatSinir").value = fmtTr(ILAM_SETTINGS.tevkifatSinir);
+        document.getElementById("cfg_kdvOrani").value = fmtRatePlain(ILAM_SETTINGS.kdvOrani);
+        document.getElementById("cfg_stopajOrani").value = fmtRatePlain(ILAM_SETTINGS.stopajOrani);
+    }
+
+    function openTaxSettingsModal() {
+        renderTaxSettingsInputs();
+        document.getElementById("taxSettingsModal").style.display = "flex";
+        loadRemoteData();
+    }
+    function closeTaxSettingsModal() {
+        document.getElementById("taxSettingsModal").style.display = "none";
+    }
     function openAboutModal() {
         renderProtectedAbout();
         document.getElementById("aboutModal").style.display = "flex";
@@ -587,6 +727,7 @@
         if (e.key === "Escape") {
             closeAboutModal();
             closeRatesModal();
+            closeTaxSettingsModal();
         }
     });
 
@@ -598,6 +739,14 @@
             if (d) {
                 var parsedD = JSON.parse(d);
                 if (Array.isArray(parsedD) && parsedD.length > 0) DUYURU_METNI = parsedD;
+            }
+            var s = localStorage.getItem(STORAGE_KEY_SETTINGS);
+            if (s) {
+                var p = JSON.parse(s);
+                if (typeof p.vergiBorcuSinir === "number" && p.vergiBorcuSinir >= 0) ILAM_SETTINGS.vergiBorcuSinir = round2(p.vergiBorcuSinir);
+                if (typeof p.tevkifatSinir === "number" && p.tevkifatSinir >= 0) ILAM_SETTINGS.tevkifatSinir = round2(p.tevkifatSinir);
+                if (typeof p.kdvOrani === "number" && p.kdvOrani >= 0) ILAM_SETTINGS.kdvOrani = round2(p.kdvOrani);
+                if (typeof p.stopajOrani === "number" && p.stopajOrani >= 0) ILAM_SETTINGS.stopajOrani = round2(p.stopajOrani);
             }
         } catch (e) {}
     }
@@ -621,6 +770,13 @@
                     };
                     try { localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(F_RATES)); } catch (e) {}
                 }
+                if (data.ayarlar && typeof data.ayarlar === "object") {
+                    if (typeof data.ayarlar.vergiBorcuSinir === "number" && data.ayarlar.vergiBorcuSinir >= 0) ILAM_SETTINGS.vergiBorcuSinir = round2(data.ayarlar.vergiBorcuSinir);
+                    if (typeof data.ayarlar.tevkifatSinir === "number" && data.ayarlar.tevkifatSinir >= 0) ILAM_SETTINGS.tevkifatSinir = round2(data.ayarlar.tevkifatSinir);
+                    if (typeof data.ayarlar.kdvOrani === "number" && data.ayarlar.kdvOrani >= 0) ILAM_SETTINGS.kdvOrani = round2(data.ayarlar.kdvOrani);
+                    if (typeof data.ayarlar.stopajOrani === "number" && data.ayarlar.stopajOrani >= 0) ILAM_SETTINGS.stopajOrani = round2(data.ayarlar.stopajOrani);
+                    try { localStorage.setItem(STORAGE_KEY_SETTINGS, JSON.stringify(ILAM_SETTINGS)); } catch (e) {}
+                }
                 var remoteDuyuru = normalizeDuyuru(data.duyuru);
                 if (remoteDuyuru) {
                     DUYURU_METNI = remoteDuyuru;
@@ -628,6 +784,7 @@
                 }
                 renderProtectedAbout();
                 renderRatesTable();
+                renderTaxSettingsInputs();
             })
             .catch(function() {
                 /* Çevrimdışıysa önbellekteki verilerle sessizce devam et */

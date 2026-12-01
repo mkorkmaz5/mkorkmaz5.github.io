@@ -46,7 +46,7 @@
         font-size: 13px;
         font-weight: bold;
     }
-    .btn-hakkinda {
+    .btn-geri {
         background-color: rgba(255, 255, 255, 0.16);
         color: #ffffff;
         border: 1px solid rgba(255, 255, 255, 0.45);
@@ -57,8 +57,12 @@
         letter-spacing: 0.3px;
         cursor: pointer;
         white-space: nowrap;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
     }
-    .btn-hakkinda:hover {
+    .btn-geri:hover {
         background-color: rgba(255, 255, 255, 0.28);
     }
 
@@ -351,63 +355,6 @@
         max-height: 78vh;
         overflow-y: auto;
     }
-    .about-text-block p {
-        margin: 0 0 10px 0;
-    }
-    .about-text-block p:last-child {
-        margin-bottom: 0;
-    }
-    .about-note-line {
-        padding: 8px 11px;
-        background-color: #fef3c7;
-        border: 1px solid #f59e0b;
-        border-radius: 5px;
-        color: #92400e;
-        font-size: 13px;
-        font-weight: bold;
-        margin: 10px 0;
-    }
-    .about-info-box {
-        margin-top: 14px;
-        padding: 12px 14px;
-        background-color: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-    }
-    .about-info-box table {
-        width: 100%;
-        border-collapse: collapse;
-    }
-    .about-info-box td {
-        padding: 4px 2px;
-        font-size: 13.5px;
-        font-weight: bold;
-        color: #0f172a;
-        vertical-align: top;
-    }
-    .about-info-box a {
-        color: #1f4e78;
-        text-decoration: none;
-        border-bottom: 1px dashed #64748b;
-    }
-    .about-info-box a:hover {
-        border-bottom-style: solid;
-    }
-    .about-footer-row {
-        padding: 12px 20px;
-        background-color: #f1f5f9;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        border-top: 1px solid #e2e8f0;
-    }
-    .about-author-text {
-        font-size: 13px;
-        font-style: italic;
-        color: #334155;
-    }
     .alert-highlight-box {
         margin-top: 12px;
         padding: 11px 14px;
@@ -439,8 +386,7 @@
         gap: 10px;
         border-top: 1px solid #e2e8f0;
     }
-    .modal-footer button.btn-ok,
-    .about-footer-row button.btn-ok {
+    .modal-footer button.btn-ok {
         background-color: #1f4e78;
         color: #ffffff;
         padding: 8px 20px;
@@ -560,7 +506,7 @@
         <div class="card">
             <div class="banner">
                 <span>TAKSİTLİ ALACAK TAKİP PROGRAMI &nbsp;|&nbsp; BORÇLU VE ALACAK BİLGİLERİ</span>
-                <button type="button" class="btn-hakkinda no-print" onclick="openAboutModal()">Bilgi &amp; Duyurular</button>
+                <button type="button" class="btn-geri no-print" onclick="window.location.href='index.html'">&#8592; Geri Dön</button>
             </div>
 
             <div class="criteria-bar-f">
@@ -680,18 +626,6 @@
     </div>
 </div>
 
-<!-- BİLGİ & DUYURULAR MODALI -->
-<div id="aboutModal" class="modal-overlay" onclick="if(event.target===this) closeAboutModal()">
-    <div class="modal-dialog">
-        <div class="modal-header navy">
-            <span id="aboutModalTitle"></span>
-            <span style="cursor:pointer; font-size:20px;" onclick="closeAboutModal()">&times;</span>
-        </div>
-        <div class="modal-body" id="aboutModalBody"></div>
-        <div class="about-footer-row" id="aboutModalFooter"></div>
-    </div>
-</div>
-
 <!-- ÖZEL UYARI / BİLGİLENDİRME MODALI -->
 <div id="customAlertModal" class="modal-overlay" onclick="if(event.target===this) closeCustomAlert()">
     <div class="modal-dialog">
@@ -730,85 +664,11 @@
 
 <script id="mainAppScript">
     var STORAGE_KEY_RATES = "taksitli_f_rates_web";
-    var STORAGE_KEY_DUYURU = "taksitli_duyuru_web";
 
-    /* AYNI KLASÖRDEKİ FAİZ ORANLARI VE DUYURU DOSYASI */
+    /* AYNI KLASÖRDEKİ FAİZ ORANLARI DOSYASI */
     var REMOTE_RATES_URL = "./faiz_oranlari.json";
 
-    var _0xa81f = [
-        "BİLGİ & DUYURULAR",
-        "Email Adresi",
-        "mkorkmaz5@gmail.com",
-        "Kullanıcı Adı",
-        "@HesaplamaTabloları",
-        "YouTube URL adresi",
-        "www.youtube.com/@HesaplamaTabloları",
-        "https://",
-        "Hazırlayan : Mikail KORKMAZ (Muhasebe Uzmanı)",
-        "Tamam"
-    ];
-
-    var DUYURU_METNI = [
-        "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
-        "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları ve duyurular merkezi olarak otomatik güncellenir.",
-        "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
-    ];
-
-    function escapeHtmlSafe(str) {
-        return String(str || "")
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;");
-    }
-
-    function buildDuyuruHtml(linesArr) {
-        var list = Array.isArray(linesArr) ? linesArr : [String(linesArr || "")];
-        var html = "<div class='about-text-block'>";
-        for (var i = 0; i < list.length; i++) {
-            var line = String(list[i] || "").trim();
-            if (!line) continue;
-            if (/^Not\s*:/i.test(line)) {
-                html += "<div class='about-note-line'>" + escapeHtmlSafe(line) + "</div>";
-            } else {
-                html += "<p>" + escapeHtmlSafe(line) + "</p>";
-            }
-        }
-        html += "</div>";
-        return html;
-    }
-
-    function renderProtectedAbout(previewLines) {
-        var tEl = document.getElementById("aboutModalTitle");
-        var bEl = document.getElementById("aboutModalBody");
-        var fEl = document.getElementById("aboutModalFooter");
-        if (!tEl || !bEl || !fEl) return;
-        tEl.innerText = _0xa81f[0];
-
-        var activeLines = (previewLines && previewLines.length > 0) ? previewLines : DUYURU_METNI;
-
-        bEl.innerHTML =
-            buildDuyuruHtml(activeLines) +
-            "<div class='about-info-box'><table>" +
-            "<tr><td style='width:155px;'>" + _0xa81f[1] + "</td><td style='width:12px;'>:</td><td><a href='mailto:" + _0xa81f[2] + "'>" + _0xa81f[2] + "</a></td></tr>" +
-            "<tr><td>" + _0xa81f[3] + "</td><td>:</td><td>" + _0xa81f[4] + "</td></tr>" +
-            "<tr><td>" + _0xa81f[5] + "</td><td>:</td><td><a href='" + _0xa81f[7] + _0xa81f[6] + "' target='_blank' rel='noopener noreferrer'>" + _0xa81f[6] + "</a></td></tr>" +
-            "</table></div>";
-        fEl.innerHTML =
-            "<span class='about-author-text'>" + _0xa81f[8] + "</span>" +
-            "<button type='button' class='btn-ok' onclick='closeAboutModal()'><span>&#10004;</span><span>" + _0xa81f[9] + "</span></button>";
-    }
-
     var alertShownByField = {};
-
-    function openAboutModal() {
-        renderProtectedAbout(DUYURU_METNI);
-        document.getElementById("aboutModal").style.display = "flex";
-        checkRemoteRates(true);
-    }
-    function closeAboutModal() {
-        document.getElementById("aboutModal").style.display = "none";
-    }
 
     function showCustomAlert(title, message, detailText, infoText, isInfoMode) {
         var header = document.getElementById("customAlertHeader");
@@ -850,7 +710,6 @@
     document.addEventListener("keydown", function(e) {
         if (e.key === "Escape") {
             closeCustomAlert();
-            closeAboutModal();
             closeReportPreview();
         }
     });
@@ -1253,13 +1112,6 @@
                 var parsed = JSON.parse(savedRates);
                 if (hasAllRequiredRates(parsed)) {
                     F_RATES = fillMissingMonthlyRates(parsed);
-                }
-            }
-            var savedDuyuru = localStorage.getItem(STORAGE_KEY_DUYURU);
-            if (savedDuyuru) {
-                var parsedDuyuru = JSON.parse(savedDuyuru);
-                if (Array.isArray(parsedDuyuru) && parsedDuyuru.length > 0) {
-                    DUYURU_METNI = parsedDuyuru;
                 }
             }
         } catch (e) {}
@@ -1826,30 +1678,8 @@
         document.getElementById("printModal").style.display = "block";
     }
 
-    function normalizeDuyuru(val) {
-        if (!val) return null;
-        if (Array.isArray(val)) {
-            var arr = [];
-            for (var i = 0; i < val.length; i++) {
-                var s = String(val[i] || "").trim();
-                if (s) arr.push(s);
-            }
-            return arr.length > 0 ? arr : null;
-        }
-        if (typeof val === "string" && val.trim() !== "") {
-            var parts = val.split(/\r?\n/);
-            var out = [];
-            for (var j = 0; j < parts.length; j++) {
-                var line = parts[j].trim();
-                if (line) out.push(line);
-            }
-            return out.length > 0 ? out : null;
-        }
-        return null;
-    }
-
-    /* SESSİZ OTOMATİK ORAN VE DUYURU GÜNCELLEME */
-    function checkRemoteRates(fromAboutButton) {
+    /* SESSİZ OTOMATİK ORAN GÜNCELLEME */
+    function checkRemoteRates() {
         if (!REMOTE_RATES_URL || REMOTE_RATES_URL.trim() === "") return;
         if (typeof navigator !== "undefined" && navigator.onLine === false) return;
 
@@ -1873,14 +1703,7 @@
                     try { localStorage.setItem(STORAGE_KEY_RATES, JSON.stringify(F_RATES)); } catch (e) {}
                 }
 
-                var remoteDuyuru = normalizeDuyuru(data.duyuru);
-                if (remoteDuyuru) {
-                    DUYURU_METNI = remoteDuyuru;
-                    try { localStorage.setItem(STORAGE_KEY_DUYURU, JSON.stringify(DUYURU_METNI)); } catch (e) {}
-                }
-
                 t_recalculate(false);
-                if (fromAboutButton) renderProtectedAbout(DUYURU_METNI);
             })
             .catch(function() {
                 /* Bağlantı yoksa mevcut oranlarla sessizce devam et */
@@ -1889,7 +1712,7 @@
 
     loadSavedState();
     t_recalculate(false);
-    checkRemoteRates(false);
+    checkRemoteRates();
 </script>
 </body>
 </html>
