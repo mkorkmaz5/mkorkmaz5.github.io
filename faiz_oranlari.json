@@ -6,14 +6,23 @@
     "stopajOrani": 20
   },
   "duyuru": [
+    "Merhaba Arkadaşlar, günlük iş süreçlerimizdeki hesaplama işlemlerini hızlandırmak ve standartlaştırmak amacıyla hazırladığım Hesaplama Programları Portalı kullanıma sunulmuştur.",
+    "PORTALDA YER ALAN ARAÇLAR:",
+    "• Faiz Hesaplama: Yasal, gecikme, tecil, avans ve reeskont oranlarıyla dönemsel hesaplama yapar.",
+    "• Taksitli Alacak: Borç takibi sunar ve A4 çıktısı almanızı sağlar.",
+    "• İlama Bağlı Borçlar: İcra ve mahkeme dosyalarındaki alacak ile kesintileri tek ekranda toplar.",
+    "• Serbest Meslek Makbuzu: Vekalet ücretleri için vergi ve faiz detaylarını hesaplayıp döküm verir.",
+    "ÖNE ÇIKAN KOLAYLIKLAR:",
+    "• Otomatik Güncelleme: Güncel faiz ve vergi oranları sisteme otomatik olarak yansımaktadır.",
+    "• Hızlı Erişim: Tarayıcınızın sık kullanılanlar çubuğuna ekleyerek dilediğiniz an tek tıkla açabilirsiniz.",
     "Programda tarih bilgisi girilirken, tarihi olduğu gibi yazabilirsiniz. Mesela 27112026 yazdığınızda program otomatik olarak tarihi 27/11/2026 olarak değiştirecektir.",
     "Bu program herhangi bir kurulum gerektirmeden doğrudan internet tarayıcıları (Chrome, Firefox, Safari vb.) üzerinden sorunsuz çalışmaktadır. Faiz oranları, vergi ayarları ve duyurular merkezi olarak otomatik güncellenir.",
     "Kullanım sırasında fark ettiğiniz bir hata veya eklenmesini istediğiniz bir özellik olursa geri bildirimde bulunabilirsiniz. İyi çalışmalar dilerim."
   ],
   "hakkinda": {
-      "hazirlayan": "Mikail KORKMAZ (Muhasebe Uzmanı)",
-      "email": "mkorkmaz5@gmail.com",
-      "webAdresi": "https://mkorkmaz5.github.io/index.html"
+    "hazirlayan": "Mikail KORKMAZ (Muhasebe Uzmanı)",
+    "email": "mkorkmaz5@gmail.com",
+    "webAdresi": "https://mkorkmaz5.github.io/index.html"
   },
   "yasal": [
     { "start": "01.01.1900", "end": "18.12.1984", "rate": 5.00, "aylik": 0.42 },
