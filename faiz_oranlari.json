@@ -11,11 +11,9 @@
     "En güncel programları ve yeni modülleri takip etmek için aşağıdaki bağlantıları takip etmeyi unutmayın. İyi çalışmalar dilerim."
   ],
   "hakkinda": {
-    "hazirlayan": "Mikail KORKMAZ (Muhasebe Uzmanı)",
-    "email": "mkorkmaz5@gmail.com",
-    "kullaniciAdi": "@HesaplamaTabloları",
-    "youtubeUrl": "www.youtube.com/@HesaplamaTabloları",
-    "webAdresi": "https://mkorkmaz5.github.io/index.html"
+      "hazirlayan": "Mikail KORKMAZ (Muhasebe Uzmanı)",
+      "email": "mikail.korkmaz@hmb.gov.tr", "mkorkmaz5@gmail.com"
+      "webAdresi": "https://mkorkmaz5.github.io/index.html"
   },
   "yasal": [
     { "start": "01.01.1900", "end": "18.12.1984", "rate": 5.00, "aylik": 0.42 },
