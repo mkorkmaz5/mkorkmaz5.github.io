@@ -1,472 +1,369 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta charset="UTF-8">
-<meta http-equiv="X-UA-Compatible" content="IE=edge">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-<title>HESAPLAMA PROGRAMLARI | ANA MENÜ</title>
-<style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HESAPLAMA PROGRAMLARI | ANA MENÜ</title>
+  <style>
     * {
-        box-sizing: border-box;
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-        margin: 0;
-        padding: 0;
-        min-height: 100%;
-        background-color: #eef2f6;
-        color: #0f172a;
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
-    .portal-wrapper {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: 20px 16px 32px 16px;
+    body {
+      background-color: #f1f5f9;
+      color: #1e293b;
+      padding: 24px 16px;
     }
 
-    /* ÜST BAŞLIK BANNER */
-    .hero-card {
-        background: linear-gradient(135deg, #1f4e78 0%, #163a5a 100%);
-        color: #ffffff;
-        border-radius: 10px;
-        padding: 22px 24px;
-        margin-bottom: 18px;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 14px;
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
     }
-    .hero-title-group h1 {
-        margin: 0 0 6px 0;
-        font-size: 21px;
-        letter-spacing: 0.4px;
+
+    /* Üst Başlık Alanı */
+    .header-banner {
+      background: linear-gradient(135deg, #0f3d5e 0%, #164e78 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 4px 12px rgba(15, 61, 94, 0.15);
+      margin-bottom: 24px;
     }
-    .hero-title-group p {
-        margin: 0;
-        font-size: 13.5px;
-        color: #dbeafe;
+
+    .header-title h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 6px;
     }
-    .hero-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
+
+    .header-title p {
+      font-size: 14px;
+      color: #cbd5e1;
     }
+
+    .header-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .btn-header {
-        background-color: rgba(255, 255, 255, 0.16);
-        color: #ffffff;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        padding: 8px 14px;
-        border-radius: 6px;
-        font-size: 13px;
-        font-weight: bold;
-        cursor: pointer;
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        transition: background-color 0.15s;
-    }
-    .btn-header:hover {
-        background-color: rgba(255, 255, 255, 0.28);
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    /* 2x2 MODÜL KART IZGARASI */
-    .menu-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 16px;
+    .btn-header:hover {
+      background-color: rgba(255, 255, 255, 0.22);
     }
+
+    /* Modül Kartları Izgarası */
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 520px) {
+      .modules-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .module-card {
-        background: #ffffff;
-        border: 1px solid #cfd8e3;
-        border-radius: 8px;
-        padding: 20px 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-        transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
-        cursor: pointer;
-        text-decoration: none;
-        color: inherit;
-        position: relative;
-        overflow: hidden;
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid #e2e8f0;
+      border-top-width: 4px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      color: inherit;
     }
-    .module-card::before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 4px;
-        background-color: #1f4e78;
-    }
-    .module-card.accent-green::before { background-color: #2e7d32; }
-    .module-card.accent-amber::before { background-color: #d97706; }
-    .module-card.accent-indigo::before { background-color: #4338ca; }
 
     .module-card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 18px rgba(15, 23, 42, 0.10);
-        border-color: #93c5fd;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
     }
 
-    .card-badge {
-        display: inline-block;
-        font-size: 11px;
-        font-weight: bold;
-        color: #1f4e78;
-        background-color: #eff6ff;
-        border: 1px solid #bfdbfe;
-        padding: 3px 9px;
-        border-radius: 999px;
-        margin-bottom: 10px;
-        width: fit-content;
-    }
-    .module-card.accent-green .card-badge { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
-    .module-card.accent-amber .card-badge { color: #92400e; background: #fffbeb; border-color: #fde68a; }
-    .module-card.accent-indigo .card-badge { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
+    .card-blue { border-top-color: #2563eb; }
+    .card-green { border-top-color: #16a34a; }
+    .card-amber { border-top-color: #d97706; }
+    .card-indigo { border-top-color: #4f46e5; }
 
-    .card-title {
-        font-size: 16px;
-        font-weight: bold;
-        color: #0f172a;
-        margin: 0 0 8px 0;
-        line-height: 1.35;
-    }
-    .card-desc {
-        font-size: 13px;
-        color: #475569;
-        line-height: 1.5;
-        margin: 0 0 16px 0;
-    }
-    .card-action {
-        font-size: 13px;
-        font-weight: bold;
-        color: #1f4e78;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-top: 10px;
-        border-top: 1px solid #e2e8f0;
+    .module-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
     }
 
-    /* ALT BİLGİ ŞERİDİ */
-    .portal-footer {
-        margin-top: 22px;
-        padding: 12px 16px;
-        background: #ffffff;
-        border: 1px solid #cfd8e3;
-        border-radius: 6px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        font-size: 12.5px;
-        color: #475569;
-    }
-    .portal-footer a {
-        color: #1f4e78;
-        font-weight: bold;
-        text-decoration: none;
-    }
-    .portal-footer a:hover {
-        text-decoration: underline;
+    .badge-blue { background-color: #eff6ff; color: #1d4ed8; }
+    .badge-green { background-color: #f0fdf4; color: #15803d; }
+    .badge-amber { background-color: #fffbeb; color: #b45309; }
+    .badge-indigo { background-color: #eef2ff; color: #4338ca; }
+
+    .module-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 8px;
     }
 
-    /* MODAL */
+    .module-card p {
+      font-size: 14px;
+      color: #475569;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .module-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e3a8a;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    /* Alt Çubuk ve Ziyaretçi Sayacı */
+    .footer-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 24px;
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #475569;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-total {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 13px;
+      background-color: #f8fafc;
+      color: #334155;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Açılır Pencereler (Modal) */
     .modal-overlay {
-        display: none;
-        position: fixed;
-        inset: 0;
-        background: rgba(15, 23, 42, 0.55);
-        z-index: 10500;
-        align-items: center;
-        justify-content: center;
-        padding: 16px;
-        overflow: auto;
+      display: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.55);
+      z-index: 1000;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
     }
-    .modal-dialog {
-        background: #ffffff;
-        width: 100%;
-        max-width: 660px;
-        border-radius: 8px;
-        border: 1px solid #cbd5e1;
-        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-        overflow: hidden;
+
+    .modal-box {
+      background-color: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
     }
+
     .modal-header {
-        background-color: #1f4e78;
-        color: #ffffff;
-        padding: 12px 18px;
-        font-size: 15px;
-        font-weight: bold;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
     }
-    .modal-body {
-        padding: 18px 20px;
-        font-size: 14px;
-        line-height: 1.55;
-        color: #1e293b;
-        max-height: 76vh;
-        overflow-y: auto;
-    }
-    .about-text-block p { margin: 0 0 10px 0; }
-    .about-text-block p:last-child { margin-bottom: 0; }
-    .about-note-line {
-        padding: 8px 11px;
-        background-color: #fef3c7;
-        border: 1px solid #f59e0b;
-        border-radius: 5px;
-        color: #92400e;
-        font-size: 13px;
-        font-weight: bold;
-        margin: 10px 0;
-    }
-    .about-info-box {
-        margin-top: 14px;
-        padding: 12px 14px;
-        background-color: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-    }
-    .about-info-box table { width: 100%; border-collapse: collapse; }
-    .about-info-box td {
-        padding: 5px 2px;
-        font-size: 13.5px;
-        font-weight: bold;
-        color: #0f172a;
-        vertical-align: top;
-    }
-    .about-info-box a {
-        color: #1f4e78;
-        text-decoration: none;
-        border-bottom: 1px dashed #64748b;
-        word-break: break-all;
-    }
-    .about-info-box a:hover { border-bottom-style: solid; }
 
-    .rates-select-row {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 12px;
-        flex-wrap: wrap;
+    .modal-header h3 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f3d5e;
     }
-    .rates-select-row label {
-        font-size: 13px;
-        font-weight: bold;
-        color: #1f4e78;
-    }
-    .rates-select-row select {
-        flex: 1;
-        min-width: 240px;
-        padding: 7px 10px;
-        font-size: 13.5px;
-        font-weight: bold;
-        border: 1px solid #94a3b8;
-        border-radius: 4px;
-        background-color: #f8fafc;
-    }
-    .rates-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 13px;
-    }
-    .rates-table th {
-        background-color: #1f4e78;
-        color: #ffffff;
-        padding: 8px 6px;
-        text-align: center;
-        border: 1px solid #2d6291;
-    }
-    .rates-table td {
-        padding: 7px 6px;
-        text-align: center;
-        border: 1px solid #cbd5e1;
-        font-weight: bold;
-    }
-    .rates-table tbody tr:nth-child(even) { background-color: #f1f7fd; }
 
-    /* VERGİ ORANLARI AYARI STİLLERİ */
-    .settings-section-title {
-        font-size: 13px;
-        font-weight: bold;
-        color: #1f4e78;
-        background-color: #eff6ff;
-        border: 1px solid #bfdbfe;
-        padding: 7px 12px;
-        border-radius: 5px;
-        margin-bottom: 12px;
-    }
-    .settings-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        background-color: #f8fafc;
-        border: 1px solid #cbd5e1;
-        border-radius: 6px;
-        padding: 12px 14px;
-    }
-    .settings-row {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 14px;
-        padding-bottom: 8px;
-        border-bottom: 1px dashed #cbd5e1;
-    }
-    .settings-row:last-child {
-        padding-bottom: 0;
-        border-bottom: none;
-    }
-    .settings-row label {
-        font-size: 13.5px;
-        font-weight: bold;
-        color: #1e293b;
-        flex: 1;
-    }
-    .settings-input-group {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        width: 210px;
-        flex-shrink: 0;
-    }
-    .settings-input-group input {
-        width: 100%;
-        text-align: right;
-        background-color: #ffffff;
-        border: 1px solid #cbd5e1;
-        border-radius: 4px;
-        font-size: 15px;
-        font-weight: bold;
-        color: #0f172a;
-        padding: 6px 10px;
-        outline: none;
-    }
-    .settings-unit {
-        font-size: 13.5px;
-        font-weight: bold;
-        color: #1f4e78;
-        min-width: 26px;
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #64748b;
     }
 
     .modal-footer {
-        padding: 12px 20px;
-        background-color: #f1f5f9;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        border-top: 1px solid #e2e8f0;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
     }
-    .modal-footer.end-only {
-        justify-content: flex-end;
-    }
-    .btn-ok {
-        background-color: #1f4e78;
-        color: #ffffff;
-        border: none;
-        border-radius: 4px;
-        padding: 8px 20px;
-        font-size: 13.5px;
-        font-weight: bold;
-        cursor: pointer;
-    }
-    .btn-ok:hover { opacity: 0.92; }
 
-    @media (max-width: 600px) {
-        .menu-grid { grid-template-columns: 1fr; }
-        .hero-card { padding: 18px 16px; }
-        .hero-title-group h1 { font-size: 18px; }
-        .settings-row { flex-direction: column; align-items: stretch; }
-        .settings-input-group { width: 100%; }
+    .btn-close {
+      background-color: #0f3d5e;
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
     }
-</style>
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #f8fafc;
+      font-weight: 600;
+    }
+
+    select, input[type="password"] {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      margin-top: 6px;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
 
-<div class="portal-wrapper">
-    <!-- ÜST BANNER -->
-    <div class="hero-card">
-        <div class="hero-title-group">
-            <h1>HESAPLAMA PROGRAMLARI PORTALI</h1>
-            <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
+  <div class="container">
+    <!-- Üst Başlık -->
+    <header class="header-banner">
+      <div class="header-title">
+        <h1>HESAPLAMA PROGRAMLARI PORTALI</h1>
+        <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
+      </div>
+      <div class="header-buttons">
+        <button class="btn-header btn-settings" onclick="sifreSor()">⚙ Vergi Oranları Ayarı</button>
+        <button class="btn-header" onclick="openModal('modal-faiz')">📊 Güncel Faiz Oranları</button>
+        <button class="btn-header" onclick="openModal('modal-duyuru')">ℹ Bilgi & Duyurular</button>
+      </div>
+    </header>
+
+    <!-- Modül Kartları -->
+    <main class="modules-grid">
+      <a href="faiz.html" class="module-card card-blue">
+        <div>
+          <span class="module-badge badge-blue">1. MODÜL</span>
+          <h2>Faiz Hesaplama Programı</h2>
+          <p>Yasal, Gecikme Zammı, Tecil, Avans ve Reeskont faizlerini 360/365 gün esasına göre dönemsel kırılımlarla hesaplayın.</p>
         </div>
-        <div class="hero-actions">
-            <button type="button" class="btn-header" onclick="openTaxSettingsModal()">
-                <span>&#9881;</span><span>Vergi Oranları Ayarı</span>
-            </button>
-            <button type="button" class="btn-header" onclick="openRatesModal()">
-                <span>&#128202;</span><span>Güncel Faiz Oranları</span>
-            </button>
-            <button type="button" class="btn-header" onclick="openAboutModal()">
-                <span>&#8505;</span><span>Bilgi &amp; Duyurular</span>
-            </button>
+        <div class="module-link">
+          <span>Programı Aç</span>
+          <span>→</span>
         </div>
-    </div>
+      </a>
 
-    <!-- MODÜL KARTLARI (2x2) -->
-    <div class="menu-grid">
-        <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
-            <div>
-                <span class="card-badge">1. MODÜL</span>
-                <h2 class="card-title">Faiz Hesaplama Programı</h2>
-                <p class="card-desc">Yasal, Gecikme Zammı, Tecil, Avans ve Reeskont faizlerini 360/365 gün esasına göre dönemsel kırılımlarla hesaplayın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+      <a href="taksit.html" class="module-card card-green">
+        <div>
+          <span class="module-badge badge-green">2. MODÜL</span>
+          <h2>Taksitli Alacak Takip Programı</h2>
+          <p>Önce faiz sonra anapara (TBK m.100) veya birlikte tahsilat yöntemleriyle taksitli borç takibi ve A4 raporlama yapın.</p>
+        </div>
+        <div class="module-link">
+          <span>Programı Aç</span>
+          <span>→</span>
+        </div>
+      </a>
 
-        <a class="module-card accent-green" href="./Taksitli_Alacak_Takip_Programi.html">
-            <div>
-                <span class="card-badge">2. MODÜL</span>
-                <h2 class="card-title">Taksitli Alacak Takip Programı</h2>
-                <p class="card-desc">Önce faiz sonra anapara (TBK m.100) veya birlikte tahsilat yöntemleriyle taksitli borç takibi ve A4 raporlama yapın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+      <a href="ilam.html" class="module-card card-amber">
+        <div>
+          <span class="module-badge badge-amber">3. MODÜL</span>
+          <h2>İlama Bağlı Borçlar Hesaplama Programı</h2>
+          <p>Mahkeme ve icra dosyalarına ait alacak, faiz, serbest meslek makbuzu ve vergi borcu kesintilerini tek ekranda hesaplayın.</p>
+        </div>
+        <div class="module-link">
+          <span>Programı Aç</span>
+          <span>→</span>
+        </div>
+      </a>
 
-        <a class="module-card accent-amber" href="./Ilama_Bagli_Borclar_Programi.html">
-            <div>
-                <span class="card-badge">3. MODÜL</span>
-                <h2 class="card-title">İlama Bağlı Borçlar Hesaplama Programı</h2>
-                <p class="card-desc">Mahkeme ve icra dosyalarına ait alacak, faiz, serbest meslek makbuzu ve vergi borcu kesintilerini tek ekranda hesaplayın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
+      <a href="smm.html" class="module-card card-indigo">
+        <div>
+          <span class="module-badge badge-indigo">4. MODÜL</span>
+          <h2>Serbest Meslek Makbuzu Hesaplama</h2>
+          <p>Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
+        </div>
+        <div class="module-link">
+          <span>Programı Aç</span>
+          <span>→</span>
+        </div>
+      </a>
+    </main>
 
-        <a class="module-card accent-indigo" href="./Serbest_Meslek_Makbuzu_Programi.html">
-            <div>
-                <span class="card-badge">4. MODÜL</span>
-                <h2 class="card-title">Serbest Meslek Makbuzu Hesaplama</h2>
-                <p class="card-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
-    </div>
+    <!-- Alt Çubuk ve Ziyaretçi Sayacı -->
+    <footer class="footer-bar">
+      <div>
+        Hazırlayan : <strong>Mikail KORKMAZ</strong> (Muhasebe Uzmanı)
+      </div>
+      <div class="stat-total">
+        <span>👁️ Toplam Ziyaretçi: <strong id="total-visits">...</strong></span>
+      </div>
+    </footer>
+  </div>
 
-    <!-- ALT BİLGİ -->
-    <div class="portal-footer">
-        <span id="footerAuthor"></span>
-        <span id="footerYoutube"></span>
-    </div>
-</div>
+  <!-- MODAL 0: Şifre Girişi (Gün+Saat) -->
+  <div id="modal-sifre" class="modal-overlay" onclick="closeModalOnBg(event, 'modal-sifre')">
+    <div class="modal-box" style="max-width: 380px;">
+      <div class="modal-header">
+        <h3>🔒 Yönetici Doğrulaması</h3>
+        <button class="modal-close" onclick="closeModal('modal-sifre')">×</button>
+      </div>
+      <p style="font-size: 13px; color: #475569; margin-bottom: 10px;">Vergi oranları ayarlarını görüntülemek için şifreyi giriniz:</p>
+      <input type="password" id="sifre-input" placeholder="••••" onkeypress="if(event.key==='Enter') sifreKontrol()" />
+      <p id="sifre-hata" style="color: #dc2626; font-size: 12px; margin-top: 6px; display: none;">Hatalı şifre girdiniz.</p>
+      <div class="modal-footer" style="justify-content: flex-end; gap: 8px;">
 
 <!-- VERGİ ORANLARI AYARI MODALI -->
 <div id="taxSettingsModal" class="modal-overlay" onclick="if(event.target===this) closeTaxSettingsModal()">
