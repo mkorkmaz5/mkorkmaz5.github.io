@@ -73,7 +73,7 @@
         background-color: rgba(255, 255, 255, 0.28);
     }
 
-    /* 2x2 MODÜL KART IZGARASI */
+    /* MODÜL KART IZGARASI */
     .menu-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
@@ -107,6 +107,12 @@
     .module-card.accent-green::before { background-color: #2e7d32; }
     .module-card.accent-amber::before { background-color: #d97706; }
     .module-card.accent-indigo::before { background-color: #4338ca; }
+    .module-card.accent-rose::before { background-color: #be123c; }
+
+    /* 5. modülün geniş ekranda tam satır ortalı/dengeli görünmesi */
+    .module-card.span-2 {
+        grid-column: span 2;
+    }
 
     .module-card:hover {
         transform: translateY(-3px);
@@ -129,6 +135,7 @@
     .module-card.accent-green .card-badge { color: #166534; background: #f0fdf4; border-color: #bbf7d0; }
     .module-card.accent-amber .card-badge { color: #92400e; background: #fffbeb; border-color: #fde68a; }
     .module-card.accent-indigo .card-badge { color: #3730a3; background: #eef2ff; border-color: #c7d2fe; }
+    .module-card.accent-rose .card-badge { color: #9f1239; background: #fff1f2; border-color: #fecdd3; }
 
     .card-title {
         font-size: 16px;
@@ -385,6 +392,7 @@
 
     @media (max-width: 600px) {
         .menu-grid { grid-template-columns: 1fr; }
+        .module-card.span-2 { grid-column: span 1; }
         .hero-card { padding: 18px 16px; }
         .hero-title-group h1 { font-size: 18px; }
         .settings-row { flex-direction: column; align-items: stretch; }
@@ -399,7 +407,7 @@
     <div class="hero-card">
         <div class="hero-title-group">
             <h1>HESAPLAMA PROGRAMLARI PORTALI</h1>
-            <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
+            <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar, Serbest Meslek Makbuzu ve PDF Düzenleme Modülleri</p>
         </div>
         <div class="hero-actions">
             <button type="button" class="btn-header" onclick="openTaxSettingsModal()">
@@ -414,7 +422,7 @@
         </div>
     </div>
 
-    <!-- MODÜL KARTLARI (2x2) -->
+    <!-- MODÜL KARTLARI -->
     <div class="menu-grid">
         <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
             <div>
@@ -454,6 +462,17 @@
                 <span class="card-badge">4. MODÜL</span>
                 <h2 class="card-title">Serbest Meslek Makbuzu Hesaplama</h2>
                 <p class="card-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
+            </div>
+            <div class="card-action">
+                <span>Programı Aç</span><span>&rarr;</span>
+            </div>
+        </a>
+
+        <a class="module-card accent-rose span-2" href="./PDF_Duzenleme_Programi.html">
+            <div>
+                <span class="card-badge">5. MODÜL</span>
+                <h2 class="card-title">PDF Dosya Düzenleme Programı</h2>
+                <p class="card-desc">Bu modül PDF olan dosyalarınızın boyutunu küçültür, birden fazla PDF dosyanızı tek bir dosya olarak birleştirir, PDF dosyalarınızı UDF formatına dönüştürür ve Word (.doc) belgesi olarak dışa aktarır. Tüm işlemler kurumsal güvenlik gereği tarayıcınızda yerel olarak yapılır.</p>
             </div>
             <div class="card-action">
                 <span>Programı Aç</span><span>&rarr;</span>
