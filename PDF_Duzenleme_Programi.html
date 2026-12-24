@@ -77,6 +77,8 @@
         .btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn-primary { background-color: #1f4e78; color: #ffffff; }
         .btn-success { background-color: #2e7d32; color: #ffffff; }
+        .btn-danger { background-color: #dc2626; color: #ffffff; }
+        .btn-danger:hover:not(:disabled) { background-color: #b91c1c; }
         .btn-secondary { background-color: #ffffff; color: #334155; border-color: #cbd5e1; }
         .btn-danger-outline { background-color: #ffffff; color: #b91c1c; border-color: #fecaca; }
         .btn-sm { padding: 6px 10px; font-size: 12.5px; }
@@ -307,12 +309,12 @@
                     <div class="stat-box highlight"><div class="stat-label">WORD Boyutu</div><div class="stat-value" id="wResSize">-</div></div>
                 </div>
                 <div class="action-row">
+                    <button type="button" class="btn btn-danger btn-full" onclick="copyPageImageToClipboard()">&#128444; Seçili Sayfayı Görsel Olarak Panoya Kopyala (UYAP Editör Ctrl+V)</button>
+                </div>
+                <div class="action-row">
                     <button type="button" class="btn btn-success" style="flex:1;" onclick="downloadLastDoc()">&#11015; Word (.doc) İndir</button>
                     <button type="button" class="btn btn-primary" style="flex:1;" onclick="copyCleanText()">&#128203; Metni Panoya Kopyala</button>
                     <button type="button" class="btn btn-secondary" onclick="resetWord()">Yeni PDF</button>
-                </div>
-                <div class="action-row">
-                    <button type="button" class="btn btn-primary btn-full" onclick="copyPageImageToClipboard()">&#128444; Seçili Sayfayı Görsel Olarak Panoya Kopyala (UYAP Editör Ctrl+V)</button>
                 </div>
                 <div class="text-preview-box">
                     <div class="text-preview-header"><span>Dönüştürülen Dosya Metni</span><span id="wCharInfo">0 karakter</span></div>
@@ -546,8 +548,7 @@
         document.getElementById('wResSize').textContent = formatBytes(lastDocBlob.size);
         document.getElementById('wProgressWrap').classList.remove('show');
         document.getElementById('wResultWrap').classList.remove('hidden');
-        triggerDownload(lastDocBlob, lastDocName);
-        showAlert('wAlert', 'success', `<strong>${escapeHtml(lastDocName)}</strong> indirildi.`);
+        showAlert('wAlert', 'success', `<strong>${escapeHtml(lastDocName)}</strong> hazır. İndirmek için aşağıdaki <strong>Word (.doc) İndir</strong> butonuna tıklayabilirsiniz.`);
     }
 </script>
 </body>
