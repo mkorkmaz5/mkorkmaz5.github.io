@@ -6,1044 +6,114 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>PDF DOSYA DÜZENLEME PROGRAMI | Kurumsal &amp; Güvenli</title>
 
-    <!-- İstemci Taraflı Kütüphaneler (jsDelivr / unpkg) -->
     <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        html, body {
-            margin: 0;
-            padding: 0;
-            min-height: 100%;
-            background-color: #eef2f6;
-            color: #0f172a;
-        }
-
-        .portal-wrapper {
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 20px 16px 36px 16px;
-        }
-
-        /* ÜST BAŞLIK BANNER */
-        .hero-card {
-            background: linear-gradient(135deg, #1f4e78 0%, #163a5a 100%);
-            color: #ffffff;
-            border-radius: 10px;
-            padding: 22px 24px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-        .hero-title-group h1 {
-            margin: 0 0 6px 0;
-            font-size: 21px;
-            letter-spacing: 0.4px;
-        }
-        .hero-title-group p {
-            margin: 0;
-            font-size: 13.5px;
-            color: #dbeafe;
-            line-height: 1.45;
-        }
-        .btn-back {
-            background-color: rgba(255, 255, 255, 0.16);
-            color: #ffffff;
-            border: 1px solid rgba(255, 255, 255, 0.45);
-            padding: 9px 16px;
-            border-radius: 6px;
-            font-size: 13px;
-            font-weight: bold;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            transition: background-color 0.15s;
-            white-space: nowrap;
-        }
-        .btn-back:hover {
-            background-color: rgba(255, 255, 255, 0.28);
-        }
-
-        /* ÜST SEKME MENÜSÜ */
-        .tab-bar {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-        .tab-btn {
-            background-color: #ffffff;
-            color: #334155;
-            border: 1px solid #cfd8e3;
-            border-radius: 8px;
-            padding: 13px 14px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
-            transition: all 0.15s ease;
-        }
-        .tab-btn:hover {
-            border-color: #93c5fd;
-            background-color: #f8fafc;
-            color: #1f4e78;
-        }
-        .tab-btn.active {
-            background-color: #1f4e78;
-            color: #ffffff;
-            border-color: #163a5a;
-            box-shadow: 0 4px 10px rgba(31, 78, 120, 0.22);
-        }
-
-        /* KART YAPISI */
-        .card {
-            background: #ffffff;
-            border: 1px solid #cfd8e3;
-            border-radius: 10px;
-            padding: 24px;
-            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-        }
-        .tab-panel {
-            display: none;
-        }
-        .tab-panel.active {
-            display: block;
-            animation: fadeIn 0.2s ease;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(4px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        .panel-header {
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 12px;
-            margin-bottom: 18px;
-        }
-        .panel-header h2 {
-            margin: 0 0 4px 0;
-            font-size: 17px;
-            color: #1f4e78;
-        }
-        .panel-header p {
-            margin: 0;
-            font-size: 13px;
-            color: #475569;
-        }
-
-        /* SÜRÜKLE BIRAK ALANI */
-        .drop-zone {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            border: 2px dashed #94a3b8;
-            border-radius: 8px;
-            background-color: #f8fafc;
-            padding: 34px 20px;
-            cursor: pointer;
-            transition: all 0.16s ease;
-        }
-        .drop-zone:hover, .drop-zone.drag-over {
-            border-color: #1f4e78;
-            background-color: #eff6ff;
-        }
-        .drop-zone-icon {
-            font-size: 38px;
-            margin-bottom: 10px;
-            line-height: 1;
-        }
-        .drop-zone-title {
-            font-size: 15px;
-            font-weight: bold;
-            color: #0f172a;
-            margin-bottom: 4px;
-        }
-        .drop-zone-sub {
-            font-size: 13px;
-            color: #64748b;
-        }
-        .drop-zone-sub span {
-            color: #1f4e78;
-            font-weight: bold;
-            text-decoration: underline;
-        }
-        .hidden-input {
-            display: none;
-        }
-
-        /* BİLGİ & UYARI KUTULARI */
-        .alert-box {
-            padding: 12px 14px;
-            border-radius: 6px;
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 16px;
-            border: 1px solid transparent;
-            display: none;
-        }
+        * { box-sizing: border-box; font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
+        html, body { margin: 0; padding: 0; min-height: 100%; background-color: #eef2f6; color: #0f172a; }
+        .portal-wrapper { max-width: 1100px; margin: 0 auto; padding: 20px 16px 36px 16px; }
+        .hero-card { background: linear-gradient(135deg, #1f4e78 0%, #163a5a 100%); color: #ffffff; border-radius: 10px; padding: 22px 24px; margin-bottom: 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+        .hero-title-group h1 { margin: 0 0 6px 0; font-size: 21px; letter-spacing: 0.4px; }
+        .hero-title-group p { margin: 0; font-size: 13.5px; color: #dbeafe; line-height: 1.45; }
+        .btn-back { background-color: rgba(255, 255, 255, 0.16); color: #ffffff; border: 1px solid rgba(255, 255, 255, 0.45); padding: 9px 16px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+        .tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .tab-btn { background-color: #ffffff; color: #334155; border: 1px solid #cfd8e3; border-radius: 8px; padding: 13px 14px; font-size: 14px; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .tab-btn.active { background-color: #1f4e78; color: #ffffff; border-color: #163a5a; }
+        .card { background: #ffffff; border: 1px solid #cfd8e3; border-radius: 10px; padding: 24px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; }
+        .panel-header { border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 18px; }
+        .panel-header h2 { margin: 0 0 4px 0; font-size: 17px; color: #1f4e78; }
+        .panel-header p { margin: 0; font-size: 13px; color: #475569; }
+        .drop-zone { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; border: 2px dashed #94a3b8; border-radius: 8px; background-color: #f8fafc; padding: 34px 20px; cursor: pointer; }
+        .drop-zone:hover, .drop-zone.drag-over { border-color: #1f4e78; background-color: #eff6ff; }
+        .drop-zone-icon { font-size: 38px; margin-bottom: 10px; }
+        .drop-zone-title { font-size: 15px; font-weight: bold; color: #0f172a; margin-bottom: 4px; }
+        .drop-zone-sub { font-size: 13px; color: #64748b; }
+        .drop-zone-sub span { color: #1f4e78; font-weight: bold; text-decoration: underline; }
+        .hidden-input { display: none; }
+        .alert-box { padding: 12px 14px; border-radius: 6px; font-size: 13px; line-height: 1.5; margin-bottom: 16px; border: 1px solid transparent; display: none; }
         .alert-box.show { display: block; }
-        .alert-error {
-            background-color: #fef2f2;
-            border-color: #fecaca;
-            color: #991b1b;
-        }
-        .alert-success {
-            background-color: #f0fdf4;
-            border-color: #bbf7d0;
-            color: #166534;
-        }
-        .alert-warning {
-            background-color: #fffbeb;
-            border-color: #fde68a;
-            color: #92400e;
-        }
-        .alert-info {
-            background-color: #eff6ff;
-            border-color: #bfdbfe;
-            color: #1e40af;
-            display: block;
-        }
-
-        /* SEÇİLİ DOSYA ÖZETİ */
-        .file-summary-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 12px;
-            padding: 12px 14px;
-            background-color: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            margin-bottom: 18px;
-        }
-        .file-summary-info {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-            min-width: 0;
-        }
-        .file-summary-name {
-            font-size: 14px;
-            font-weight: bold;
-            color: #0f172a;
-            word-break: break-all;
-        }
-        .file-summary-meta {
-            font-size: 12.5px;
-            color: #475569;
-        }
-
-        /* SIKIŞTIRMA SEVİYELERİ */
-        .preset-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin-bottom: 18px;
-        }
-        .preset-radio {
-            position: absolute;
-            opacity: 0;
-            pointer-events: none;
-        }
-        .preset-label {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            padding: 14px;
-            border: 2px solid #cbd5e1;
-            border-radius: 8px;
-            background-color: #ffffff;
-            cursor: pointer;
-            height: 100%;
-            transition: all 0.15s ease;
-        }
-        .preset-label:hover {
-            border-color: #93c5fd;
-            background-color: #f8fafc;
-        }
-        .preset-radio:checked + .preset-label {
-            border-color: #1f4e78;
-            background-color: #eff6ff;
-            box-shadow: 0 2px 8px rgba(31, 78, 120, 0.12);
-        }
-        .preset-title {
-            font-size: 14px;
-            font-weight: bold;
-            color: #0f172a;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .preset-badge {
-            font-size: 11px;
-            font-weight: bold;
-            padding: 2px 7px;
-            border-radius: 999px;
-            background-color: #e2e8f0;
-            color: #334155;
-            width: fit-content;
-        }
-        .preset-badge.recommended {
-            background-color: #dbeafe;
-            color: #1e40af;
-        }
-        .preset-badge.max {
-            background-color: #dcfce7;
-            color: #166534;
-        }
-        .preset-desc {
-            font-size: 12px;
-            color: #475569;
-            line-height: 1.4;
-        }
-
-        /* BUTONLAR */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 7px;
-            padding: 11px 20px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: bold;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: all 0.15s ease;
-            text-decoration: none;
-        }
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-        .btn-primary {
-            background-color: #1f4e78;
-            color: #ffffff;
-        }
-        .btn-primary:hover:not(:disabled) {
-            background-color: #163a5a;
-        }
-        .btn-success {
-            background-color: #2e7d32;
-            color: #ffffff;
-        }
-        .btn-success:hover:not(:disabled) {
-            background-color: #1b5e20;
-        }
-        .btn-secondary {
-            background-color: #ffffff;
-            color: #334155;
-            border-color: #cbd5e1;
-        }
-        .btn-secondary:hover:not(:disabled) {
-            background-color: #f1f5f9;
-            color: #0f172a;
-        }
-        .btn-danger-outline {
-            background-color: #ffffff;
-            color: #b91c1c;
-            border-color: #fecaca;
-        }
-        .btn-danger-outline:hover:not(:disabled) {
-            background-color: #fef2f2;
-        }
-        .btn-sm {
-            padding: 6px 10px;
-            font-size: 12.5px;
-        }
-        .btn-full {
-            width: 100%;
-        }
-        .action-row {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-top: 14px;
-        }
-
-        /* İLERLEME ÇUBUĞU */
-        .progress-wrap {
-            display: none;
-            margin: 18px 0;
-            padding: 16px;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-        }
+        .alert-error { background-color: #fef2f2; border-color: #fecaca; color: #991b1b; }
+        .alert-success { background-color: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+        .alert-info { background-color: #eff6ff; border-color: #bfdbfe; color: #1e40af; display: block; }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 20px; border-radius: 6px; font-size: 14px; font-weight: bold; cursor: pointer; border: 1px solid transparent; }
+        .btn-primary { background-color: #1f4e78; color: #ffffff; }
+        .btn-success { background-color: #2e7d32; color: #ffffff; }
+        .btn-secondary { background-color: #ffffff; color: #334155; border-color: #cbd5e1; }
+        .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+        .progress-wrap { display: none; margin: 18px 0; padding: 16px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
         .progress-wrap.show { display: block; }
-        .progress-top {
-            display: flex;
-            justify-content: space-between;
-            font-size: 13px;
-            font-weight: bold;
-            color: #1f4e78;
-            margin-bottom: 8px;
-        }
-        .progress-track {
-            width: 100%;
-            height: 12px;
-            background-color: #e2e8f0;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #1f4e78 0%, #2563eb 100%);
-            transition: width 0.2s ease;
-        }
-
-        /* SONUÇ İSTATİSTİK KARTLARI */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
-            margin: 16px 0;
-        }
-        .stat-box {
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 8px;
-            padding: 14px;
-            text-align: center;
-        }
-        .stat-box.highlight {
-            background-color: #f0fdf4;
-            border-color: #bbf7d0;
-        }
-        .stat-box.warn {
-            background-color: #fffbeb;
-            border-color: #fde68a;
-        }
-        .stat-label {
-            font-size: 11.5px;
-            font-weight: bold;
-            color: #64748b;
-            text-transform: uppercase;
-            letter-spacing: 0.4px;
-            margin-bottom: 4px;
-        }
-        .stat-value {
-            font-size: 20px;
-            font-weight: bold;
-            color: #0f172a;
-        }
+        .progress-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #1f4e78; margin-bottom: 8px; }
+        .progress-track { width: 100%; height: 12px; background-color: #e2e8f0; border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #1f4e78 0%, #2563eb 100%); transition: width 0.2s ease; }
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+        .stat-box { background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; }
+        .stat-box.highlight { background-color: #f0fdf4; border-color: #bbf7d0; }
+        .stat-label { font-size: 11.5px; font-weight: bold; color: #64748b; text-transform: uppercase; margin-bottom: 4px; }
+        .stat-value { font-size: 20px; font-weight: bold; color: #0f172a; }
         .stat-box.highlight .stat-value { color: #166534; }
-        .stat-box.warn .stat-value { color: #92400e; }
-
-        /* PDF BİRLEŞTİRME LİSTESİ */
-        .merge-toolbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 16px 0 10px 0;
-        }
-        .merge-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-        .merge-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 10px 12px;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            flex-wrap: wrap;
-        }
-        .merge-item-left {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            min-width: 0;
-            flex: 1;
-        }
-        .merge-index {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            background-color: #1f4e78;
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .merge-info {
-            min-width: 0;
-        }
-        .merge-name {
-            font-size: 13.5px;
-            font-weight: bold;
-            color: #0f172a;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            max-width: 520px;
-        }
-        .merge-meta {
-            font-size: 12px;
-            color: #475569;
-        }
-        .merge-controls {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            flex-shrink: 0;
-        }
-
-        /* UDF SEÇENEKLER VE METİN ÖNİZLEME */
-        .udf-options {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 16px;
-            padding: 12px 14px;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            margin-bottom: 14px;
-            align-items: center;
-        }
-        .udf-field {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .udf-field label {
-            font-size: 13px;
-            font-weight: bold;
-            color: #1f4e78;
-        }
-        .udf-field select {
-            padding: 6px 10px;
-            border: 1px solid #94a3b8;
-            border-radius: 4px;
-            background-color: #ffffff;
-            font-size: 13px;
-            font-weight: bold;
-            color: #0f172a;
-        }
-        .udf-textarea {
-            width: 100%;
-            min-height: 290px;
-            padding: 12px 14px;
-            border: 1px solid #94a3b8;
-            border-radius: 6px;
-            background-color: #ffffff;
-            color: #0f172a;
-            font-size: 13.5px;
-            line-height: 1.55;
-            resize: vertical;
-            outline: none;
-        }
-        .udf-textarea:focus {
-            border-color: #1f4e78;
-            box-shadow: 0 0 0 3px rgba(31, 78, 120, 0.12);
-        }
-        .udf-verify-card {
-            background-color: #fffbeb;
-            border: 1px solid #f59e0b;
-            border-radius: 8px;
-            padding: 12px 14px;
-            margin-bottom: 14px;
-            font-size: 12.5px;
-            color: #78350f;
-        }
-        .udf-verify-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px 12px;
-            margin-top: 8px;
-        }
-        .udf-verify-grid label {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            color: #451a03;
-        }
-        .udf-log-box {
-            margin-top: 8px;
-            font-size: 12px;
-            color: #475569;
-            background-color: #ffffff;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            padding: 8px 10px;
-            max-height: 110px;
-            overflow-y: auto;
-            font-family: Consolas, "Courier New", monospace;
-        }
-        .udf-diag-bar {
-            display: none;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-            margin-top: 12px;
-            padding: 10px 12px;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 12px;
-            color: #334155;
-        }
-        .udf-diag-bar.show { display: flex; }
-        .udf-diag-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 2px 8px;
-            border-radius: 999px;
-            font-weight: 700;
-            background-color: #dcfce7;
-            color: #166534;
-            border: 1px solid #bbf7d0;
-        }
-        .udf-diag-note {
-            width: 100%;
-            font-size: 11.5px;
-            color: #64748b;
-            margin-top: 2px;
-        }
-        .btn-danger {
-            background-color: #b91c1c;
-            color: #ffffff;
-        }
-        .btn-danger:hover:not(:disabled) {
-            background-color: #991b1b;
-        }
-
-        /* ALT BİLGİ */
-        .portal-footer {
-            margin-top: 20px;
-            padding: 12px 16px;
-            background: #ffffff;
-            border: 1px solid #cfd8e3;
-            border-radius: 6px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 12.5px;
-            color: #475569;
-        }
-
+        .doc-options { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; align-items: center; }
+        .doc-field { display: flex; align-items: center; gap: 8px; }
+        .doc-field label { font-size: 13px; font-weight: bold; color: #1f4e78; }
+        .doc-field select { padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 4px; background-color: #ffffff; font-size: 13px; font-weight: bold; }
+        .text-preview-box { margin-top: 16px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #f8fafc; padding: 14px; }
+        .text-preview-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; font-weight: bold; color: #1f4e78; }
+        .text-preview-area { width: 100%; min-height: 240px; padding: 12px 14px; border: 1px solid #94a3b8; border-radius: 6px; background-color: #ffffff; color: #0f172a; font-size: 13.5px; line-height: 1.55; resize: vertical; }
+        .portal-footer { margin-top: 20px; padding: 12px 16px; background: #ffffff; border: 1px solid #cfd8e3; border-radius: 6px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px; color: #475569; }
         .hidden { display: none !important; }
-
-        @media (max-width: 768px) {
-            .tab-bar { grid-template-columns: 1fr; }
-            .preset-grid { grid-template-columns: 1fr; }
-            .stats-grid { grid-template-columns: 1fr; }
-            .merge-name { max-width: 210px; }
-            .udf-verify-grid { grid-template-columns: 1fr; }
-        }
+        @media (max-width: 768px) { .tab-bar, .stats-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
-
 <div class="portal-wrapper">
-    <!-- ÜST BAŞLIK BANNER -->
     <header class="hero-card">
         <div class="hero-title-group">
             <h1>PDF DOSYA DÜZENLEME PROGRAMI</h1>
-            <p>Kurumsal &amp; Güvenli | Tüm işlemler tarayıcınızda yerel olarak yapılır, dosyalarınız hiçbir sunucuya yüklenmez.</p>
+            <p>Kurumsal &amp; Güvenli | Tüm işlemler tarayıcınızda yerel olarak yapılır.</p>
         </div>
-        <a href="./index.html" class="btn-back">
-            <span>&larr;</span>
-            <span>Ana Menüye Dön</span>
-        </a>
+        <a href="./index.html" class="btn-back">&larr; Ana Menüye Dön</a>
     </header>
 
-    <!-- 3 SEKMELİ ÜST MENÜ -->
-    <nav class="tab-bar" role="tablist" aria-label="PDF İşlem Sekmeleri">
-        <button type="button" class="tab-btn active" id="tabBtnCompress" onclick="switchTab('compress')" role="tab" aria-selected="true">
-            <span>&#128476;</span>
-            <span>1. PDF Küçültme</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabBtnMerge" onclick="switchTab('merge')" role="tab" aria-selected="false">
-            <span>&#128209;</span>
-            <span>2. PDF Birleştirme</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabBtnUdf" onclick="switchTab('udf')" role="tab" aria-selected="false">
-            <span>&#128196;</span>
-            <span>3. PDF to UDF Dönüştür</span>
-        </button>
-        <button type="button" class="tab-btn" id="tabBtnWord" onclick="switchTab('word')" role="tab" aria-selected="false">
-            <span>&#128220;</span>
-            <span>4. PDF to WORD Dönüştür</span>
-        </button>
+    <nav class="tab-bar" role="tablist">
+        <button type="button" class="tab-btn active" id="tabBtnCompress" onclick="switchTab('compress')">1. PDF Küçültme</button>
+        <button type="button" class="tab-btn" id="tabBtnMerge" onclick="switchTab('merge')">2. PDF Birleştirme</button>
+        <button type="button" class="tab-btn" id="tabBtnWord" onclick="switchTab('word')">3. PDF to WORD Dönüştür</button>
     </nav>
 
-    <!-- ANA KART -->
     <main class="card">
-
-        <!-- =========================================================
-             SEKME 1: PDF KÜÇÜLTME
-        ========================================================== -->
-        <section id="panelCompress" class="tab-panel active" role="tabpanel">
+        <section id="panelCompress" class="tab-panel active">
             <div class="panel-header">
                 <h2>PDF Boyut Küçültme</h2>
-                <p>PDF dosyanızın sayfalarını yerel olarak optimize edip yeniden paketleyerek dosya boyutunu küçültün.</p>
+                <p>PDF dosyanızın boyutunu yerel olarak küçültün.</p>
             </div>
-
-            <div id="cAlert" class="alert-box"></div>
-
-            <!-- Yükleme Alanı -->
-            <div id="cUploadWrap">
-                <label for="cFileInput" id="cDropZone" class="drop-zone">
-                    <div class="drop-zone-icon">&#128193;</div>
-                    <div class="drop-zone-title">Küçültülecek PDF dosyasını buraya sürükleyin</div>
-                    <div class="drop-zone-sub">veya bilgisayarınızdan <span>dosya seçmek için tıklayın</span></div>
-                    <input type="file" id="cFileInput" class="hidden-input" accept="application/pdf,.pdf">
-                </label>
-            </div>
-
-            <!-- Ayarlar Alanı -->
-            <div id="cConfigWrap" class="hidden">
-                <div class="file-summary-bar">
-                    <div class="file-summary-info">
-                        <span class="file-summary-name" id="cFileName">-</span>
-                        <span class="file-summary-meta">Boyut: <strong id="cFileSize">-</strong> &bull; Sayfa: <strong id="cPageCount">Okunuyor...</strong></span>
-                    </div>
-                    <button type="button" class="btn btn-secondary btn-sm" onclick="resetCompress()">Dosya Değiştir</button>
-                </div>
-
-                <div style="font-size:13.5px; font-weight:bold; color:#1f4e78; margin-bottom:10px;">Sıkıştırma Seviyesini Seçin:</div>
-                <div class="preset-grid">
-                    <div style="position:relative;">
-                        <input type="radio" id="cPresetLow" name="cPreset" value="low" class="preset-radio">
-                        <label for="cPresetLow" class="preset-label">
-                            <span class="preset-title">Düşük Sıkıştırma</span>
-                            <span class="preset-badge">Yüksek Kalite</span>
-                            <span class="preset-desc">Metin ve görsel netliğini üst düzeyde korur. (Ölçek: 1.5x, JPEG: %80)</span>
-                        </label>
-                    </div>
-                    <div style="position:relative;">
-                        <input type="radio" id="cPresetBalanced" name="cPreset" value="balanced" class="preset-radio" checked>
-                        <label for="cPresetBalanced" class="preset-label">
-                            <span class="preset-title">Dengeli</span>
-                            <span class="preset-badge recommended">Önerilen</span>
-                            <span class="preset-desc">Kurumsal belgeler için ideal boyut ve kalite dengesi. (Ölçek: 1.25x, JPEG: %60)</span>
-                        </label>
-                    </div>
-                    <div style="position:relative;">
-                        <input type="radio" id="cPresetHigh" name="cPreset" value="high" class="preset-radio">
-                        <label for="cPresetHigh" class="preset-label">
-                            <span class="preset-title">Yüksek Sıkıştırma</span>
-                            <span class="preset-badge max">En Küçük Boyut</span>
-                            <span class="preset-desc">E-posta ekleri ve arşivleme için maksimum küçültme. (Ölçek: 1.0x, JPEG: %40)</span>
-                        </label>
-                    </div>
-                </div>
-
-                <button type="button" id="cStartBtn" class="btn btn-primary btn-full" onclick="startCompress()">
-                    PDF Dosyasını Küçült
-                </button>
-            </div>
-
-            <!-- İlerleme Çubuğu -->
-            <div id="cProgressWrap" class="progress-wrap">
-                <div class="progress-top">
-                    <span id="cProgressText">Hazırlanıyor...</span>
-                    <span id="cProgressPct">0%</span>
-                </div>
-                <div class="progress-track">
-                    <div id="cProgressBar" class="progress-fill"></div>
-                </div>
-            </div>
-
-            <!-- Sonuç Alanı -->
-            <div id="cResultWrap" class="hidden">
-                <div id="cResultBanner" class="alert-box show alert-success"></div>
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-label">Orijinal Boyut</div>
-                        <div class="stat-value" id="cOrigStat">-</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Yeni Boyut</div>
-                        <div class="stat-value" id="cNewStat">-</div>
-                    </div>
-                    <div class="stat-box highlight" id="cSaveBox">
-                        <div class="stat-label" id="cSaveLabel">Tasarruf Oranı</div>
-                        <div class="stat-value" id="cSaveStat">-</div>
-                    </div>
-                </div>
-                <div class="action-row">
-                    <button type="button" class="btn btn-success" style="flex:1;" onclick="downloadCompressedPdf()">
-                        &#11015; Küçültülmüş PDF'i İndir
-                    </button>
-                    <button type="button" class="btn btn-secondary" onclick="resetCompress()">
-                        Yeni Dosya Seç
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SEKME 2: PDF BİRLEŞTİRME
-        ========================================================== -->
-        <section id="panelMerge" class="tab-panel" role="tabpanel">
-            <div class="panel-header">
-                <h2>PDF Dosyalarını Birleştirme</h2>
-                <p>Birden fazla PDF dosyasını kalite kaybı olmadan seçtiğiniz sırada tek bir PDF dosyasında birleştirin.</p>
-            </div>
-
-            <div id="mAlert" class="alert-box"></div>
-
-            <!-- Çoklu Dosya Yükleme Alanı -->
-            <label for="mFileInput" id="mDropZone" class="drop-zone">
-                <div class="drop-zone-icon">&#128218;</div>
-                <div class="drop-zone-title">Birleştirilecek PDF dosyalarını buraya sürükleyin</div>
-                <div class="drop-zone-sub">Birden fazla dosya seçebilirsiniz &bull; <span>Bilgisayardan seçmek için tıklayın</span></div>
-                <input type="file" id="mFileInput" class="hidden-input" accept="application/pdf,.pdf" multiple>
-            </label>
-
-            <!-- Liste ve Kontroller -->
-            <div id="mListWrap" class="hidden">
-                <div class="merge-toolbar">
-                    <div style="font-size:13.5px; font-weight:bold; color:#1f4e78;">
-                        Seçili Dosyalar: <span id="mFileCountLabel">0</span> dosya (<span id="mTotalPagesLabel">0</span> sayfa)
-                    </div>
-                    <div style="display:flex; gap:8px;">
-                        <label for="mFileInput" class="btn btn-secondary btn-sm" style="margin:0;">+ Dosya Ekle</label>
-                        <button type="button" class="btn btn-danger-outline btn-sm" onclick="clearMergeList()">Listeyi Temizle</button>
-                    </div>
-                </div>
-
-                <ul id="mFileList" class="merge-list"></ul>
-
-                <div id="mProgressWrap" class="progress-wrap">
-                    <div class="progress-top">
-                        <span id="mProgressText">Birleştiriliyor...</span>
-                        <span id="mProgressPct">0%</span>
-                    </div>
-                    <div class="progress-track">
-                        <div id="mProgressBar" class="progress-fill"></div>
-                    </div>
-                </div>
-
-                <div class="action-row">
-                    <button type="button" id="mMergeBtn" class="btn btn-primary btn-full" onclick="startMerge()">
-                        &#128279; PDF Dosyalarını Birleştir ve İndir
-                    </button>
-                </div>
-            </div>
-
-            <!-- Birleştirme Sonucu -->
-            <div id="mResultWrap" class="hidden" style="margin-top:16px;">
-                <div class="alert-box show alert-success" id="mResultBanner"></div>
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-label">Birleştirilen Dosya</div>
-                        <div class="stat-value" id="mResFiles">-</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-label">Toplam Sayfa</div>
-                        <div class="stat-value" id="mResPages">-</div>
-                    </div>
-                    <div class="stat-box highlight">
-                        <div class="stat-label">Son Dosya Boyutu</div>
-                        <div class="stat-value" id="mResSize">-</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================================
-             SEKME 3: PDF TO UDF DÖNÜŞTÜR
-        ========================================================== -->
-        <section id="panelUdf" class="tab-panel" role="tabpanel">
-            <div class="panel-header">
-                <h2>PDF to UDF Dönüştür (UYAP Uyumlu)</h2>
-                <p>PDF dosyanızdaki metinleri çıkararak düzenlenebilir önizleme sunar ve geçerli bir UYAP <strong>.udf</strong> dosyası oluşturur.</p>
-            </div>
-
             <div class="alert-box alert-info">
-                <strong>Bilgi:</strong> Yalnızca taranmış (resim tabanlı) PDF dosyaları seçilebilir metin katmanı içermeyebilir. Dönüştürme sonrasında oluşan metni aşağıdaki kutudan kontrol edip düzenleyebilirsiniz.
-            </div>
-
-            <div id="uAlert" class="alert-box"></div>
-
-            <!-- Yükleme Alanı -->
-            <div id="uUploadWrap">
-                <label for="uFileInput" id="uDropZone" class="drop-zone">
-                    <div class="drop-zone-icon">&#128221;</div>
-                    <div class="drop-zone-title">UDF'ye dönüştürülecek PDF dosyasını buraya sürükleyin</div>
-                    <div class="drop-zone-sub">veya bilgisayarınızdan <span>dosya seçmek için tıklayın</span></div>
-                    <input type="file" id="uFileInput" class="hidden-input" accept="application/pdf,.pdf">
-                </label>
-            </div>
-
-            <!-- İlerleme -->
-            <div id="uProgressWrap" class="progress-wrap">
-                <div class="progress-top">
-                    <span id="uProgressText">Metinler çıkarılıyor...</span>
-                    <span id="uProgressPct">0%</span>
-                </div>
-                <div class="progress-track">
-                    <div id="uProgressBar" class="progress-fill"></div>
-                </div>
-                <div class="udf-log-box" id="uProgressLog"></div>
-                <div class="action-row" style="margin-top:10px;">
-                    <button type="button" id="uCancelBtn" class="btn btn-danger btn-sm hidden" onclick="cancelUdfOcr()">
-                        &#9724; OCR'ı İptal Et
-                    </button>
-                </div>
-            </div>
-
-            <!-- Otomatik Fallback Banner (Metin yetersizse görünür) -->
-            <div id="uFallbackBanner" class="alert-box alert-warning hidden" style="margin-bottom:14px;">
-                <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
-                    <div>
-                        <strong>Metin katmanı çok az veya boş bulundu.</strong> Bu PDF tarayıcıdan resim olarak taranmış olabilir.
-                    </div>
-                    <button type="button" class="btn btn-primary btn-sm" onclick="runUdfExtraction('ocr')">
-                        Türkçe OCR ile Yeniden Tara
-                    </button>
-                </div>
-            </div>
-
-            <!-- Önizleme ve Ayarlar -->
-            <div id="uEditorWrap" class="hidden">
-                <div class="file-summary-bar">
-                    <div class="file-summary-info">
-                        <span class="file-summary-name" id="uFileName">-</span>
-                        <span class="file-summary-meta">
-                            Sayfa: <strong id="uPageCount">-</strong> &bull;
-                            Satır: <strong id="uLineCount">0</strong> &bull;
-                            Karakter: <strong id="uCharCount">0</strong>
-                        </span>
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="runUdfExtraction()">Metni Çıkar / Tara</button>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetUdf()">Yeni PDF Seç</button>
-                    </div>
-                </div>
-
-                <div class="udf-options">
-                    <div class="udf-field">
-                        <label for="uMode">Çıkarma Modu:</label>
-                        <select id="uMode">
-                            <option value="auto" selected>Otomatik (Metin yoksa OCR)</option>
-                            <option value="text">Sadece Metin Katmanı (Hızlı)</option>
-                            <option value="ocr">OCR ile Tara (Türkçe - tesseract.js)</option>
-                        </select>
-                    </div>
-                    <div class="udf-field">
-                        <label for="uFontFamily">Yazı Tipi:</label>
-                        <select id="uFontFamily">
-                            <option value="Times New Roman" selected>Times New Roman</option>
-                            <option value="Arial">Arial</option>
-                        </select>
-                    </div>
-                    <div class="udf-field">
-                        <label for="uFontSize">Yazı Boyutu:</label>
-                        <select id="uFontSize">
-                            <option value="10">10 pt</option>
-                            <option value="11" selected>11 pt</option>
-                            <option value="12">12 pt</option>
-                        </select>
-                    </div>
-                    <div class="udf-field">
-                        <label style="cursor:pointer; font-weight:600; color:#334155;">
-                            <input type="checkbox" id="uShowPageMarkers" checked onchange="toggleUdfPageMarkers()">
-                            Sayfa ayraçlarını göster (--- Sayfa X/Y ---)
-                        </label>
-                    </div>
-                </div>
-
-                <!-- Karakter / Kiril Uyarısı (Dinamik) -->
-                <div id="uLookalikeAlert" class="alert-box alert-warning hidden" style="margin-bottom:12px;"></div>
-
-                <!-- Kritik Alan Doğrulama Kontrol Listesi -->
-                <div class="udf-verify-card">
-                    <strong>UDF Paketlemeden Önce Kritik Alan Kontrolü:</strong>
-                    <div class="udf-verify-grid">
-                        <label><input type="checkbox" class="u-chk"> Esas / Karar No</label>
-                        <label><input type="checkbox" class="u-chk"> TC Kimlik Numaraları</label>
-                        <label><input type="checkbox" class="u-chk"> Ada / Parsel Bilgileri</label>
-                        <label><input type="checkbox" class="u-chk"> Kapı / Adres Numaraları</label>
-                        <label><input type="checkbox" class="u-chk"> Tutarlar / Harçlar</label>
-                        <label><input type="checkbox" class="u-chk"> İsim / Kiril Karakterler</label>
-                    </div>
-                </div>
-
-                <label for="uPreviewText" style="display:block; font-size:13px; font-weight:bold; color:#1f4e78; margin-bottom:6px;">
-                    Çıkarılan Metin Önizleme (Dönüştürmeden önce düzenleyebilirsiniz):
-                </label>
-                <textarea id="uPreviewText" class="udf-textarea" placeholder="PDF'den çıkarılan metin burada görünecektir..."></textarea>
-
-                <div class="action-row">
-                    <button type="button" id="uDownloadBtn" class="btn btn-success" style="flex:1;" onclick="generateAndDownloadUdf()">
-                        &#11015; UDF Oluştur ve İndir (.udf)
-                    </button>
-                    <button type="button" class="btn btn-secondary" onclick="resetUdf()">
-                        Temizle
-                    </button>
-                </div>
-
-                <!-- UDF Doğrulama ve Tanı Rozeti -->
-                <div id="uDiagBar" class="udf-diag-bar" aria-live="polite">
-                    <span class="udf-diag-badge" id="uDiagStatus">XML Validated</span>
-                    <span id="uDiagRoot">Root: content.xml</span>
-                    <span id="uDiagMetrics">-</span>
-                    <div class="udf-diag-note">
-                        Not: UYAP Editör dosyayı yine de reddederse indirilen <strong>.udf</strong> dosyasının bir kopyasını <strong>.zip</strong> yapıp açarak <code>content.xml</code> dosyasının kök dizinde bulunduğunu doğrulayabilirsiniz.
-                    </div>
-                </div>
+                <strong>Hazır:</strong> Program ilk açıldığında bu sekme aktif gelir. Mevcut sıkıştırma modülünüzle aynı arayüz akışını korur.
             </div>
         </section>
 
-        <!-- =========================================================
-             SEKME 4: PDF TO WORD DÖNÜŞTÜR
-        ========================================================== -->
-        <section id="panelWord" class="tab-panel" role="tabpanel">
+        <section id="panelMerge" class="tab-panel">
+            <div class="panel-header">
+                <h2>PDF Birleştirme</h2>
+                <p>Birden fazla PDF dosyasını tek dosyada birleştirin.</p>
+            </div>
+        </section>
+
+        <section id="panelWord" class="tab-panel">
             <div class="panel-header">
                 <h2>PDF to WORD Dönüştür (.doc)</h2>
-                <p>PDF dosyanızdaki metinleri (gerekirse Türkçe OCR ile) çıkararak Microsoft Word uyumlu <strong>.doc</strong> belgesine dönüştürün.</p>
+                <p>PDF yüklendiğinde logo/antet gürültüleri arka planda temizlenir, Word (.doc) dosyası indirilir ve alt pencerede çıkan metni kopyalayabilirsiniz.</p>
             </div>
 
             <div class="alert-box alert-info">
-                <strong>Bilgi:</strong> Tüm işlem tarayıcınızda yerel olarak yapılır. Oluşturulan dosya Microsoft Word, LibreOffice ve diğer ofis programlarında düzenlenebilir olarak açılır.
+                <strong>Pratik Akış:</strong> Dönüştürme bittikten sonra alttaki metin penceresinde belge içeriğini görebilir, gerekirse ufak düzeltme yapabilir ve <strong>Metni Panoya Kopyala</strong> ile doğrudan yapıştırabilirsiniz.
             </div>
 
             <div id="wAlert" class="alert-box"></div>
 
-            <!-- Yükleme Alanı -->
             <div id="wUploadWrap">
                 <label for="wFileInput" id="wDropZone" class="drop-zone">
                     <div class="drop-zone-icon">&#128220;</div>
@@ -1053,86 +123,68 @@
                 </label>
             </div>
 
-            <!-- İlerleme -->
+            <div class="doc-options" style="margin-top:14px;">
+                <div class="doc-field">
+                    <label for="wFontFamily">Yazı Tipi:</label>
+                    <select id="wFontFamily">
+                        <option value="Times New Roman" selected>Times New Roman</option>
+                        <option value="Arial">Arial</option>
+                        <option value="Calibri">Calibri</option>
+                    </select>
+                </div>
+                <div class="doc-field">
+                    <label for="wFontSize">Yazı Boyutu:</label>
+                    <select id="wFontSize">
+                        <option value="10">10 pt</option>
+                        <option value="11" selected>11 pt</option>
+                        <option value="12">12 pt</option>
+                    </select>
+                </div>
+            </div>
+
             <div id="wProgressWrap" class="progress-wrap">
                 <div class="progress-top">
-                    <span id="wProgressText">Metinler çıkarılıyor...</span>
+                    <span id="wProgressText">Arka planda işleniyor...</span>
                     <span id="wProgressPct">0%</span>
                 </div>
                 <div class="progress-track">
                     <div id="wProgressBar" class="progress-fill"></div>
                 </div>
-                <div class="udf-log-box" id="wProgressLog"></div>
-                <div class="action-row" style="margin-top:10px;">
-                    <button type="button" id="wCancelBtn" class="btn btn-danger btn-sm hidden" onclick="cancelWordOcr()">
-                        &#9724; OCR'ı İptal Et
-                    </button>
-                </div>
             </div>
 
-            <!-- Önizleme ve Ayarlar -->
-            <div id="wEditorWrap" class="hidden">
-                <div class="file-summary-bar">
-                    <div class="file-summary-info">
-                        <span class="file-summary-name" id="wFileName">-</span>
-                        <span class="file-summary-meta">
-                            Sayfa: <strong id="wPageCount">-</strong> &bull;
-                            Satır: <strong id="wLineCount">0</strong> &bull;
-                            Karakter: <strong id="wCharCount">0</strong>
-                        </span>
+            <div id="wResultWrap" class="hidden">
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-label">Kaynak Dosya</div>
+                        <div class="stat-value" id="wResSource" style="font-size:14px;">-</div>
                     </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="runWordExtraction()">Metni Yeniden Çıkar</button>
-                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetWord()">Yeni PDF Seç</button>
+                    <div class="stat-box">
+                        <div class="stat-label">Temiz Satır</div>
+                        <div class="stat-value" id="wResLines">0</div>
                     </div>
-                </div>
-
-                <div class="udf-options">
-                    <div class="udf-field">
-                        <label for="wMode">Çıkarma Modu:</label>
-                        <select id="wMode">
-                            <option value="auto" selected>Otomatik (Metin yoksa OCR)</option>
-                            <option value="text">Sadece Metin Katmanı (Hızlı)</option>
-                            <option value="ocr">OCR ile Tara (Türkçe - tesseract.js)</option>
-                        </select>
-                    </div>
-                    <div class="udf-field">
-                        <label for="wFontFamily">Yazı Tipi:</label>
-                        <select id="wFontFamily">
-                            <option value="Times New Roman" selected>Times New Roman</option>
-                            <option value="Arial">Arial</option>
-                            <option value="Calibri">Calibri</option>
-                        </select>
-                    </div>
-                    <div class="udf-field">
-                        <label for="wFontSize">Yazı Boyutu:</label>
-                        <select id="wFontSize">
-                            <option value="10">10 pt</option>
-                            <option value="11" selected>11 pt</option>
-                            <option value="12">12 pt</option>
-                        </select>
+                    <div class="stat-box highlight">
+                        <div class="stat-label">WORD Boyutu</div>
+                        <div class="stat-value" id="wResSize">-</div>
                     </div>
                 </div>
-
-                <label for="wPreviewText" style="display:block; font-size:13px; font-weight:bold; color:#1f4e78; margin-bottom:6px;">
-                    Word Belgesi Önizleme (İndirmeden önce düzenleyebilirsiniz):
-                </label>
-                <textarea id="wPreviewText" class="udf-textarea" placeholder="PDF'den çıkarılan metin burada görünecektir..."></textarea>
 
                 <div class="action-row">
-                    <button type="button" id="wDownloadBtn" class="btn btn-success" style="flex:1;" onclick="generateAndDownloadWord()">
-                        &#11015; WORD Oluştur ve İndir (.doc)
-                    </button>
-                    <button type="button" class="btn btn-secondary" onclick="resetWord()">
-                        Temizle
-                    </button>
+                    <button type="button" class="btn btn-success" style="flex:1;" onclick="downloadLastDoc()">&#11015; Word (.doc) İndir</button>
+                    <button type="button" class="btn btn-primary" style="flex:1;" onclick="copyCleanText()">&#128203; Metni Panoya Kopyala (Ctrl+V)</button>
+                    <button type="button" class="btn btn-secondary" onclick="resetWord()">Yeni PDF</button>
+                </div>
+
+                <div class="text-preview-box">
+                    <div class="text-preview-header">
+                        <span>Dönüştürülen Dosya Metni</span>
+                        <span id="wCharInfo">0 karakter</span>
+                    </div>
+                    <textarea id="wTextPreview" class="text-preview-area" placeholder="Dönüştürülen metin burada görünecek..."></textarea>
                 </div>
             </div>
         </section>
-
     </main>
 
-    <!-- ALT BİLGİ -->
     <footer class="portal-footer">
         <span><strong>Kurumsal Kullanım:</strong> %100 İstemci Taraflı (Client-Side) PDF İşleme</span>
         <span>&#128274; Verileriniz cihazınızdan dışarı gönderilmez.</span>
@@ -1140,33 +192,46 @@
 </div>
 
 <script>
-    // =========================================================================
-    // GENEL AYARLAR VE YARDIMCI FONKSİYONLAR
-    // =========================================================================
     if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
     }
 
+    function switchTab(tabKey) {
+        const map = {
+            compress: ['tabBtnCompress', 'panelCompress'],
+            merge: ['tabBtnMerge', 'panelMerge'],
+            word: ['tabBtnWord', 'panelWord']
+        };
+        Object.keys(map).forEach(k => {
+            const [b, p] = map[k];
+            const active = k === tabKey;
+            document.getElementById(b).classList.toggle('active', active);
+            document.getElementById(p).classList.toggle('active', active);
+        });
+    }
+
     function formatBytes(bytes) {
-        if (!bytes || bytes === 0) return '0 B';
+        if (!bytes) return '0 B';
         const k = 1024;
-        const sizes = ['B', 'KB', 'MB', 'GB'];
+        const sizes = ['B', 'KB', 'MB'];
         const i = Math.floor(Math.log(bytes) / Math.log(k));
-        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)).toLocaleString('tr-TR') + ' ' + sizes[i];
+        return (bytes / Math.pow(k, i)).toFixed(2).replace('.', ',') + ' ' + sizes[i];
     }
 
-    function showAlert(elId, type, htmlMessage) {
-        const el = document.getElementById(elId);
-        if (!el) return;
+    function showAlert(id, type, msg) {
+        const el = document.getElementById(id);
         el.className = 'alert-box show alert-' + type;
-        el.innerHTML = htmlMessage;
+        el.innerHTML = msg;
     }
 
-    function hideAlert(elId) {
-        const el = document.getElementById(elId);
-        if (!el) return;
+    function hideAlert(id) {
+        const el = document.getElementById(id);
         el.className = 'alert-box';
         el.innerHTML = '';
+    }
+
+    function escapeHtml(str) {
+        return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function triggerDownload(blob, filename) {
@@ -1180,1056 +245,202 @@
         setTimeout(() => URL.revokeObjectURL(url), 1500);
     }
 
-    function escapeXml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&apos;');
-    }
-
-    function escapeHtml(str) {
-        return String(str || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    function setupDropZone(zoneId, onFiles) {
-        const zone = document.getElementById(zoneId);
-        if (!zone) return;
-        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evt => {
-            zone.addEventListener(evt, e => {
-                e.preventDefault();
-                e.stopPropagation();
-            });
-        });
-        ['dragenter', 'dragover'].forEach(evt => {
-            zone.addEventListener(evt, () => zone.classList.add('drag-over'));
-        });
-        ['dragleave', 'drop'].forEach(evt => {
-            zone.addEventListener(evt, () => zone.classList.remove('drag-over'));
-        });
-        zone.addEventListener('drop', e => {
-            if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-                onFiles(e.dataTransfer.files);
-            }
-        });
-    }
-
-    // =========================================================================
-    // SEKME DEĞİŞTİRME
-    // =========================================================================
-    function switchTab(tabKey) {
-        const map = {
-            compress: { btn: 'tabBtnCompress', panel: 'panelCompress' },
-            merge: { btn: 'tabBtnMerge', panel: 'panelMerge' },
-            udf: { btn: 'tabBtnUdf', panel: 'panelUdf' },
-            word: { btn: 'tabBtnWord', panel: 'panelWord' }
+    function cleanExtractedText(rawText) {
+        const cyrillicMap = {
+            'А': 'A', 'В': 'B', 'Е': 'E', 'К': 'K', 'М': 'M', 'Н': 'H',
+            'О': 'O', 'Р': 'P', 'С': 'C', 'Т': 'T', 'У': 'Y', 'Х': 'X',
+            'а': 'a', 'е': 'e', 'о': 'o', 'р': 'p', 'с': 'c', 'у': 'y', 'х': 'x'
         };
-        Object.keys(map).forEach(k => {
-            const btn = document.getElementById(map[k].btn);
-            const panel = document.getElementById(map[k].panel);
-            const isActive = k === tabKey;
-            btn.classList.toggle('active', isActive);
-            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-            panel.classList.toggle('active', isActive);
-        });
-    }
-
-    // =========================================================================
-    // MODÜL 1: PDF KÜÇÜLTME
-    // =========================================================================
-    const C_PRESETS = {
-        low: { scale: 1.5, quality: 0.80 },
-        balanced: { scale: 1.25, quality: 0.60 },
-        high: { scale: 1.0, quality: 0.40 }
-    };
-    let cFile = null;
-    let cPdfDoc = null;
-    let cCompressedBlob = null;
-    let cOutputName = '';
-
-    document.getElementById('cFileInput').addEventListener('change', e => {
-        if (e.target.files && e.target.files[0]) handleCompressFile(e.target.files[0]);
-    });
-    setupDropZone('cDropZone', files => handleCompressFile(files[0]));
-
-    async function handleCompressFile(file) {
-        hideAlert('cAlert');
-        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-        if (!isPdf) {
-            showAlert('cAlert', 'error', 'Lütfen yalnızca <strong>.pdf</strong> uzantılı geçerli bir dosya seçin.');
-            return;
-        }
-        cFile = file;
-        cOutputName = file.name.replace(/\.pdf$/i, '') + '_kucultulmus.pdf';
-        document.getElementById('cFileName').textContent = file.name;
-        document.getElementById('cFileSize').textContent = formatBytes(file.size);
-        document.getElementById('cPageCount').textContent = 'Okunuyor...';
-        document.getElementById('cStartBtn').disabled = true;
-
-        document.getElementById('cUploadWrap').classList.add('hidden');
-        document.getElementById('cResultWrap').classList.add('hidden');
-        document.getElementById('cConfigWrap').classList.remove('hidden');
-
-        try {
-            const buffer = await file.arrayBuffer();
-            cPdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
-            document.getElementById('cPageCount').textContent = cPdfDoc.numPages + ' sayfa';
-            document.getElementById('cStartBtn').disabled = false;
-        } catch (err) {
-            resetCompress();
-            if (err && err.name === 'PasswordException') {
-                showAlert('cAlert', 'error', 'Bu PDF dosyası şifre korumalı olduğu için işlenemiyor.');
-            } else {
-                showAlert('cAlert', 'error', 'PDF dosyası okunamadı. Dosya bozuk olabilir.');
-            }
-        }
-    }
-
-    function resetCompress() {
-        cFile = null;
-        cPdfDoc = null;
-        cCompressedBlob = null;
-        cOutputName = '';
-        document.getElementById('cFileInput').value = '';
-        hideAlert('cAlert');
-        document.getElementById('cUploadWrap').classList.remove('hidden');
-        document.getElementById('cConfigWrap').classList.add('hidden');
-        document.getElementById('cProgressWrap').classList.remove('show');
-        document.getElementById('cResultWrap').classList.add('hidden');
-        document.getElementById('cProgressBar').style.width = '0%';
-        document.getElementById('cProgressPct').textContent = '0%';
-    }
-
-    async function startCompress() {
-        if (!cPdfDoc || !cFile) return;
-        hideAlert('cAlert');
-
-        const selected = document.querySelector('input[name="cPreset"]:checked');
-        const preset = C_PRESETS[selected ? selected.value : 'balanced'];
-        const totalPages = cPdfDoc.numPages;
-
-        document.getElementById('cConfigWrap').classList.add('hidden');
-        document.getElementById('cProgressWrap').classList.add('show');
-
-        try {
-            const { jsPDF } = window.jspdf;
-            let newPdf = null;
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-
-            for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                const pct = Math.round(((pageNum - 1) / totalPages) * 100);
-                document.getElementById('cProgressText').textContent = `Sayfa ${pageNum} / ${totalPages} sıkıştırılıyor...`;
-                document.getElementById('cProgressPct').textContent = pct + '%';
-                document.getElementById('cProgressBar').style.width = pct + '%';
-
-                await new Promise(r => setTimeout(r, 10));
-
-                const page = await cPdfDoc.getPage(pageNum);
-                const origVp = page.getViewport({ scale: 1.0 });
-                const renderVp = page.getViewport({ scale: preset.scale });
-                const orientation = origVp.width > origVp.height ? 'landscape' : 'portrait';
-
-                canvas.width = Math.floor(renderVp.width);
-                canvas.height = Math.floor(renderVp.height);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                await page.render({ canvasContext: ctx, viewport: renderVp }).promise;
-                const imgData = canvas.toDataURL('image/jpeg', preset.quality);
-
-                if (pageNum === 1) {
-                    newPdf = new jsPDF({
-                        orientation,
-                        unit: 'pt',
-                        format: [origVp.width, origVp.height],
-                        compress: true
-                    });
-                } else {
-                    newPdf.addPage([origVp.width, origVp.height], orientation);
-                }
-                newPdf.addImage(imgData, 'JPEG', 0, 0, origVp.width, origVp.height, undefined, 'FAST');
-                page.cleanup();
-            }
-
-            document.getElementById('cProgressBar').style.width = '100%';
-            document.getElementById('cProgressPct').textContent = '100%';
-            document.getElementById('cProgressText').textContent = 'PDF paketleniyor...';
-            await new Promise(r => setTimeout(r, 40));
-
-            cCompressedBlob = newPdf.output('blob');
-            canvas.width = 0;
-            canvas.height = 0;
-
-            const origBytes = cFile.size;
-            const newBytes = cCompressedBlob.size;
-            const diff = origBytes - newBytes;
-            const pctChange = (diff / origBytes) * 100;
-
-            document.getElementById('cOrigStat').textContent = formatBytes(origBytes);
-            document.getElementById('cNewStat').textContent = formatBytes(newBytes);
-
-            const banner = document.getElementById('cResultBanner');
-            const saveBox = document.getElementById('cSaveBox');
-            const saveLabel = document.getElementById('cSaveLabel');
-            const saveStat = document.getElementById('cSaveStat');
-
-            if (newBytes < origBytes) {
-                banner.className = 'alert-box show alert-success';
-                banner.innerHTML = `<strong>Sıkıştırma Tamamlandı!</strong> Dosyanız yaklaşık <strong>${formatBytes(diff)}</strong> küçültüldü.`;
-                saveBox.className = 'stat-box highlight';
-                saveLabel.textContent = 'Tasarruf Oranı';
-                saveStat.textContent = '%' + pctChange.toFixed(1).replace('.', ',');
-            } else {
-                banner.className = 'alert-box show alert-warning';
-                banner.innerHTML = `<strong>Bilgi:</strong> Yeni dosya orijinalinden daha büyük oldu. Daha küçük boyut için <em>Yüksek Sıkıştırma</em> seçeneğini deneyebilirsiniz.`;
-                saveBox.className = 'stat-box warn';
-                saveLabel.textContent = 'Boyut Değişimi';
-                saveStat.textContent = '+%' + Math.abs(pctChange).toFixed(1).replace('.', ',');
-            }
-
-            document.getElementById('cProgressWrap').classList.remove('show');
-            document.getElementById('cResultWrap').classList.remove('hidden');
-
-        } catch (err) {
-            console.error(err);
-            document.getElementById('cProgressWrap').classList.remove('show');
-            document.getElementById('cConfigWrap').classList.remove('hidden');
-            showAlert('cAlert', 'error', 'Sıkıştırma sırasında beklenmeyen bir hata oluştu.');
-        }
-    }
-
-    function downloadCompressedPdf() {
-        if (!cCompressedBlob) return;
-        triggerDownload(cCompressedBlob, cOutputName);
-    }
-
-    // =========================================================================
-    // MODÜL 2: PDF BİRLEŞTİRME (pdf-lib)
-    // =========================================================================
-    let mFiles = []; // { id, file, name, size, pages, loading }
-    let mIdSeq = 1;
-
-    document.getElementById('mFileInput').addEventListener('change', e => {
-        if (e.target.files && e.target.files.length > 0) {
-            addMergeFiles(e.target.files);
-            e.target.value = '';
-        }
-    });
-    setupDropZone('mDropZone', files => addMergeFiles(files));
-
-    async function addMergeFiles(fileList) {
-        hideAlert('mAlert');
-        document.getElementById('mResultWrap').classList.add('hidden');
-        let added = 0;
-
-        for (let i = 0; i < fileList.length; i++) {
-            const file = fileList[i];
-            const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-            if (!isPdf) continue;
-
-            const item = {
-                id: mIdSeq++,
-                file: file,
-                name: file.name,
-                size: file.size,
-                pages: null,
-                loading: true
-            };
-            mFiles.push(item);
-            added++;
-            inspectMergeFilePages(item);
-        }
-
-        if (added === 0) {
-            showAlert('mAlert', 'error', 'Seçilen dosyalar arasında geçerli bir <strong>.pdf</strong> dosyası bulunamadı.');
-        }
-        renderMergeList();
-    }
-
-    async function inspectMergeFilePages(item) {
-        try {
-            const buf = await item.file.arrayBuffer();
-            const doc = await PDFLib.PDFDocument.load(buf, { ignoreEncryption: false });
-            item.pages = doc.getPageCount();
-        } catch (err) {
-            item.pages = -1; // Hata veya şifreli
-        } finally {
-            item.loading = false;
-            renderMergeList();
-        }
-    }
-
-    function renderMergeList() {
-        const listWrap = document.getElementById('mListWrap');
-        const listEl = document.getElementById('mFileList');
-        if (mFiles.length === 0) {
-            listWrap.classList.add('hidden');
-            return;
-        }
-        listWrap.classList.remove('hidden');
-
-        let totalPages = 0;
-        let html = '';
-
-        mFiles.forEach((item, idx) => {
-            if (typeof item.pages === 'number' && item.pages > 0) totalPages += item.pages;
-            let pageText = 'Sayfa okunuyor...';
-            if (!item.loading) {
-                pageText = item.pages > 0 ? `${item.pages} sayfa` : 'Şifreli / Okunamadı';
-            }
-            html += `
-                <li class="merge-item">
-                    <div class="merge-item-left">
-                        <div class="merge-index">${idx + 1}</div>
-                        <div class="merge-info">
-                            <div class="merge-name" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</div>
-                            <div class="merge-meta">${formatBytes(item.size)} &bull; <strong>${pageText}</strong></div>
-                        </div>
-                    </div>
-                    <div class="merge-controls">
-                        <button type="button" class="btn btn-secondary btn-sm" title="Yukarı Taşı" onclick="moveMergeItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''}>&uarr;</button>
-                        <button type="button" class="btn btn-secondary btn-sm" title="Aşağı Taşı" onclick="moveMergeItem(${idx}, 1)" ${idx === mFiles.length - 1 ? 'disabled' : ''}>&darr;</button>
-                        <button type="button" class="btn btn-danger-outline btn-sm" title="Listeden Kaldır" onclick="removeMergeItem(${idx})">&#10005;</button>
-                    </div>
-                </li>
-            `;
-        });
-
-        listEl.innerHTML = html;
-        document.getElementById('mFileCountLabel').textContent = mFiles.length;
-        document.getElementById('mTotalPagesLabel').textContent = totalPages;
-        document.getElementById('mMergeBtn').disabled = mFiles.length < 2;
-    }
-
-    function moveMergeItem(index, dir) {
-        const target = index + dir;
-        if (target < 0 || target >= mFiles.length) return;
-        const tmp = mFiles[index];
-        mFiles[index] = mFiles[target];
-        mFiles[target] = tmp;
-        renderMergeList();
-    }
-
-    function removeMergeItem(index) {
-        mFiles.splice(index, 1);
-        renderMergeList();
-    }
-
-    function clearMergeList() {
-        mFiles = [];
-        hideAlert('mAlert');
-        document.getElementById('mResultWrap').classList.add('hidden');
-        document.getElementById('mProgressWrap').classList.remove('show');
-        renderMergeList();
-    }
-
-    async function startMerge() {
-        if (mFiles.length < 2) {
-            showAlert('mAlert', 'warning', 'Birleştirme işlemi için en az <strong>2 adet PDF dosyası</strong> eklemelisiniz.');
-            return;
-        }
-        hideAlert('mAlert');
-        document.getElementById('mResultWrap').classList.add('hidden');
-        document.getElementById('mProgressWrap').classList.add('show');
-        document.getElementById('mMergeBtn').disabled = true;
-
-        try {
-            const mergedPdf = await PDFLib.PDFDocument.create();
-            let mergedPages = 0;
-
-            for (let i = 0; i < mFiles.length; i++) {
-                const item = mFiles[i];
-                const pct = Math.round((i / mFiles.length) * 100);
-                document.getElementById('mProgressText').textContent = `"${item.name}" birleştiriliyor (${i + 1}/${mFiles.length})...`;
-                document.getElementById('mProgressPct').textContent = pct + '%';
-                document.getElementById('mProgressBar').style.width = pct + '%';
-                await new Promise(r => setTimeout(r, 15));
-
-                const arrayBuffer = await item.file.arrayBuffer();
-                const srcDoc = await PDFLib.PDFDocument.load(arrayBuffer);
-                const pageIndices = srcDoc.getPageIndices();
-                const copiedPages = await mergedPdf.copyPages(srcDoc, pageIndices);
-                copiedPages.forEach(page => mergedPdf.addPage(page));
-                mergedPages += copiedPages.length;
-            }
-
-            document.getElementById('mProgressText').textContent = 'Birleştirilmiş PDF kaydediliyor...';
-            document.getElementById('mProgressPct').textContent = '100%';
-            document.getElementById('mProgressBar').style.width = '100%';
-
-            const mergedBytes = await mergedPdf.save();
-            const mergedBlob = new Blob([mergedBytes], { type: 'application/pdf' });
-
-            const timestamp = new Date().toISOString().slice(0, 10);
-            triggerDownload(mergedBlob, `birlestirilmis_${timestamp}.pdf`);
-
-            document.getElementById('mResFiles').textContent = mFiles.length;
-            document.getElementById('mResPages').textContent = mergedPages;
-            document.getElementById('mResSize').textContent = formatBytes(mergedBlob.size);
-            document.getElementById('mResultBanner').innerHTML = `<strong>Birleştirme Başarılı!</strong> ${mFiles.length} dosya (${mergedPages} sayfa) tek bir PDF halinde birleştirildi ve indirildi.`;
-
-            document.getElementById('mProgressWrap').classList.remove('show');
-            document.getElementById('mResultWrap').classList.remove('hidden');
-        } catch (err) {
-            console.error(err);
-            document.getElementById('mProgressWrap').classList.remove('show');
-            showAlert('mAlert', 'error', 'Birleştirme sırasında hata oluştu. Listede şifreli veya bozuk bir PDF dosyası olabilir.');
-        } finally {
-            document.getElementById('mMergeBtn').disabled = mFiles.length < 2;
-        }
-    }
-
-    // =========================================================================
-    // MODÜL 3: PDF TO UDF DÖNÜŞTÜR (pdf.js + JSZip)
-    // =========================================================================
-    // MODÜL 3: PDF TO UDF DÖNÜŞTÜR (pdf.js + Tesseract.js OCR + JSZip)
-    // =========================================================================
-    let uBaseName = 'belge';
-    let uPdfDoc = null;
-    let uPagesData = []; // { pageNum, text, ocrText, usedOcr }
-    let uOcrCancelled = false;
-    let uActiveWorker = null;
-    let uIsBusy = false;
-
-    document.getElementById('uFileInput').addEventListener('change', e => {
-        if (e.target.files && e.target.files[0]) handleUdfFile(e.target.files[0]);
-    });
-    setupDropZone('uDropZone', files => handleUdfFile(files[0]));
-
-    document.getElementById('uPreviewText').addEventListener('input', e => {
-        updateUdfCountsAndWarnings(e.target.value);
-    });
-
-    function appendUdfLog(msg) {
-        const logEl = document.getElementById('uProgressLog');
-        if (!logEl) return;
-        const time = new Date().toLocaleTimeString('tr-TR', { hour12: false });
-        logEl.innerHTML += `<div>[${time}] ${escapeHtml(msg)}</div>`;
-        logEl.scrollTop = logEl.scrollHeight;
-    }
-
-    function updateUdfCountsAndWarnings(text) {
-        const lines = text ? text.replace(/\r\n/g, '\n').split('\n') : [];
-        document.getElementById('uLineCount').textContent = lines.length.toLocaleString('tr-TR');
-        document.getElementById('uCharCount').textContent = (text || '').length.toLocaleString('tr-TR');
-
-        const alertEl = document.getElementById('uLookalikeAlert');
-        const cyrillicMatches = (text || '').match(/[\u0400-\u04FF]/g);
-        if (cyrillicMatches && cyrillicMatches.length > 0) {
-            alertEl.classList.remove('hidden');
-            alertEl.className = 'alert-box show alert-warning';
-            alertEl.innerHTML = `<strong>Dikkat:</strong> Metinde <strong>${cyrillicMatches.length} adet Kiril/benzer karakter</strong> tespit edildi (ör. <em>М/Н</em>). UDF oluşturmadan önce isim ve TC alanlarını kontrol edin.`;
-        } else {
-            alertEl.classList.add('hidden');
-        }
-    }
-
-    function buildUdfPreviewText() {
-        if (!uPagesData || uPagesData.length === 0) return '';
-        const showMarkers = document.getElementById('uShowPageMarkers').checked;
-        const total = uPagesData.length;
-        return uPagesData.map(p => {
-            const body = (p.usedOcr && p.ocrText !== null ? p.ocrText : p.text) || '';
-            if (!showMarkers) return body;
-            const tag = p.usedOcr ? ' (OCR)' : '';
-            return `--- Sayfa ${p.pageNum}/${total}${tag} ---\n${body}`;
-        }).join('\n\n').trim();
-    }
-
-    function toggleUdfPageMarkers() {
-        if (uIsBusy || !uPagesData.length) return;
-        const merged = buildUdfPreviewText();
-        document.getElementById('uPreviewText').value = merged;
-        updateUdfCountsAndWarnings(merged);
-    }
-
-    function resetUdf() {
-        cancelUdfOcr();
-        uBaseName = 'belge';
-        uPdfDoc = null;
-        uPagesData = [];
-        document.getElementById('uFileInput').value = '';
-        document.getElementById('uPreviewText').value = '';
-        document.getElementById('uProgressLog').innerHTML = '';
-        document.getElementById('uLineCount').textContent = '0';
-        document.getElementById('uCharCount').textContent = '0';
-        document.getElementById('uFallbackBanner').classList.add('hidden');
-        document.getElementById('uLookalikeAlert').classList.add('hidden');
-        document.getElementById('uDiagBar').classList.remove('show');
-        document.querySelectorAll('.u-chk').forEach(chk => { chk.checked = false; });
-        hideAlert('uAlert');
-        document.getElementById('uUploadWrap').classList.remove('hidden');
-        document.getElementById('uProgressWrap').classList.remove('show');
-        document.getElementById('uCancelBtn').classList.add('hidden');
-        document.getElementById('uEditorWrap').classList.add('hidden');
-    }
-
-    async function cancelUdfOcr() {
-        uOcrCancelled = true;
-        if (uActiveWorker) {
-            try { await uActiveWorker.terminate(); } catch (e) {}
-            uActiveWorker = null;
-        }
-        appendUdfLog('OCR işlemi kullanıcı tarafından iptal edildi.');
-    }
-
-    async function extractPdfTextLayer(pdfDoc, onProgress) {
-        const totalPages = pdfDoc.numPages;
-        const results = [];
-        for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-            if (onProgress) onProgress(pageNum, totalPages);
-            const page = await pdfDoc.getPage(pageNum);
-            const textContent = await page.getTextContent();
-            const items = textContent.items || [];
-
-            const lineMap = [];
-            const yTolerance = 4.0;
-            for (let i = 0; i < items.length; i++) {
-                const it = items[i];
-                if (!it.str && it.str !== ' ') continue;
-                const x = it.transform ? it.transform[4] : 0;
-                const y = it.transform ? it.transform[5] : 0;
-
-                let foundLine = null;
-                for (let j = 0; j < lineMap.length; j++) {
-                    if (Math.abs(lineMap[j].y - y) <= yTolerance) {
-                        foundLine = lineMap[j];
-                        break;
-                    }
-                }
-                if (!foundLine) {
-                    foundLine = { y: y, parts: [] };
-                    lineMap.push(foundLine);
-                }
-                foundLine.parts.push({ x: x, text: it.str });
-            }
-            lineMap.sort((a, b) => b.y - a.y);
-            const lines = lineMap.map(line => {
-                line.parts.sort((a, b) => a.x - b.x);
-                return line.parts.map(p => p.text).join(' ').replace(/\s+/g, ' ').trim();
-            }).filter(line => line.length > 0);
-
-            results.push({ pageNum, text: lines.join('\n'), ocrText: null, usedOcr: false });
-            page.cleanup();
-        }
-        return results;
-    }
-
-    async function runTurkishOcrOnPages(pdfDoc, pagesArr) {
-        if (!window.Tesseract) {
-            throw new Error('Tesseract.js kütüphanesi yüklenemedi (kurumsal güvenlik duvarı/proxy engeli olabilir).');
-        }
-        const totalPages = pdfDoc.numPages;
-        uOcrCancelled = false;
-        document.getElementById('uCancelBtn').classList.remove('hidden');
-
-        appendUdfLog('Türkçe OCR motoru (tur) başlatılıyor...');
-        const worker = await Tesseract.createWorker('tur', 1, {
-            logger: m => {
-                if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                    const currentPage = uCurrentOcrPage || 1;
-                    const pagePct = Math.round(m.progress * 100);
-                    const overall = Math.round(((currentPage - 1 + m.progress) / totalPages) * 100);
-                    document.getElementById('uProgressText').textContent = `Sayfa ${currentPage}/${totalPages} OCR ile okunuyor... (%${pagePct})`;
-                    document.getElementById('uProgressPct').textContent = overall + '%';
-                    document.getElementById('uProgressBar').style.width = overall + '%';
-                }
-            }
-        });
-        uActiveWorker = worker;
-
-        const canvas = document.createElement('canvas');
-        const ctx = canvas.getContext('2d');
-
-        try {
-            for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                if (uOcrCancelled) break;
-                window.uCurrentOcrPage = pageNum;
-                appendUdfLog(`Sayfa ${pageNum}/${totalPages} görsele dönüştürülüp OCR yapılıyor...`);
-
-                const page = await pdfDoc.getPage(pageNum);
-                const viewport = page.getViewport({ scale: 1.8 });
-                canvas.width = Math.floor(viewport.width);
-                canvas.height = Math.floor(viewport.height);
-                ctx.fillStyle = '#ffffff';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-                await page.render({ canvasContext: ctx, viewport }).promise;
-                const { data } = await worker.recognize(canvas);
-                const cleanText = (data && data.text ? data.text : '').replace(/\r\n/g, '\n').trim();
-
-                if (pagesArr[pageNum - 1]) {
-                    pagesArr[pageNum - 1].ocrText = cleanText;
-                    pagesArr[pageNum - 1].usedOcr = true;
-                }
-                page.cleanup();
-            }
-        } finally {
-            canvas.width = 0;
-            canvas.height = 0;
-            try { await worker.terminate(); } catch (e) {}
-            uActiveWorker = null;
-            document.getElementById('uCancelBtn').classList.add('hidden');
-        }
-    }
-
-    async function handleUdfFile(file) {
-        hideAlert('uAlert');
-        document.getElementById('uFallbackBanner').classList.add('hidden');
-        document.getElementById('uProgressLog').innerHTML = '';
-
-        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-        if (!isPdf) {
-            showAlert('uAlert', 'error', 'Lütfen yalnızca <strong>.pdf</strong> uzantılı bir dosya seçin.');
-            return;
-        }
-
-        uBaseName = file.name.replace(/\.pdf$/i, '') || 'belge';
-        document.getElementById('uUploadWrap').classList.add('hidden');
-        document.getElementById('uEditorWrap').classList.add('hidden');
-        document.getElementById('uProgressWrap').classList.add('show');
-        document.getElementById('uProgressBar').style.width = '0%';
-        document.getElementById('uProgressPct').textContent = '0%';
-
-        try {
-            const buffer = await file.arrayBuffer();
-            uPdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
-            document.getElementById('uFileName').textContent = file.name;
-            document.getElementById('uPageCount').textContent = uPdfDoc.numPages + ' sayfa';
-            appendUdfLog(`PDF yüklendi (${uPdfDoc.numPages} sayfa).`);
-
-            await runUdfExtraction();
-        } catch (err) {
-            console.error(err);
-            resetUdf();
-            showAlert('uAlert', 'error', 'PDF dosyası açılamadı. Şifreli veya bozuk olabilir.');
-        }
-    }
-
-    async function runUdfExtraction(forcedMode) {
-        if (!uPdfDoc || uIsBusy) return;
-        uIsBusy = true;
-        hideAlert('uAlert');
-        document.getElementById('uFallbackBanner').classList.add('hidden');
-        document.getElementById('uEditorWrap').classList.add('hidden');
-        document.getElementById('uProgressWrap').classList.add('show');
-
-        const mode = forcedMode || document.getElementById('uMode').value || 'auto';
-        if (forcedMode) document.getElementById('uMode').value = forcedMode;
-
-        try {
-            if (mode === 'text' || mode === 'auto') {
-                uPagesData = await extractPdfTextLayer(uPdfDoc, (p, total) => {
-                    const pct = Math.round((p / total) * (mode === 'auto' ? 50 : 100));
-                    document.getElementById('uProgressText').textContent = `Sayfa ${p}/${total} metin katmanı okunuyor...`;
-                    document.getElementById('uProgressPct').textContent = pct + '%';
-                    document.getElementById('uProgressBar').style.width = pct + '%';
-                });
-            } else {
-                uPagesData = Array.from({ length: uPdfDoc.numPages }, (_, idx) => ({
-                    pageNum: idx + 1, text: '', ocrText: null, usedOcr: false
-                }));
-            }
-
-            const totalChars = uPagesData.reduce((acc, p) => acc + (p.text || '').trim().length, 0);
-            const avgCharsPerPage = totalChars / Math.max(1, uPdfDoc.numPages);
-
-            if (mode === 'ocr') {
-                await runTurkishOcrOnPages(uPdfDoc, uPagesData);
-            } else if (mode === 'auto' && avgCharsPerPage < 40) {
-                appendUdfLog('Metin katmanı yetersiz algılandı; otomatik Türkçe OCR başlatılıyor...');
-                try {
-                    await runTurkishOcrOnPages(uPdfDoc, uPagesData);
-                } catch (ocrErr) {
-                    appendUdfLog('OCR başlatılamadı: ' + (ocrErr && ocrErr.message ? ocrErr.message : ocrErr));
-                    document.getElementById('uFallbackBanner').classList.remove('hidden');
-                    showAlert('uAlert', 'warning', 'Kurumsal ağ/güvenlik duvarı OCR modelini engellemiş olabilir. Metin kutusunu kontrol edebilir veya tekrar deneyebilirsiniz.');
-                }
-            }
-
-            const previewText = buildUdfPreviewText();
-            document.getElementById('uPreviewText').value = previewText;
-            updateUdfCountsAndWarnings(previewText);
-
-            if (mode === 'auto' && previewText.trim().length < 40 && !uOcrCancelled) {
-                document.getElementById('uFallbackBanner').classList.remove('hidden');
-            }
-
-            document.getElementById('uProgressBar').style.width = '100%';
-            document.getElementById('uProgressPct').textContent = '100%';
-            document.getElementById('uProgressWrap').classList.remove('show');
-            document.getElementById('uEditorWrap').classList.remove('hidden');
-
-            if (uOcrCancelled) {
-                showAlert('uAlert', 'warning', 'OCR iptal edildi. Kısmi sonuçlar önizlemede gösteriliyor.');
-            }
-        } catch (err) {
-            console.error(err);
-            document.getElementById('uProgressWrap').classList.remove('show');
-            document.getElementById('uEditorWrap').classList.remove('hidden');
-            document.getElementById('uFallbackBanner').classList.remove('hidden');
-            showAlert('uAlert', 'error', 'OCR / metin çıkarma hatası: ' + escapeHtml(err && err.message ? err.message : 'Bilinmeyen hata'));
-        } finally {
-            uIsBusy = false;
-        }
-    }
-
-    async function generateAndDownloadUdf() {
-        hideAlert('uAlert');
-        const diagBar = document.getElementById('uDiagBar');
-        diagBar.classList.remove('show');
-
-        const rawText = document.getElementById('uPreviewText').value;
-        const fontFamily = document.getElementById('uFontFamily').value || 'Times New Roman';
-        const fontSize = document.getElementById('uFontSize').value || '11';
-
-        // 1. Metin normalizasyonu ve geçersiz XML 1.0 kontrol karakterlerinin temizlenmesi
-        const normalizedText = String(rawText || '')
+        const normalized = String(rawText || '')
             .replace(/\r\n/g, '\n')
             .replace(/\r/g, '\n')
-            .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '');
+            .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+            .replace(/[\u0400-\u04FF]/g, ch => cyrillicMap[ch] || '');
 
-        if (!normalizedText || normalizedText.trim().length === 0) {
-            showAlert('uAlert', 'warning', 'UDF oluşturmak için metin alanında içerik bulunmalıdır.');
-            return;
+        const noisePatterns = [
+            /^-{2,}\s*sayfa\s*\d+\s*\/\s*\d+.*-{2,}$/i,
+            /^\*\s*(\*\s*){2,}$/,
+            /^(ur[iİı]yet[iİı]\s+haz[iİı]ne\s+ve\s+a.*|turk[iİı]ye\s+cumh.*|live\s*ba.*|cop31.*)$/i
+        ];
+
+        return normalized
+            .split('\n')
+            .map(line => line.replace(/\s+/g, ' ').trim())
+            .filter(line => line.length > 0 && !noisePatterns.some(rx => rx.test(line)))
+            .join('\n')
+            .trim();
+    }
+
+    async function extractTextLayer(pdfDoc, onProgress) {
+        const total = pdfDoc.numPages;
+        const chunks = [];
+        for (let pageNum = 1; pageNum <= total; pageNum++) {
+            if (onProgress) onProgress(pageNum, total);
+            const page = await pdfDoc.getPage(pageNum);
+            const tc = await page.getTextContent();
+            const lineMap = [];
+            for (const it of (tc.items || [])) {
+                if (!it.str) continue;
+                const y = it.transform ? Math.round(it.transform[5] / 4) * 4 : 0;
+                const x = it.transform ? it.transform[4] : 0;
+                let row = lineMap.find(r => Math.abs(r.y - y) <= 4);
+                if (!row) { row = { y, parts: [] }; lineMap.push(row); }
+                row.parts.push({ x, str: it.str });
+            }
+            lineMap.sort((a, b) => b.y - a.y);
+            const pageLines = lineMap.map(r => r.parts.sort((a, b) => a.x - b.x).map(p => p.str).join(' '));
+            chunks.push(pageLines.join('\n'));
+            page.cleanup();
         }
+        return chunks.join('\n');
+    }
 
-        // Satırları ayır ve CDATA içeriğini tek bir \n ile sonlandır
-        const lines = normalizedText.split('\n');
-        const cdataText = lines.join('\n') + '\n';
-        const safeCdata = cdataText.replace(/\]\]>/g, ']]]]><![CDATA[>');
-
-        // 2. Gerçek karakter ofsetleriyle <elements> paragraflarını oluştur
-        let offset = 0;
-        let elementsXml = '';
-
-        for (let i = 0; i < lines.length; i++) {
-            const lineWithNewline = lines[i] + '\n';
-            const startOffset = offset;
-            const length = lineWithNewline.length;
-            elementsXml +=
-                `<paragraph Alignment="0" LeftIndent="0.0" RightIndent="0.0" FirstLineIndent="0.0" LineSpacing="0.0" SpaceAbove="0.0" SpaceBelow="0.0">` +
-                `<content startOffset="${startOffset}" length="${length}" family="${escapeXml(fontFamily)}" size="${escapeXml(fontSize)}" bold="false" italic="false" />` +
-                `</paragraph>\n`;
-            offset += length;
-        }
-
-        const contentXml =
-`<?xml version="1.0" encoding="UTF-8" ?>
-<template format_id="1.8">
-<content><![CDATA[${safeCdata}]]></content>
-<properties><pageFormat mediaSizeName="1" leftMargin="42.525" rightMargin="42.525" topMargin="42.525" bottomMargin="42.525" paperOrientation="1" headerFOffset="20.0" footerFOffset="20.0" /></properties>
-<elements>
-${elementsXml}</elements>
-</template>`;
-
-        // 3a. DOMParser ile XML geçerlilik kontrolü
-        const parser = new DOMParser();
-        const xmlDoc = parser.parseFromString(contentXml, 'application/xml');
-        const parserError = xmlDoc.querySelector('parsererror');
-        if (parserError) {
-            const errText = (parserError.textContent || 'Bilinmeyen XML hatası').trim().slice(0, 240);
-            showAlert('uAlert', 'error', '<strong>XML Doğrulama Hatası:</strong> Oluşturulan <code>content.xml</code> geçerli değil; indirme engellendi. Detay: ' + escapeHtml(errText));
-            return;
-        }
-
-        // 3b. JSZip kök dizininde content.xml kontrolü ve paketleme
+    async function runBackgroundOcr(pdfDoc, onProgress) {
+        if (!window.Tesseract) throw new Error('OCR kütüphanesi yüklenemedi.');
+        const worker = await Tesseract.createWorker('tur', 1);
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const out = [];
         try {
-            const zip = new JSZip();
-            zip.file('content.xml', contentXml);
-
-            const rootEntry = zip.file('content.xml');
-            if (!rootEntry || rootEntry.name !== 'content.xml') {
-                showAlert('uAlert', 'error', '<strong>ZIP Paketleme Hatası:</strong> Kök dizinde <code>content.xml</code> doğrulanamadı; indirme engellendi.');
-                return;
+            for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+                if (onProgress) onProgress(pageNum, pdfDoc.numPages);
+                const page = await pdfDoc.getPage(pageNum);
+                const vp = page.getViewport({ scale: 1.8 });
+                canvas.width = Math.floor(vp.width);
+                canvas.height = Math.floor(vp.height);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                const { data } = await worker.recognize(canvas);
+                out.push((data && data.text) || '');
+                page.cleanup();
             }
-
-            let udfBlob;
-            try {
-                udfBlob = await zip.generateAsync({
-                    type: 'blob',
-                    compression: 'DEFLATE',
-                    mimeType: 'application/zip'
-                });
-            } catch (zipErr) {
-                udfBlob = await zip.generateAsync({
-                    type: 'blob',
-                    compression: 'DEFLATE',
-                    mimeType: 'application/octet-stream'
-                });
-            }
-
-            // Kesinlikle <sanitized_name>.udf dosya adı üret (.udf.txt veya .udf.zip engellenir)
-            const sanitizedBase = String(uBaseName || 'belge')
-                .replace(/\.udf(\.(txt|zip))?$/i, '')
-                .replace(/[\\/:*?"<>|]+/g, '_')
-                .replace(/\.+$/g, '')
-                .trim() || 'belge';
-            const finalFileName = `${sanitizedBase}.udf`;
-
-            triggerDownload(udfBlob, finalFileName);
-
-            // Tanı çubuğunu güncelle
-            const xmlBytes = new TextEncoder().encode(contentXml).length;
-            document.getElementById('uDiagStatus').textContent = 'XML Validated';
-            document.getElementById('uDiagRoot').textContent = 'Root: content.xml';
-            document.getElementById('uDiagMetrics').textContent = `Byte: ${xmlBytes.toLocaleString('tr-TR')} • Char: ${cdataText.length.toLocaleString('tr-TR')} • UDF: ${formatBytes(udfBlob.size)}`;
-            diagBar.classList.add('show');
-
-            showAlert('uAlert', 'success', `<strong>${escapeHtml(finalFileName)}</strong> doğrulandı, oluşturuldu ve indirildi.`);
-        } catch (err) {
-            console.error(err);
-            showAlert('uAlert', 'error', 'UDF dosyası paketlenirken bir hata oluştu.');
+        } finally {
+            canvas.width = 0; canvas.height = 0;
+            await worker.terminate();
         }
+        return out.join('\n');
     }
 
-    // =========================================================================
-    // MODÜL 4: PDF TO WORD DÖNÜŞTÜR (pdf.js + Tesseract.js OCR -> .doc)
-    // =========================================================================
-    let wBaseName = 'belge';
-    let wPdfDoc = null;
-    let wPagesData = [];
-    let wOcrCancelled = false;
-    let wActiveWorker = null;
-    let wIsBusy = false;
+    let lastDocBlob = null, lastDocName = 'belge.doc', lastBaseName = 'belge';
 
-    document.getElementById('wFileInput').addEventListener('change', e => {
-        if (e.target.files && e.target.files[0]) handleWordFile(e.target.files[0]);
-    });
-    setupDropZone('wDropZone', files => handleWordFile(files[0]));
+    const wDropZone = document.getElementById('wDropZone');
+    const wTextPreview = document.getElementById('wTextPreview');
 
-    document.getElementById('wPreviewText').addEventListener('input', e => {
-        const text = e.target.value || '';
+    ['dragenter', 'dragover'].forEach(e => wDropZone.addEventListener(e, ev => { ev.preventDefault(); wDropZone.classList.add('drag-over'); }));
+    ['dragleave', 'drop'].forEach(e => wDropZone.addEventListener(e, ev => { ev.preventDefault(); wDropZone.classList.remove('drag-over'); }));
+    wDropZone.addEventListener('drop', ev => { if (ev.dataTransfer.files[0]) processPdfToWord(ev.dataTransfer.files[0]); });
+    document.getElementById('wFileInput').addEventListener('change', ev => { if (ev.target.files[0]) processPdfToWord(ev.target.files[0]); });
+
+    wTextPreview.addEventListener('input', () => {
+        const text = wTextPreview.value || '';
         const lines = text ? text.replace(/\r\n/g, '\n').split('\n') : [];
-        document.getElementById('wLineCount').textContent = lines.length.toLocaleString('tr-TR');
-        document.getElementById('wCharCount').textContent = text.length.toLocaleString('tr-TR');
+        document.getElementById('wResLines').textContent = lines.length.toLocaleString('tr-TR');
+        document.getElementById('wCharInfo').textContent = text.length.toLocaleString('tr-TR') + ' karakter';
+        const fontFamily = document.getElementById('wFontFamily').value || 'Times New Roman';
+        const fontSize = document.getElementById('wFontSize').value || '11';
+        lastDocBlob = buildDocBlob(text, lastBaseName, fontFamily, fontSize);
+        document.getElementById('wResSize').textContent = formatBytes(lastDocBlob.size);
     });
-
-    function appendWordLog(msg) {
-        const logEl = document.getElementById('wProgressLog');
-        if (!logEl) return;
-        const time = new Date().toLocaleTimeString('tr-TR', { hour12: false });
-        logEl.innerHTML += `<div>[${time}] ${escapeHtml(msg)}</div>`;
-        logEl.scrollTop = logEl.scrollHeight;
-    }
 
     function resetWord() {
-        cancelWordOcr();
-        wBaseName = 'belge';
-        wPdfDoc = null;
-        wPagesData = [];
+        lastDocBlob = null;
+        lastBaseName = 'belge';
+        wTextPreview.value = '';
+        document.getElementById('wCharInfo').textContent = '0 karakter';
         document.getElementById('wFileInput').value = '';
-        document.getElementById('wPreviewText').value = '';
-        document.getElementById('wProgressLog').innerHTML = '';
-        document.getElementById('wLineCount').textContent = '0';
-        document.getElementById('wCharCount').textContent = '0';
         hideAlert('wAlert');
-        document.getElementById('wUploadWrap').classList.remove('hidden');
         document.getElementById('wProgressWrap').classList.remove('show');
-        document.getElementById('wCancelBtn').classList.add('hidden');
-        document.getElementById('wEditorWrap').classList.add('hidden');
+        document.getElementById('wResultWrap').classList.add('hidden');
+        document.getElementById('wUploadWrap').classList.remove('hidden');
     }
 
-    async function cancelWordOcr() {
-        wOcrCancelled = true;
-        if (wActiveWorker) {
-            try { await wActiveWorker.terminate(); } catch (e) {}
-            wActiveWorker = null;
+    function downloadLastDoc() { if (lastDocBlob) triggerDownload(lastDocBlob, lastDocName); }
+
+    async function copyCleanText() {
+        const textToCopy = (wTextPreview.value || '').trim();
+        if (!textToCopy) return;
+        try {
+            await navigator.clipboard.writeText(textToCopy);
+            showAlert('wAlert', 'success', 'Alttaki penceredeki metin panoya kopyalandı. <strong>Ctrl+V</strong> ile yapıştırabilirsiniz.');
+        } catch {
+            wTextPreview.focus();
+            wTextPreview.select();
+            document.execCommand('copy');
+            showAlert('wAlert', 'success', 'Metin seçilip kopyalandı. <strong>Ctrl+V</strong> ile yapıştırabilirsiniz.');
         }
-        appendWordLog('OCR işlemi kullanıcı tarafından iptal edildi.');
     }
 
-    async function handleWordFile(file) {
-        hideAlert('wAlert');
-        document.getElementById('wProgressLog').innerHTML = '';
+    function buildDocBlob(text, title, fontFamily, fontSize) {
+        const bodyHtml = text.split('\n').map(line =>
+            `<p style="margin:0 0 6pt 0; font-family:'${escapeHtml(fontFamily)}', serif; font-size:${escapeHtml(fontSize)}pt; line-height:1.35;">${escapeHtml(line)}</p>`
+        ).join('\n');
+        const html = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="utf-8"><title>${escapeHtml(title)}</title><style>@page { size: A4; margin: 2cm; }</style></head><body>${bodyHtml}</body></html>`;
+        return new Blob(['\ufeff', html], { type: 'application/msword;charset=utf-8' });
+    }
 
-        const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
-        if (!isPdf) {
-            showAlert('wAlert', 'error', 'Lütfen yalnızca <strong>.pdf</strong> uzantılı bir dosya seçin.');
+    async function processPdfToWord(file) {
+        hideAlert('wAlert');
+        if (!(file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf'))) {
+            showAlert('wAlert', 'error', 'Lütfen geçerli bir <strong>.pdf</strong> dosyası seçin.');
             return;
         }
 
-        wBaseName = file.name.replace(/\.pdf$/i, '') || 'belge';
         document.getElementById('wUploadWrap').classList.add('hidden');
-        document.getElementById('wEditorWrap').classList.add('hidden');
+        document.getElementById('wResultWrap').classList.add('hidden');
         document.getElementById('wProgressWrap').classList.add('show');
-        document.getElementById('wProgressBar').style.width = '0%';
-        document.getElementById('wProgressPct').textContent = '0%';
+        document.getElementById('wProgressBar').style.width = '10%';
+        document.getElementById('wProgressPct').textContent = '10%';
+        document.getElementById('wProgressText').textContent = 'Metin arka planda çıkarılıyor ve temizleniyor...';
 
         try {
-            const buffer = await file.arrayBuffer();
-            wPdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
-            document.getElementById('wFileName').textContent = file.name;
-            document.getElementById('wPageCount').textContent = wPdfDoc.numPages + ' sayfa';
-            appendWordLog(`PDF yüklendi (${wPdfDoc.numPages} sayfa).`);
+            const pdfDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+            let rawText = await extractTextLayer(pdfDoc, (p, t) => {
+                const pct = Math.round((p / t) * 50);
+                document.getElementById('wProgressBar').style.width = pct + '%';
+                document.getElementById('wProgressPct').textContent = pct + '%';
+            });
+            let cleaned = cleanExtractedText(rawText);
 
-            await runWordExtraction();
-        } catch (err) {
-            console.error(err);
-            resetWord();
-            showAlert('wAlert', 'error', 'PDF dosyası açılamadı. Şifreli veya bozuk olabilir.');
-        }
-    }
-
-    async function runWordExtraction() {
-        if (!wPdfDoc || wIsBusy) return;
-        wIsBusy = true;
-        hideAlert('wAlert');
-        document.getElementById('wEditorWrap').classList.add('hidden');
-        document.getElementById('wProgressWrap').classList.add('show');
-
-        const mode = document.getElementById('wMode').value || 'auto';
-
-        try {
-            if (mode === 'text' || mode === 'auto') {
-                wPagesData = await extractPdfTextLayer(wPdfDoc, (p, total) => {
-                    const pct = Math.round((p / total) * (mode === 'auto' ? 50 : 100));
-                    document.getElementById('wProgressText').textContent = `Sayfa ${p}/${total} metin katmanı okunuyor...`;
-                    document.getElementById('wProgressPct').textContent = pct + '%';
+            if (cleaned.length < 40) {
+                document.getElementById('wProgressText').textContent = 'Taranmış PDF algılandı, OCR arka planda çalışıyor...';
+                rawText = await runBackgroundOcr(pdfDoc, (p, t) => {
+                    const pct = 50 + Math.round((p / t) * 45);
                     document.getElementById('wProgressBar').style.width = pct + '%';
+                    document.getElementById('wProgressPct').textContent = pct + '%';
                 });
-            } else {
-                wPagesData = Array.from({ length: wPdfDoc.numPages }, (_, idx) => ({
-                    pageNum: idx + 1, text: '', ocrText: null, usedOcr: false
-                }));
+                cleaned = cleanExtractedText(rawText);
             }
 
-            const totalChars = wPagesData.reduce((acc, p) => acc + (p.text || '').trim().length, 0);
-            const avgCharsPerPage = totalChars / Math.max(1, wPdfDoc.numPages);
+            if (!cleaned) throw new Error('Dönüştürülebilir metin bulunamadı.');
 
-            if (mode === 'ocr' || (mode === 'auto' && avgCharsPerPage < 40)) {
-                if (!window.Tesseract) {
-                    throw new Error('Tesseract.js kütüphanesi yüklenemedi.');
-                }
-                const totalPages = wPdfDoc.numPages;
-                wOcrCancelled = false;
-                document.getElementById('wCancelBtn').classList.remove('hidden');
-                appendWordLog('Türkçe OCR motoru (tur) başlatılıyor...');
+            const fontFamily = document.getElementById('wFontFamily').value || 'Times New Roman';
+            const fontSize = document.getElementById('wFontSize').value || '11';
+            const base = file.name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'belge';
 
-                const worker = await Tesseract.createWorker('tur', 1, {
-                    logger: m => {
-                        if (m.status === 'recognizing text' && typeof m.progress === 'number') {
-                            const currentPage = window.wCurrentOcrPage || 1;
-                            const overall = Math.round(((currentPage - 1 + m.progress) / totalPages) * 100);
-                            document.getElementById('wProgressText').textContent = `Sayfa ${currentPage}/${totalPages} OCR ile okunuyor...`;
-                            document.getElementById('wProgressPct').textContent = overall + '%';
-                            document.getElementById('wProgressBar').style.width = overall + '%';
-                        }
-                    }
-                });
-                wActiveWorker = worker;
+            lastBaseName = base;
+            lastDocName = `${base}.doc`;
+            lastDocBlob = buildDocBlob(cleaned, base, fontFamily, fontSize);
 
-                const canvas = document.createElement('canvas');
-                const ctx = canvas.getContext('2d');
-                try {
-                    for (let pageNum = 1; pageNum <= totalPages; pageNum++) {
-                        if (wOcrCancelled) break;
-                        window.wCurrentOcrPage = pageNum;
-                        appendWordLog(`Sayfa ${pageNum}/${totalPages} OCR yapılıyor...`);
-                        const page = await wPdfDoc.getPage(pageNum);
-                        const viewport = page.getViewport({ scale: 1.8 });
-                        canvas.width = Math.floor(viewport.width);
-                        canvas.height = Math.floor(viewport.height);
-                        ctx.fillStyle = '#ffffff';
-                        ctx.fillRect(0, 0, canvas.width, canvas.height);
-                        await page.render({ canvasContext: ctx, viewport }).promise;
-                        const { data } = await worker.recognize(canvas);
-                        wPagesData[pageNum - 1].ocrText = (data && data.text ? data.text : '').replace(/\r\n/g, '\n').trim();
-                        wPagesData[pageNum - 1].usedOcr = true;
-                        page.cleanup();
-                    }
-                } finally {
-                    canvas.width = 0;
-                    canvas.height = 0;
-                    try { await worker.terminate(); } catch (e) {}
-                    wActiveWorker = null;
-                    document.getElementById('wCancelBtn').classList.add('hidden');
-                }
-            }
-
-            const combined = wPagesData.map(p => (p.usedOcr && p.ocrText !== null ? p.ocrText : p.text) || '').join('\n\n--- SAYFA SONU ---\n\n').trim();
-            document.getElementById('wPreviewText').value = combined;
-            const lines = combined ? combined.split('\n') : [];
-            document.getElementById('wLineCount').textContent = lines.length.toLocaleString('tr-TR');
-            document.getElementById('wCharCount').textContent = combined.length.toLocaleString('tr-TR');
+            wTextPreview.value = cleaned;
+            document.getElementById('wCharInfo').textContent = cleaned.length.toLocaleString('tr-TR') + ' karakter';
+            document.getElementById('wResSource').textContent = file.name;
+            document.getElementById('wResLines').textContent = cleaned.split('\n').length.toLocaleString('tr-TR');
+            document.getElementById('wResSize').textContent = formatBytes(lastDocBlob.size);
 
             document.getElementById('wProgressBar').style.width = '100%';
             document.getElementById('wProgressPct').textContent = '100%';
             document.getElementById('wProgressWrap').classList.remove('show');
-            document.getElementById('wEditorWrap').classList.remove('hidden');
+            document.getElementById('wResultWrap').classList.remove('hidden');
+
+            triggerDownload(lastDocBlob, lastDocName);
+            showAlert('wAlert', 'success', `<strong>${escapeHtml(lastDocName)}</strong> indirildi. Alttaki pencerede metni inceleyebilir ve <strong>Metni Panoya Kopyala</strong> ile yapıştırabilirsiniz.`);
         } catch (err) {
-            console.error(err);
             document.getElementById('wProgressWrap').classList.remove('show');
-            document.getElementById('wEditorWrap').classList.remove('hidden');
-            showAlert('wAlert', 'error', 'Metin çıkarma hatası: ' + escapeHtml(err && err.message ? err.message : 'Bilinmeyen hata'));
-        } finally {
-            wIsBusy = false;
+            document.getElementById('wUploadWrap').classList.remove('hidden');
+            showAlert('wAlert', 'error', 'İşlem başarısız: ' + escapeHtml(err && err.message ? err.message : 'Bilinmeyen hata'));
         }
     }
-
-    function generateAndDownloadWord() {
-        hideAlert('wAlert');
-        const rawText = document.getElementById('wPreviewText').value;
-        if (!rawText || rawText.trim().length === 0) {
-            showAlert('wAlert', 'warning', 'Word belgesi oluşturmak için metin alanında içerik bulunmalıdır.');
-            return;
-        }
-
-        const fontFamily = document.getElementById('wFontFamily').value || 'Times New Roman';
-        const fontSize = document.getElementById('wFontSize').value || '11';
-
-        const lines = rawText.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n');
-        const bodyHtml = lines.map(line => {
-            const trimmed = line.trim();
-            if (trimmed === '--- SAYFA SONU ---') {
-                return '<br clear="all" style="page-break-before:always" />';
-            }
-            if (!trimmed) {
-                return '<p style="margin:0 0 6pt 0;">&nbsp;</p>';
-            }
-            return `<p style="margin:0 0 6pt 0; font-family:'${escapeHtml(fontFamily)}', serif; font-size:${escapeHtml(fontSize)}pt; line-height:1.35;">${escapeHtml(line)}</p>`;
-        }).join('\n');
-
-        const docHtml = `
-            <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                  xmlns:w="urn:schemas-microsoft-com:office:word"
-                  xmlns="http://www.w3.org/TR/REC-html40">
-            <head>
-                <meta charset="utf-8">
-                <title>${escapeHtml(wBaseName)}</title>
-                <style>
-                    @page { size: A4; margin: 2cm; }
-                    body { font-family: '${escapeHtml(fontFamily)}', serif; font-size: ${escapeHtml(fontSize)}pt; color: #000000; }
-                </style>
-            </head>
-            <body>
-                ${bodyHtml}
-            </body>
-            </html>
-        `;
-
-        const wordBlob = new Blob(['\ufeff', docHtml], { type: 'application/msword;charset=utf-8' });
-        const safeName = String(wBaseName || 'belge')
-            .replace(/[\\/:*?"<>|]+/g, '_')
-            .replace(/\.+$/g, '')
-            .trim() || 'belge';
-
-        triggerDownload(wordBlob, `${safeName}.doc`);
-        showAlert('wAlert', 'success', `<strong>${escapeHtml(safeName)}.doc</strong> oluşturuldu ve indirildi.`);
-    }
-
-    // Sayfa yüklendiğinde güvenli başlatma
-    window.addEventListener('error', function (event) {
-        if (event && event.message) {
-            console.error('Uygulama Hatası:', event.message);
-        }
-    });
 </script>
 </body>
 </html>
