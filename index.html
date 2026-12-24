@@ -109,7 +109,6 @@
     .module-card.accent-indigo::before { background-color: #4338ca; }
     .module-card.accent-rose::before { background-color: #be123c; }
 
-    /* 5. modülün geniş ekranda tam satır ortalı/dengeli görünmesi */
     .module-card.span-2 {
         grid-column: span 2;
     }
@@ -407,7 +406,7 @@
     <div class="hero-card">
         <div class="hero-title-group">
             <h1>HESAPLAMA PROGRAMLARI PORTALI</h1>
-            <p>Faiz, Taksitli Alacak, İlama Bağlı Borçlar, Serbest Meslek Makbuzu ve PDF Düzenleme Modülleri</p>
+            <p>PDF Düzenleme, Faiz, Taksitli Alacak, İlama Bağlı Borçlar ve Serbest Meslek Makbuzu Modülleri</p>
         </div>
         <div class="hero-actions">
             <button type="button" class="btn-header" onclick="openTaxSettingsModal()">
@@ -424,10 +423,21 @@
 
     <!-- MODÜL KARTLARI -->
     <div class="menu-grid">
-        <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
+        <a class="module-card accent-rose span-2" href="./PDF_Duzenleme_Programi.html">
             <div>
                 <span class="card-badge">1. MODÜL</span>
-                <h2 class="card-title">Faiz Hesaplama Programı</h2>
+                <h2 class="card-title">1. PDF Dosya Düzenleme Programı</h2>
+                <p class="card-desc">Bu modül PDF olan dosyalarınızın boyutunu küçültür, birden fazla PDF dosyanızı tek bir dosya olarak birleştirir; PDF dosyanızı metin dosyasına dönüştürür ve Word (.doc) belgesi olarak dışa aktarır. Tüm bu işlemler kurumsal güvenlik gereği herhangi bir sunucuya yüklenmeden yalnızca tarayıcınızda yerel olarak yapılır. Pencere kapandıktan sonra tüm bilgiler silinmiş olur.</p>
+            </div>
+            <div class="card-action">
+                <span>Programı Aç</span><span>&rarr;</span>
+            </div>
+        </a>
+
+        <a class="module-card" href="./Faiz_Hesaplama_Programi.html">
+            <div>
+                <span class="card-badge">2. MODÜL</span>
+                <h2 class="card-title">2. Faiz Hesaplama Programı</h2>
                 <p class="card-desc">Yasal, Gecikme Zammı, Tecil, Avans ve Reeskont faizlerini 360/365 gün esasına göre dönemsel kırılımlarla hesaplayın.</p>
             </div>
             <div class="card-action">
@@ -437,8 +447,8 @@
 
         <a class="module-card accent-green" href="./Taksitli_Alacak_Takip_Programi.html">
             <div>
-                <span class="card-badge">2. MODÜL</span>
-                <h2 class="card-title">Taksitli Alacak Takip Programı</h2>
+                <span class="card-badge">3. MODÜL</span>
+                <h2 class="card-title">3. Taksitli Alacak Takip Programı</h2>
                 <p class="card-desc">Önce faiz sonra anapara (TBK m.100) veya birlikte tahsilat yöntemleriyle taksitli borç takibi ve A4 raporlama yapın.</p>
             </div>
             <div class="card-action">
@@ -448,8 +458,8 @@
 
         <a class="module-card accent-amber" href="./Ilama_Bagli_Borclar_Programi.html">
             <div>
-                <span class="card-badge">3. MODÜL</span>
-                <h2 class="card-title">İlama Bağlı Borçlar Hesaplama Programı</h2>
+                <span class="card-badge">4. MODÜL</span>
+                <h2 class="card-title">4. İlama Bağlı Borçlar Hesaplama Programı</h2>
                 <p class="card-desc">Mahkeme ve icra dosyalarına ait alacak, faiz, serbest meslek makbuzu ve vergi borcu kesintilerini tek ekranda hesaplayın.</p>
             </div>
             <div class="card-action">
@@ -459,20 +469,9 @@
 
         <a class="module-card accent-indigo" href="./Serbest_Meslek_Makbuzu_Programi.html">
             <div>
-                <span class="card-badge">4. MODÜL</span>
-                <h2 class="card-title">Serbest Meslek Makbuzu Hesaplama</h2>
-                <p class="card-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
-            </div>
-            <div class="card-action">
-                <span>Programı Aç</span><span>&rarr;</span>
-            </div>
-        </a>
-
-        <a class="module-card accent-rose span-2" href="./PDF_Duzenleme_Programi.html">
-            <div>
                 <span class="card-badge">5. MODÜL</span>
-                <h2 class="card-title">PDF Dosya Düzenleme Programı</h2>
-                <p class="card-desc">Bu modül PDF olan dosyalarınızın boyutunu küçültür, birden fazla PDF dosyanızı tek bir dosya olarak birleştirir, PDF dosyalarınızı UDF formatına dönüştürür ve Word (.doc) belgesi olarak dışa aktarır. Tüm işlemler kurumsal güvenlik gereği tarayıcınızda yerel olarak yapılır.</p>
+                <h2 class="card-title">5. Serbest Meslek Makbuzu Hesaplama</h2>
+                <p class="card-desc">Karar ve icra vekalet ücretleri için KDV, stopaj, tevkifat ve işlenen faiz hesaplamalarını A4 baskı çıktısıyla alın.</p>
             </div>
             <div class="card-action">
                 <span>Programı Aç</span><span>&rarr;</span>
@@ -852,3 +851,4 @@
 </script>
 </body>
 </html>
+```[cite: 10]
