@@ -97,7 +97,7 @@
         .stat-box.highlight .stat-value { color: #166534; }
         .merge-list { list-style: none; padding: 0; margin: 12px 0 0 0; display: flex; flex-direction: column; gap: 8px; }
         .merge-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
-        .merge-item-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .merge-item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
         .doc-options { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; align-items: center; }
         .doc-field { display: flex; align-items: center; gap: 8px; }
         .doc-field label { font-size: 13px; font-weight: bold; color: #1f4e78; }
@@ -123,9 +123,16 @@
             font-weight: bold; display: flex; justify-content: space-between; align-items: center;
         }
         .center-modal-body { padding: 20px; font-size: 14px; line-height: 1.55; color: #1e293b; }
-        .center-modal-footer { padding: 12px 20px; background-color: #f1f5f9; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; }
+        .center-modal-footer { padding: 12px 20px; background-color: #f1f5f9; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; gap: 8px; }
         .btn-modal-ok { background-color: #1f4e78; color: #ffffff; border: none; border-radius: 4px; padding: 8px 22px; font-size: 13.5px; font-weight: bold; cursor: pointer; }
         .btn-modal-ok:hover { opacity: 0.92; }
+
+        /* PDF ÖNİZLEME MODALI */
+        .pdf-preview-dialog { max-width: 820px; max-height: 92vh; display: flex; flex-direction: column; }
+        .pdf-preview-body { padding: 14px; background: #e2e8f0; overflow: auto; display: flex; justify-content: center; align-items: flex-start; min-height: 360px; max-height: 70vh; }
+        #pdfPreviewCanvas { max-width: 100%; height: auto; background: #ffffff; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); border-radius: 4px; }
+        .pdf-preview-footer { justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .pdf-preview-nav { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: bold; color: #1f4e78; }
 
         @media (max-width: 768px) { .tab-bar, .preset-grid, .stats-grid { grid-template-columns: 1fr; } }
     </style>
@@ -311,6 +318,27 @@
     </div>
 </div>
 
+<!-- PDF ÖNİZLEME MODALI -->
+<div id="pdfPreviewModal" class="center-modal-overlay" onclick="if(event.target===this) closePdfPreview()">
+    <div class="center-modal-dialog pdf-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfPreviewTitle">
+        <div class="center-modal-header">
+            <span id="pdfPreviewTitle">PDF Önizleme</span>
+            <span style="cursor:pointer; font-size:20px;" onclick="closePdfPreview()">&times;</span>
+        </div>
+        <div class="pdf-preview-body">
+            <canvas id="pdfPreviewCanvas"></canvas>
+        </div>
+        <div class="center-modal-footer pdf-preview-footer">
+            <div class="pdf-preview-nav">
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfPrevBtn" onclick="changePreviewPage(-1)">&larr; Önceki</button>
+                <span id="pdfPreviewPageInfo">1 / 1</span>
+                <button type="button" class="btn btn-secondary btn-sm" id="pdfNextBtn" onclick="changePreviewPage(1)">Sonraki &rarr;</button>
+            </div>
+            <button type="button" class="btn-modal-ok" onclick="closePdfPreview()">Kapat</button>
+        </div>
+    </div>
+</div>
+
 <script>
     if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
@@ -319,7 +347,7 @@
     /* TEMEL KAYNAK KORUMA */
     document.addEventListener('contextmenu', e => { if (!e.target.closest('textarea')) e.preventDefault(); });
     document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeCenterModal();
+        if (e.key === 'Escape') { closeCenterModal(); closePdfPreview(); }
         if ((e.ctrlKey || e.metaKey) && ['u', 'U', 's', 'S'].includes(e.key)) e.preventDefault();
     });
 
@@ -413,8 +441,9 @@
     }
     function downloadCompressedPdf() { if (cBlob) triggerDownload(cBlob, cName); }
 
-    /* 2. BİRLEŞTİRME */
+    /* 2. BİRLEŞTİRME + ÖNİZLEME MODALI */
     let mFiles = [];
+    let previewPdfDoc = null, previewPageNum = 1;
     const mFileInput = document.getElementById('mFileInput');
     function openMergeFilePicker() {
         mFileInput.multiple = true;
@@ -445,6 +474,48 @@
         mFiles.splice(target, 0, item);
         renderMergeList();
     }
+    async function previewMergeFile(index) {
+        const item = mFiles[index];
+        if (!item || !window.pdfjsLib) return;
+        try {
+            previewPdfDoc = await pdfjsLib.getDocument({ data: await item.file.arrayBuffer() }).promise;
+            previewPageNum = 1;
+            document.getElementById('pdfPreviewTitle').textContent = 'Önizleme: ' + item.name;
+            document.getElementById('pdfPreviewModal').classList.add('show');
+            await renderPreviewPage(previewPageNum);
+        } catch (err) {
+            showCenterModal('Önizleme Hatası', 'Bu PDF dosyası önizlenemedi. Dosya bozuk veya şifreli olabilir.');
+        }
+    }
+    async function renderPreviewPage(num) {
+        if (!previewPdfDoc) return;
+        const page = await previewPdfDoc.getPage(num);
+        const vp = page.getViewport({ scale: 1.4 });
+        const canvas = document.getElementById('pdfPreviewCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = Math.floor(vp.width);
+        canvas.height = Math.floor(vp.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        page.cleanup();
+        document.getElementById('pdfPreviewPageInfo').textContent = `${num} / ${previewPdfDoc.numPages}`;
+        document.getElementById('pdfPrevBtn').disabled = num <= 1;
+        document.getElementById('pdfNextBtn').disabled = num >= previewPdfDoc.numPages;
+    }
+    function changePreviewPage(delta) {
+        if (!previewPdfDoc) return;
+        const next = previewPageNum + delta;
+        if (next < 1 || next > previewPdfDoc.numPages) return;
+        previewPageNum = next;
+        renderPreviewPage(previewPageNum);
+    }
+    function closePdfPreview() {
+        document.getElementById('pdfPreviewModal').classList.remove('show');
+        previewPdfDoc = null;
+        const canvas = document.getElementById('pdfPreviewCanvas');
+        if (canvas) { canvas.width = 0; canvas.height = 0; }
+    }
     function renderMergeList() {
         document.getElementById('mListWrap').classList.toggle('hidden', mFiles.length === 0);
         document.getElementById('mFileCountLabel').textContent = mFiles.length;
@@ -453,6 +524,7 @@
             <li class="merge-item">
                 <span>${i + 1}. ${escapeHtml(x.name)} (${x.pages} sf)</span>
                 <div class="merge-item-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="previewMergeFile(${i})" title="Belgeyi görüntüle">&#128065; Görüntüle</button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="moveMergeFile(${i}, -1)" ${i === 0 ? 'disabled' : ''} title="Yukarı taşı">&uarr;</button>
                     <button type="button" class="btn btn-secondary btn-sm" onclick="moveMergeFile(${i}, 1)" ${i === mFiles.length - 1 ? 'disabled' : ''} title="Aşağı taşı">&darr;</button>
                     <button type="button" class="btn btn-danger-outline btn-sm" onclick="mFiles.splice(${i},1);renderMergeList();" title="Kaldır">&#10005;</button>
