@@ -72,11 +72,12 @@
         .preset-radio:checked + .preset-label { border-color: #1f4e78; background-color: #eff6ff; }
         .btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-            padding: 11px 20px; border-radius: 6px; font-size: 14px; font-weight: bold;
-            cursor: pointer; border: 1px solid transparent; text-decoration: none;
+            padding: 11px 18px; border-radius: 6px; font-size: 13.5px; font-weight: bold;
+            cursor: pointer; border: 1px solid transparent; text-decoration: none; white-space: nowrap;
         }
         .btn:disabled { opacity: 0.55; cursor: not-allowed; }
         .btn-primary { background-color: #1f4e78; color: #ffffff; }
+        .btn-primary:hover:not(:disabled) { background-color: #163a5a; }
         .btn-success { background-color: #2e7d32; color: #ffffff; }
         .btn-danger { background-color: #dc2626; color: #ffffff; }
         .btn-danger:hover:not(:disabled) { background-color: #b91c1c; }
@@ -85,6 +86,7 @@
         .btn-sm { padding: 6px 10px; font-size: 12.5px; }
         .btn-full { width: 100%; }
         .action-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center; }
+        .action-row-equal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
         .progress-wrap { display: none; margin: 18px 0; padding: 16px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; }
         .progress-wrap.show { display: block; }
         .progress-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #1f4e78; margin-bottom: 8px; }
@@ -99,9 +101,7 @@
         .merge-list { list-style: none; padding: 0; margin: 12px 0 0 0; display: flex; flex-direction: column; gap: 8px; }
         .merge-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
         .merge-item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
-        .split-box {
-            padding: 18px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px;
-        }
+        .split-box { padding: 18px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px; }
         .split-label { display: block; font-size: 14px; font-weight: bold; color: #1f4e78; margin-bottom: 8px; }
         .split-range-input {
             width: 100%; height: 48px; padding: 0 14px; font-size: 16px; font-weight: 600;
@@ -116,17 +116,21 @@
             margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #eff6ff;
             border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13.5px; line-height: 1.5;
         }
-        .split-pages-highlight {
-            color: #dc2626; font-weight: 800; font-size: 15px;
-        }
-        .split-error-highlight {
-            color: #b91c1c; font-weight: 800;
-        }
+        .split-pages-highlight { color: #dc2626; font-weight: 800; font-size: 15px; }
+        .split-error-highlight { color: #b91c1c; font-weight: 800; }
         .split-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
-        .doc-options { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; align-items: center; }
-        .doc-field { display: flex; align-items: center; gap: 8px; }
-        .doc-field label { font-size: 13px; font-weight: bold; color: #1f4e78; }
-        .doc-field select { padding: 6px 10px; border: 1px solid #94a3b8; border-radius: 4px; background-color: #ffffff; font-size: 13px; font-weight: bold; }
+        .doc-options {
+            display: flex; flex-wrap: nowrap; gap: 10px; padding: 12px 14px;
+            background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px;
+            margin-bottom: 14px; align-items: center; overflow-x: auto;
+        }
+        .doc-field { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+        .doc-field label { font-size: 12.5px; font-weight: bold; color: #1f4e78; white-space: nowrap; }
+        .doc-field select {
+            height: 38px; padding: 0 8px; border: 1px solid #94a3b8; border-radius: 6px;
+            background-color: #ffffff; font-size: 12.5px; font-weight: bold;
+        }
+        .doc-action-btn { height: 38px; padding: 0 12px; font-size: 12.5px; flex-shrink: 0; }
         .text-preview-box { margin-top: 16px; border: 1px solid #cbd5e1; border-radius: 8px; background-color: #f8fafc; padding: 14px; }
         .text-preview-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; font-weight: bold; color: #1f4e78; }
         .text-preview-area { width: 100%; min-height: 220px; padding: 12px 14px; border: 1px solid #94a3b8; border-radius: 6px; background-color: #ffffff; font-size: 13.5px; line-height: 1.55; resize: vertical; }
@@ -171,8 +175,11 @@
         .pdf-preview-footer { justify-content: space-between; align-items: center; flex-wrap: wrap; }
         .pdf-preview-info { font-size: 13px; font-weight: bold; color: #1f4e78; }
 
+        @media (max-width: 900px) {
+            .doc-options { flex-wrap: wrap; }
+        }
         @media (max-width: 768px) {
-            .tab-bar, .preset-grid, .stats-grid { grid-template-columns: 1fr; }
+            .tab-bar, .preset-grid, .stats-grid, .action-row-equal { grid-template-columns: 1fr; }
         }
     </style>
 </head>
@@ -293,10 +300,10 @@
         <section id="panelWord" class="tab-panel">
             <div class="panel-header">
                 <h2>PDF Dosya Dönüştür (.doc) &amp; UYAP Görsel Kopya</h2>
-                <p>Word (.doc) indirin, metni panoya kopyalayın veya imzalı/taranmış PDF sayfasını görsel olarak panoya kopyalayıp UYAP Editör’e <strong>Ctrl+V</strong> ile yapıştırın.</p>
+                <p>Word (.doc) indirin, metni panoya kopyalayın veya seçili PDF sayfasını görsel olarak panoya kopyalayıp UYAP Editör’e <strong>Ctrl+V</strong> ile yapıştırın.</p>
             </div>
             <div class="alert-box alert-info">
-                <strong>UYAP İpucu:</strong> İmza/kaşe içeren taranmış belgelerde <strong>Görseli Panoya Kopyala</strong> butonuna basın, UYAP Editör’de boş sayfa açıp <strong>Ctrl+V</strong> ile yapıştırın ve kaydedin.
+                <strong>UYAP İpucu:</strong> İmza/kaşe içeren taranmış belgelerde <strong>Sayfa Bilgisi</strong> kutusundan sayfayı seçip <strong>Seçili Sayfayı Panoya Görsel Olarak Kopyala</strong> butonuna basın, UYAP Editör’de <strong>Ctrl+V</strong> ile yapıştırın.
             </div>
             <div id="wAlert" class="alert-box"></div>
             <div id="wUploadWrap">
@@ -307,10 +314,12 @@
                     <input type="file" id="wFileInput" class="hidden-input" accept="application/pdf,.pdf">
                 </label>
             </div>
-            <div class="doc-options" style="margin-top:14px;">
+            <div id="wOptionsWrap" class="doc-options hidden" style="margin-top:14px;">
                 <div class="doc-field"><label for="wFontFamily">Yazı Tipi:</label><select id="wFontFamily"><option value="Times New Roman" selected>Times New Roman</option><option value="Arial">Arial</option><option value="Calibri">Calibri</option></select></div>
                 <div class="doc-field"><label for="wFontSize">Boyut:</label><select id="wFontSize"><option value="10">10 pt</option><option value="11" selected>11 pt</option><option value="12">12 pt</option></select></div>
-                <div class="doc-field"><label for="wPageSelect">Görsel Sayfa:</label><select id="wPageSelect"><option value="1">Sayfa 1</option></select></div>
+                <div class="doc-field"><label for="wPageSelect">Sayfa Bilgisi:</label><select id="wPageSelect"><option value="1">1. sayfa</option></select></div>
+                <button type="button" id="wPreviewBtn" class="btn btn-primary doc-action-btn" onclick="previewWordSelectedPage()">&#128065; Önizleme</button>
+                <button type="button" id="wCopyAllImgBtn" class="btn btn-danger doc-action-btn" onclick="copySelectedPageImageToClipboard()">&#128444; Seçili Sayfayı Panoya Görsel Olarak Kopyala</button>
             </div>
             <div id="wProgressWrap" class="progress-wrap">
                 <div class="progress-top"><span id="wProgressText">İşleniyor...</span><span id="wProgressPct">0%</span></div>
@@ -322,13 +331,10 @@
                     <div class="stat-box"><div class="stat-label">Satır</div><div class="stat-value" id="wResLines">0</div></div>
                     <div class="stat-box highlight"><div class="stat-label">WORD Boyutu</div><div class="stat-value" id="wResSize">-</div></div>
                 </div>
-                <div class="action-row">
-                    <button type="button" class="btn btn-danger btn-full" onclick="copyPageImageToClipboard()">&#128444; Seçili Sayfayı Görsel Olarak Panoya Kopyala (UYAP Editör Ctrl+V)</button>
-                </div>
-                <div class="action-row">
-                    <button type="button" class="btn btn-success" style="flex:1;" onclick="downloadLastDoc()">&#11015; Word (.doc) İndir</button>
-                    <button type="button" class="btn btn-primary" style="flex:1;" onclick="copyCleanText()">&#128203; Metni Panoya Kopyala</button>
-                    <button type="button" class="btn btn-secondary" onclick="resetWord()">Yeni PDF</button>
+                <div class="action-row-equal">
+                    <button type="button" class="btn btn-success" onclick="downloadLastDoc()">&#11015; Word (.doc) İndir</button>
+                    <button type="button" class="btn btn-primary" onclick="copyCleanText()">&#128203; Metni Panoya Kopyala</button>
+                    <button type="button" class="btn btn-primary" onclick="resetWord()">Yeni PDF</button>
                 </div>
                 <div class="text-preview-box">
                     <div class="text-preview-header"><span>Dönüştürülen Dosya Metni</span><span id="wCharInfo">0 karakter</span></div>
@@ -407,7 +413,7 @@
     </div>
 </div>
 
-<!-- PDF ÖNİZLEME MODALI (TÜM SAYFALAR ALT ALTA, YUKARI-AŞAĞI KAYDIRMALI) -->
+<!-- PDF ÖNİZLEME MODALI -->
 <div id="pdfPreviewModal" class="center-modal-overlay" onclick="if(event.target===this) closePdfPreview()">
     <div class="center-modal-dialog pdf-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfPreviewTitle">
         <div class="center-modal-header">
@@ -529,9 +535,9 @@
     }
     function downloadCompressedPdf() { if (cBlob) triggerDownload(cBlob, cName); }
 
-    /* 2. BİRLEŞTİRME + ÖNİZLEME MODALI (TÜM SAYFALAR ALT ALTA) */
+    /* 2. BİRLEŞTİRME + ÖNİZLEME MODALI */
     let mFiles = [];
-    let previewPdfDoc = null, previewSessionId = 0, previewTotalPages = 0, previewLoading = false;
+    let previewPdfDoc = null, previewSessionId = 0, previewTotalPages = 0, previewLoading = false, previewSinglePageMode = false;
     const mFileInput = document.getElementById('mFileInput');
     function openMergeFilePicker() {
         mFileInput.multiple = true;
@@ -566,6 +572,7 @@
         const container = document.getElementById('pdfPreviewPages');
         const infoEl = document.getElementById('pdfPreviewPageInfo');
         if (!container || !infoEl || previewTotalPages < 1) return;
+        if (previewSinglePageMode) return;
         const wraps = Array.from(container.querySelectorAll('.pdf-preview-page-wrap'));
         if (wraps.length === 0) return;
 
@@ -588,17 +595,20 @@
             ? `Sayfa ${activePage} / ${previewTotalPages} (Yükleniyor...)`
             : `Sayfa ${activePage} / ${previewTotalPages}`;
     }
-    async function openPdfPreviewFromBuffer(name, buffer) {
+    async function openPdfPreviewFromBuffer(name, buffer, options = {}) {
         if (!window.pdfjsLib) return;
+        const singlePage = options.singlePage || null;
+        const initialPage = options.initialPage || 1;
         const currentSession = ++previewSessionId;
         const container = document.getElementById('pdfPreviewPages');
         const infoEl = document.getElementById('pdfPreviewPageInfo');
         container.innerHTML = '';
         container.scrollTop = 0;
         previewTotalPages = 0;
+        previewSinglePageMode = Boolean(singlePage);
         previewLoading = true;
         document.getElementById('pdfPreviewTitle').textContent = 'Önizleme: ' + name;
-        infoEl.textContent = 'Sayfalar yükleniyor...';
+        infoEl.textContent = 'Sayfa yükleniyor...';
         document.getElementById('pdfPreviewModal').classList.add('show');
 
         try {
@@ -607,12 +617,13 @@
             previewPdfDoc = pdfDoc;
             previewTotalPages = pdfDoc.numPages;
 
-            for (let num = 1; num <= pdfDoc.numPages; num++) {
-                if (currentSession !== previewSessionId) return;
-                infoEl.textContent = `Sayfa ${num} / ${pdfDoc.numPages} (Yükleniyor...)`;
+            if (singlePage) {
+                const num = Math.max(1, Math.min(pdfDoc.numPages, parseInt(singlePage, 10)));
+                infoEl.textContent = `Sayfa ${num} / ${pdfDoc.numPages}`;
 
                 const wrap = document.createElement('div');
                 wrap.className = 'pdf-preview-page-wrap';
+                wrap.dataset.page = String(num);
                 const label = document.createElement('div');
                 label.className = 'pdf-preview-page-label';
                 label.textContent = `Sayfa ${num} / ${pdfDoc.numPages}`;
@@ -632,6 +643,44 @@
                 ctx.fillRect(0, 0, canvas.width, canvas.height);
                 await page.render({ canvasContext: ctx, viewport: vp }).promise;
                 page.cleanup();
+                previewLoading = false;
+                return;
+            }
+
+            const targetPage = Math.max(1, Math.min(pdfDoc.numPages, parseInt(initialPage, 10)));
+            let scrolledToTarget = false;
+
+            for (let num = 1; num <= pdfDoc.numPages; num++) {
+                if (currentSession !== previewSessionId) return;
+                infoEl.textContent = `Sayfa ${num} / ${pdfDoc.numPages} (Yükleniyor...)`;
+
+                const wrap = document.createElement('div');
+                wrap.className = 'pdf-preview-page-wrap';
+                wrap.dataset.page = String(num);
+                const label = document.createElement('div');
+                label.className = 'pdf-preview-page-label';
+                label.textContent = `Sayfa ${num} / ${pdfDoc.numPages}`;
+                const canvas = document.createElement('canvas');
+                canvas.className = 'pdf-preview-page-canvas';
+
+                wrap.appendChild(label);
+                wrap.appendChild(canvas);
+                container.appendChild(wrap);
+
+                const page = await pdfDoc.getPage(num);
+                const vp = page.getViewport({ scale: 1.35 });
+                canvas.width = Math.floor(vp.width);
+                canvas.height = Math.floor(vp.height);
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                await page.render({ canvasContext: ctx, viewport: vp }).promise;
+                page.cleanup();
+
+                if (!scrolledToTarget && num === targetPage) {
+                    wrap.scrollIntoView({ behavior: 'auto', block: 'start' });
+                    scrolledToTarget = true;
+                }
             }
             if (currentSession === previewSessionId) {
                 previewLoading = false;
@@ -647,11 +696,12 @@
     async function previewMergeFile(index) {
         const item = mFiles[index];
         if (!item) return;
-        await openPdfPreviewFromBuffer(item.name, await item.file.arrayBuffer());
+        await openPdfPreviewFromBuffer(item.name, await item.file.arrayBuffer(), { initialPage: 1 });
     }
     function closePdfPreview() {
         previewSessionId++;
         previewLoading = false;
+        previewSinglePageMode = false;
         previewTotalPages = 0;
         document.getElementById('pdfPreviewModal').classList.remove('show');
         const container = document.getElementById('pdfPreviewPages');
@@ -700,11 +750,18 @@
         showAlert('mAlert', 'success', 'Birleştirilmiş PDF indirildi.');
     }
 
-    /* 3. DOSYA DÖNÜŞTÜR + GÖRSEL KOPYA */
-    let lastDocBlob = null, lastDocName = 'belge.doc', lastBaseName = 'belge', lastSourceFile = null;
+    /* 3. DOSYA DÖNÜŞTÜR + SEÇİLİ SAYFAYI GÖRSEL KOPYA */
+    let lastDocBlob = null, lastDocName = 'belge.doc', lastBaseName = 'belge', lastSourceFile = null, lastSourceBytes = null;
+    let wTotalPages = 0;
     const wTextPreview = document.getElementById('wTextPreview');
     document.getElementById('wFileInput').addEventListener('change', e => { if (e.target.files[0]) processPdfToWord(e.target.files[0]); });
     setupDropZone('wDropZone', f => processPdfToWord(f[0]));
+
+    async function previewWordSelectedPage() {
+        if (!lastSourceFile || !lastSourceBytes) return;
+        const pageNum = parseInt(document.getElementById('wPageSelect').value || '1', 10);
+        await openPdfPreviewFromBuffer(lastSourceFile.name, lastSourceBytes.slice(0), { singlePage: pageNum });
+    }
 
     function cleanExtractedText(raw) {
         return String(raw || '').replace(/\r\n/g, '\n').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').split('\n').map(l => l.trim()).filter(Boolean).join('\n');
@@ -713,45 +770,77 @@
         const body = text.split('\n').map(l => `<p style="font-family:'${escapeHtml(ff)}',serif;font-size:${escapeHtml(fs)}pt;">${escapeHtml(l)}</p>`).join('\n');
         return new Blob(['\ufeff', `<html><head><meta charset="utf-8"><title>${escapeHtml(title)}</title></head><body>${body}</body></html>`], { type: 'application/msword;charset=utf-8' });
     }
-    function resetWord() { lastDocBlob = null; lastSourceFile = null; wTextPreview.value = ''; document.getElementById('wFileInput').value = ''; hideAlert('wAlert'); document.getElementById('wResultWrap').classList.add('hidden'); document.getElementById('wUploadWrap').classList.remove('hidden'); }
+    function resetWord() {
+        lastDocBlob = null; lastSourceFile = null; lastSourceBytes = null;
+        wTotalPages = 0;
+        wTextPreview.value = '';
+        document.getElementById('wPageSelect').innerHTML = '<option value="1">1. sayfa</option>';
+        document.getElementById('wFileInput').value = '';
+        hideAlert('wAlert');
+        document.getElementById('wOptionsWrap').classList.add('hidden');
+        document.getElementById('wResultWrap').classList.add('hidden');
+        document.getElementById('wUploadWrap').classList.remove('hidden');
+    }
     function downloadLastDoc() { if (lastDocBlob) triggerDownload(lastDocBlob, lastDocName); }
     async function copyCleanText() {
         if (!wTextPreview.value.trim()) return;
         await navigator.clipboard.writeText(wTextPreview.value.trim());
         showCenterModal('Kopyalama Başarılı', 'Metin panoya kopyalandı. Şimdi UYAP Editör programını açıp Ctrl + V ile yapıştırarak işleminize devam edebilirsiniz.');
     }
-    async function copyPageImageToClipboard() {
-        if (!lastSourceFile || !window.pdfjsLib) return;
+    async function copySelectedPageImageToClipboard() {
+        if (!lastSourceBytes || !window.pdfjsLib || wTotalPages < 1) return;
         const pageNum = parseInt(document.getElementById('wPageSelect').value || '1', 10);
-        const pdfDoc = await pdfjsLib.getDocument({ data: await lastSourceFile.arrayBuffer() }).promise;
-        const page = await pdfDoc.getPage(pageNum);
-        const vp = page.getViewport({ scale: 2.0 });
-        const canvas = document.createElement('canvas');
-        canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
-        canvas.width = 0; canvas.height = 0; page.cleanup();
+        const btn = document.getElementById('wCopyAllImgBtn');
+        btn.disabled = true;
+        document.getElementById('wProgressWrap').classList.add('show');
+        setProgress('w', `${pageNum}. sayfa görsele dönüştürülüyor...`, 25);
 
-        if (navigator.clipboard && window.ClipboardItem && pngBlob) {
-            try {
-                await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
-                showCenterModal('Kopyalama Tamamlandı', 'Kopyalama işlemi gerçekleştirildi. Şimdi UYAP Editör programını açıp Ctrl + V ile sayfayı yapıştırarak işleminize devam edebilirsiniz.');
-                return;
-            } catch {}
+        try {
+            const pdfDoc = await pdfjsLib.getDocument({ data: lastSourceBytes.slice(0) }).promise;
+            const page = await pdfDoc.getPage(pageNum);
+            const vp = page.getViewport({ scale: 2.0 });
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.floor(vp.width);
+            canvas.height = Math.floor(vp.height);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            await page.render({ canvasContext: ctx, viewport: vp }).promise;
+            page.cleanup();
+
+            const pngBlob = await new Promise(res => canvas.toBlob(res, 'image/png'));
+            canvas.width = 0;
+            canvas.height = 0;
+            setProgress('w', 'Tamamlandı', 100);
+
+            if (navigator.clipboard && window.ClipboardItem && pngBlob) {
+                try {
+                    await navigator.clipboard.write([new ClipboardItem({ 'image/png': pngBlob })]);
+                    showCenterModal('Kopyalama Tamamlandı', `${pageNum}. sayfa görsel olarak panoya kopyalandı. Şimdi UYAP Editör’de Ctrl + V ile yapıştırabilirsiniz.`);
+                    return;
+                } catch {}
+            }
+
+            triggerDownload(pngBlob, `${lastBaseName}_sayfa_${pageNum}.png`);
+            showCenterModal('PNG İndirildi', `Tarayıcı pano yazımını engellediği için ${pageNum}. sayfa PNG olarak indirildi.`);
+        } catch (err) {
+            showCenterModal('Görsel Kopyalama Hatası', 'Sayfa görsele dönüştürülürken bir hata oluştu.');
+        } finally {
+            btn.disabled = false;
+            setTimeout(() => document.getElementById('wProgressWrap').classList.remove('show'), 500);
         }
-        triggerDownload(pngBlob, `${lastBaseName}_sayfa_${pageNum}.png`);
-        showCenterModal('PNG İndirildi', 'Tarayıcı pano görsel yazımını engelledi; PNG indirildi. UYAP Editör programını açıp görseli yapıştırarak veya sürükleyerek devam edebilirsiniz.');
     }
     async function processPdfToWord(file) {
-        hideAlert('wAlert'); lastSourceFile = file;
+        hideAlert('wAlert');
+        lastSourceFile = file;
+        lastSourceBytes = await file.arrayBuffer();
         document.getElementById('wUploadWrap').classList.add('hidden');
         document.getElementById('wProgressWrap').classList.add('show');
         setProgress('w', 'PDF okunuyor...', 5);
-        const pdfDoc = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+        const pdfDoc = await pdfjsLib.getDocument({ data: lastSourceBytes.slice(0) }).promise;
+        wTotalPages = pdfDoc.numPages;
         const sel = document.getElementById('wPageSelect');
-        sel.innerHTML = Array.from({ length: pdfDoc.numPages }, (_, i) => `<option value="${i + 1}">Sayfa ${i + 1}</option>`).join('');
+        sel.innerHTML = Array.from({ length: pdfDoc.numPages }, (_, i) => `<option value="${i + 1}">${i + 1}. sayfa</option>`).join('');
 
         let text = '';
         for (let i = 1; i <= pdfDoc.numPages; i++) {
@@ -785,6 +874,7 @@
         document.getElementById('wResSize').textContent = formatBytes(lastDocBlob.size);
         setProgress('w', 'Tamamlandı', 100);
         document.getElementById('wProgressWrap').classList.remove('show');
+        document.getElementById('wOptionsWrap').classList.remove('hidden');
         document.getElementById('wResultWrap').classList.remove('hidden');
         showAlert('wAlert', 'success', `<strong>${escapeHtml(lastDocName)}</strong> hazır. İndirmek için aşağıdaki <strong>Word (.doc) İndir</strong> butonuna tıklayabilirsiniz.`);
     }
@@ -796,7 +886,7 @@
 
     async function previewSplitFile() {
         if (!sFile || !sBytes) return;
-        await openPdfPreviewFromBuffer(sFile.name, sBytes.slice(0));
+        await openPdfPreviewFromBuffer(sFile.name, sBytes.slice(0), { initialPage: 1 });
     }
 
     function parseSplitPageRanges(expr, maxPages) {
