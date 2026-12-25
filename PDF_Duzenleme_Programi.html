@@ -31,11 +31,11 @@
             display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
         }
         .btn-back:hover { background-color: rgba(255, 255, 255, 0.28); }
-        .tab-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .tab-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 16px; }
         .tab-btn {
             background-color: #ffffff; color: #334155; border: 1px solid #cfd8e3; border-radius: 8px;
-            padding: 13px 14px; font-size: 14px; font-weight: bold; cursor: pointer;
-            display: flex; align-items: center; justify-content: center; gap: 8px;
+            padding: 13px 12px; font-size: 13.5px; font-weight: bold; cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
         }
         .tab-btn.active { background-color: #1f4e78; color: #ffffff; border-color: #163a5a; }
         .card { background: #ffffff; border: 1px solid #cfd8e3; border-radius: 10px; padding: 24px; box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05); }
@@ -65,6 +65,7 @@
             display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;
             padding: 12px 14px; background-color: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 18px;
         }
+        .file-summary-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
         .preset-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
         .preset-radio { position: absolute; opacity: 0; pointer-events: none; }
         .preset-label { display: flex; flex-direction: column; gap: 6px; padding: 14px; border: 2px solid #cbd5e1; border-radius: 8px; cursor: pointer; height: 100%; }
@@ -98,6 +99,30 @@
         .merge-list { list-style: none; padding: 0; margin: 12px 0 0 0; display: flex; flex-direction: column; gap: 8px; }
         .merge-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; }
         .merge-item-actions { display: flex; gap: 6px; flex-shrink: 0; flex-wrap: wrap; }
+        .split-box {
+            padding: 18px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 16px;
+        }
+        .split-label { display: block; font-size: 14px; font-weight: bold; color: #1f4e78; margin-bottom: 8px; }
+        .split-range-input {
+            width: 100%; height: 48px; padding: 0 14px; font-size: 16px; font-weight: 600;
+            color: #0f172a; background: #ffffff; border: 1.5px solid #94a3b8; border-radius: 6px;
+        }
+        .split-range-input:focus { outline: none; border-color: #1f4e78; box-shadow: 0 0 0 3px rgba(31, 78, 120, 0.14); }
+        .split-meta-row {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+            margin-top: 10px; font-size: 12.5px; color: #475569;
+        }
+        .split-preview-chip {
+            margin-top: 10px; padding: 10px 12px; border-radius: 6px; background: #eff6ff;
+            border: 1px solid #bfdbfe; color: #1e3a8a; font-size: 13.5px; line-height: 1.5;
+        }
+        .split-pages-highlight {
+            color: #dc2626; font-weight: 800; font-size: 15px;
+        }
+        .split-error-highlight {
+            color: #b91c1c; font-weight: 800;
+        }
+        .split-quick-btns { display: flex; gap: 6px; flex-wrap: wrap; }
         .doc-options { display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 14px; background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; margin-bottom: 14px; align-items: center; }
         .doc-field { display: flex; align-items: center; gap: 8px; }
         .doc-field label { font-size: 13px; font-weight: bold; color: #1f4e78; }
@@ -146,7 +171,9 @@
         .pdf-preview-footer { justify-content: space-between; align-items: center; flex-wrap: wrap; }
         .pdf-preview-info { font-size: 13px; font-weight: bold; color: #1f4e78; }
 
-        @media (max-width: 768px) { .tab-bar, .preset-grid, .stats-grid { grid-template-columns: 1fr; } }
+        @media (max-width: 768px) {
+            .tab-bar, .preset-grid, .stats-grid { grid-template-columns: 1fr; }
+        }
     </style>
 </head>
 <body>
@@ -166,6 +193,7 @@
         <button type="button" class="tab-btn active" id="tabBtnCompress" onclick="switchTab('compress')">1. PDF Küçültme</button>
         <button type="button" class="tab-btn" id="tabBtnMerge" onclick="switchTab('merge')">2. PDF Birleştirme</button>
         <button type="button" class="tab-btn" id="tabBtnWord" onclick="switchTab('word')">3. PDF Dosya Dönüştür</button>
+        <button type="button" class="tab-btn" id="tabBtnSplit" onclick="switchTab('split')">4. PDF Sayfa Ayır</button>
     </nav>
 
     <main class="card">
@@ -308,6 +336,55 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEKME 4: PDF SAYFA AYIR (ARALIK + TEK SAYFA) -->
+        <section id="panelSplit" class="tab-panel">
+            <div class="panel-header">
+                <h2>PDF Sayfa Ayırma</h2>
+                <p>Aralık ve tek sayfa numaralarını virgülle ayırarak yazın; seçilen sayfalar tek bir PDF olarak indirilsin.</p>
+            </div>
+            <div id="sAlert" class="alert-box"></div>
+            <div id="sUploadWrap">
+                <label for="sFileInput" id="sDropZone" class="drop-zone">
+                    <div class="drop-zone-icon">&#9986;</div>
+                    <div class="drop-zone-title">Sayfaları ayrılacak PDF dosyasını buraya sürükleyin</div>
+                    <div class="drop-zone-sub">veya bilgisayarınızdan <span>dosya seçmek için tıklayın</span></div>
+                    <input type="file" id="sFileInput" class="hidden-input" accept="application/pdf,.pdf">
+                </label>
+            </div>
+            <div id="sConfigWrap" class="hidden">
+                <div class="file-summary-bar">
+                    <div>
+                        <strong id="sFileName">-</strong><br>
+                        <small>Boyut: <span id="sFileSize">-</span> &bull; Toplam Sayfa: <span id="sPageCount">-</span></small>
+                    </div>
+                    <div class="file-summary-actions">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="previewSplitFile()">&#128065; Görüntüle</button>
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="resetSplit()">Dosya Değiştir</button>
+                    </div>
+                </div>
+                <div class="split-box">
+                    <label for="sRangeInput" class="split-label">Ayırılacak Sayfa Aralıkları / Numaraları</label>
+                    <input type="text" id="sRangeInput" class="split-range-input" placeholder="Örnek: 1-8,20,35,42-50,62" oninput="updateSplitPreview()">
+                    <div class="split-meta-row">
+                        <span>Tire ile aralık (<strong>1-8</strong>), virgülle tek sayfa (<strong>20,35,62</strong>) yazabilirsiniz.</span>
+                        <div class="split-quick-btns">
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="appendSplitToken('1')">İlk Sayfa</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="appendSplitLastPage()">Son Sayfa</button>
+                            <button type="button" class="btn btn-secondary btn-sm" onclick="clearSplitRange()">Temizle</button>
+                        </div>
+                    </div>
+                    <div id="sPreviewChip" class="split-preview-chip">Henüz sayfa seçilmedi.</div>
+                </div>
+                <div id="sProgressWrap" class="progress-wrap">
+                    <div class="progress-top"><span id="sProgressText">Hazırlanıyor...</span><span id="sProgressPct">0%</span></div>
+                    <div class="progress-track"><div id="sProgressBar" class="progress-fill"></div></div>
+                </div>
+                <div class="action-row">
+                    <button type="button" id="sStartBtn" class="btn btn-primary btn-full" onclick="startSplit()">&#9986; Seçilen Sayfaları Ayır ve İndir</button>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="portal-footer">
@@ -330,14 +407,14 @@
     </div>
 </div>
 
-<!-- PDF ÖNİZLEME MODALI (TÜM SAYFALAR) -->
+<!-- PDF ÖNİZLEME MODALI (TÜM SAYFALAR ALT ALTA, YUKARI-AŞAĞI KAYDIRMALI) -->
 <div id="pdfPreviewModal" class="center-modal-overlay" onclick="if(event.target===this) closePdfPreview()">
     <div class="center-modal-dialog pdf-preview-dialog" role="dialog" aria-modal="true" aria-labelledby="pdfPreviewTitle">
         <div class="center-modal-header">
             <span id="pdfPreviewTitle">PDF Önizleme</span>
             <span style="cursor:pointer; font-size:20px;" onclick="closePdfPreview()">&times;</span>
         </div>
-        <div class="pdf-preview-body" id="pdfPreviewPages"></div>
+        <div class="pdf-preview-body" id="pdfPreviewPages" onscroll="updatePreviewCurrentPage()"></div>
         <div class="center-modal-footer pdf-preview-footer">
             <span class="pdf-preview-info" id="pdfPreviewPageInfo">Yükleniyor...</span>
             <button type="button" class="btn-modal-ok" onclick="closePdfPreview()">Kapat</button>
@@ -391,7 +468,12 @@
         z.addEventListener('drop', ev => { if (ev.dataTransfer.files.length) onFiles(ev.dataTransfer.files); });
     }
     function switchTab(k) {
-        const map = { compress: ['tabBtnCompress', 'panelCompress'], merge: ['tabBtnMerge', 'panelMerge'], word: ['tabBtnWord', 'panelWord'] };
+        const map = {
+            compress: ['tabBtnCompress', 'panelCompress'],
+            merge: ['tabBtnMerge', 'panelMerge'],
+            word: ['tabBtnWord', 'panelWord'],
+            split: ['tabBtnSplit', 'panelSplit']
+        };
         Object.keys(map).forEach(x => {
             const [b, p] = map[x], on = x === k;
             document.getElementById(b).classList.toggle('active', on);
@@ -449,7 +531,7 @@
 
     /* 2. BİRLEŞTİRME + ÖNİZLEME MODALI (TÜM SAYFALAR ALT ALTA) */
     let mFiles = [];
-    let previewPdfDoc = null, previewSessionId = 0;
+    let previewPdfDoc = null, previewSessionId = 0, previewTotalPages = 0, previewLoading = false;
     const mFileInput = document.getElementById('mFileInput');
     function openMergeFilePicker() {
         mFileInput.multiple = true;
@@ -480,26 +562,54 @@
         mFiles.splice(target, 0, item);
         renderMergeList();
     }
-    async function previewMergeFile(index) {
-        const item = mFiles[index];
-        if (!item || !window.pdfjsLib) return;
+    function updatePreviewCurrentPage() {
+        const container = document.getElementById('pdfPreviewPages');
+        const infoEl = document.getElementById('pdfPreviewPageInfo');
+        if (!container || !infoEl || previewTotalPages < 1) return;
+        const wraps = Array.from(container.querySelectorAll('.pdf-preview-page-wrap'));
+        if (wraps.length === 0) return;
+
+        const containerRect = container.getBoundingClientRect();
+        const midY = containerRect.top + containerRect.height * 0.45;
+        let activePage = 1;
+        let bestDist = Infinity;
+
+        wraps.forEach((wrap, idx) => {
+            const r = wrap.getBoundingClientRect();
+            const center = r.top + r.height / 2;
+            const dist = Math.abs(center - midY);
+            if (dist < bestDist) {
+                bestDist = dist;
+                activePage = idx + 1;
+            }
+        });
+
+        infoEl.textContent = previewLoading
+            ? `Sayfa ${activePage} / ${previewTotalPages} (Yükleniyor...)`
+            : `Sayfa ${activePage} / ${previewTotalPages}`;
+    }
+    async function openPdfPreviewFromBuffer(name, buffer) {
+        if (!window.pdfjsLib) return;
         const currentSession = ++previewSessionId;
         const container = document.getElementById('pdfPreviewPages');
         const infoEl = document.getElementById('pdfPreviewPageInfo');
         container.innerHTML = '';
         container.scrollTop = 0;
-        document.getElementById('pdfPreviewTitle').textContent = 'Önizleme: ' + item.name;
+        previewTotalPages = 0;
+        previewLoading = true;
+        document.getElementById('pdfPreviewTitle').textContent = 'Önizleme: ' + name;
         infoEl.textContent = 'Sayfalar yükleniyor...';
         document.getElementById('pdfPreviewModal').classList.add('show');
 
         try {
-            const pdfDoc = await pdfjsLib.getDocument({ data: await item.file.arrayBuffer() }).promise;
+            const pdfDoc = await pdfjsLib.getDocument({ data: buffer }).promise;
             if (currentSession !== previewSessionId) return;
             previewPdfDoc = pdfDoc;
+            previewTotalPages = pdfDoc.numPages;
 
             for (let num = 1; num <= pdfDoc.numPages; num++) {
                 if (currentSession !== previewSessionId) return;
-                infoEl.textContent = `Yükleniyor: ${num} / ${pdfDoc.numPages} sayfa`;
+                infoEl.textContent = `Sayfa ${num} / ${pdfDoc.numPages} (Yükleniyor...)`;
 
                 const wrap = document.createElement('div');
                 wrap.className = 'pdf-preview-page-wrap';
@@ -524,7 +634,8 @@
                 page.cleanup();
             }
             if (currentSession === previewSessionId) {
-                infoEl.textContent = `Toplam ${pdfDoc.numPages} sayfa`;
+                previewLoading = false;
+                updatePreviewCurrentPage();
             }
         } catch (err) {
             if (currentSession === previewSessionId) {
@@ -533,8 +644,15 @@
             }
         }
     }
+    async function previewMergeFile(index) {
+        const item = mFiles[index];
+        if (!item) return;
+        await openPdfPreviewFromBuffer(item.name, await item.file.arrayBuffer());
+    }
     function closePdfPreview() {
         previewSessionId++;
+        previewLoading = false;
+        previewTotalPages = 0;
         document.getElementById('pdfPreviewModal').classList.remove('show');
         const container = document.getElementById('pdfPreviewPages');
         if (container) {
@@ -669,6 +787,166 @@
         document.getElementById('wProgressWrap').classList.remove('show');
         document.getElementById('wResultWrap').classList.remove('hidden');
         showAlert('wAlert', 'success', `<strong>${escapeHtml(lastDocName)}</strong> hazır. İndirmek için aşağıdaki <strong>Word (.doc) İndir</strong> butonuna tıklayabilirsiniz.`);
+    }
+
+    /* 4. PDF SAYFA AYIR (ARALIK + TEK SAYFA) */
+    let sFile = null, sBytes = null, sTotalPages = 0;
+    document.getElementById('sFileInput').addEventListener('change', e => { if (e.target.files[0]) handleSplitFile(e.target.files[0]); });
+    setupDropZone('sDropZone', f => handleSplitFile(f[0]));
+
+    async function previewSplitFile() {
+        if (!sFile || !sBytes) return;
+        await openPdfPreviewFromBuffer(sFile.name, sBytes.slice(0));
+    }
+
+    function parseSplitPageRanges(expr, maxPages) {
+        const tokens = String(expr || '').split(',').map(t => t.trim()).filter(Boolean);
+        const pages = [];
+        const errors = [];
+
+        for (const token of tokens) {
+            const rangeMatch = token.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+            if (rangeMatch) {
+                const start = Number(rangeMatch[1]);
+                const end = Number(rangeMatch[2]);
+                if (start < 1 || end < 1 || start > maxPages || end > maxPages || start > end) {
+                    errors.push(token);
+                    continue;
+                }
+                for (let n = start; n <= end; n++) {
+                    if (!pages.includes(n)) pages.push(n);
+                }
+                continue;
+            }
+
+            if (/^\d+$/.test(token)) {
+                const n = Number(token);
+                if (n < 1 || n > maxPages) {
+                    errors.push(token);
+                    continue;
+                }
+                if (!pages.includes(n)) pages.push(n);
+                continue;
+            }
+
+            errors.push(token);
+        }
+
+        return { pages, errors };
+    }
+
+    function updateSplitPreview() {
+        const chip = document.getElementById('sPreviewChip');
+        const expr = document.getElementById('sRangeInput').value;
+        if (!sTotalPages) return;
+        if (!expr.trim()) {
+            chip.textContent = 'Henüz sayfa seçilmedi.';
+            return;
+        }
+        const { pages, errors } = parseSplitPageRanges(expr, sTotalPages);
+        if (errors.length > 0) {
+            chip.innerHTML = `Geçersiz ifade: <span class="split-error-highlight">${escapeHtml(errors.join(', '))}</span> (1–${sTotalPages} arası kullanın)`;
+            return;
+        }
+        chip.innerHTML = `<strong>${pages.length} sayfa seçildi:</strong> <span class="split-pages-highlight">${pages.join(', ')}</span>`;
+    }
+
+    function appendSplitToken(token) {
+        const inp = document.getElementById('sRangeInput');
+        const cur = inp.value.trim();
+        inp.value = cur ? `${cur}, ${token}` : token;
+        updateSplitPreview();
+    }
+
+    function appendSplitLastPage() {
+        if (sTotalPages > 0) appendSplitToken(String(sTotalPages));
+    }
+
+    function clearSplitRange() {
+        document.getElementById('sRangeInput').value = '';
+        updateSplitPreview();
+    }
+
+    async function handleSplitFile(file) {
+        hideAlert('sAlert');
+        try {
+            const bytes = await file.arrayBuffer();
+            const doc = await PDFLib.PDFDocument.load(bytes, { ignoreEncryption: true });
+            sFile = file;
+            sBytes = bytes;
+            sTotalPages = doc.getPageCount();
+            document.getElementById('sFileName').textContent = file.name;
+            document.getElementById('sFileSize').textContent = formatBytes(file.size);
+            document.getElementById('sPageCount').textContent = sTotalPages + ' sayfa';
+            document.getElementById('sRangeInput').value = '';
+            updateSplitPreview();
+            document.getElementById('sUploadWrap').classList.add('hidden');
+            document.getElementById('sConfigWrap').classList.remove('hidden');
+            document.getElementById('sProgressWrap').classList.remove('show');
+        } catch (err) {
+            showAlert('sAlert', 'error', 'PDF dosyası okunamadı. Dosya bozuk veya şifreli olabilir.');
+        }
+    }
+
+    function resetSplit() {
+        sFile = null; sBytes = null; sTotalPages = 0;
+        document.getElementById('sFileInput').value = '';
+        document.getElementById('sRangeInput').value = '';
+        document.getElementById('sPreviewChip').textContent = 'Henüz sayfa seçilmedi.';
+        hideAlert('sAlert');
+        document.getElementById('sProgressWrap').classList.remove('show');
+        document.getElementById('sConfigWrap').classList.add('hidden');
+        document.getElementById('sUploadWrap').classList.remove('hidden');
+    }
+
+    async function startSplit() {
+        if (!sFile || !sBytes || sTotalPages < 1) return;
+        hideAlert('sAlert');
+
+        const expr = document.getElementById('sRangeInput').value.trim();
+        if (!expr) {
+            showAlert('sAlert', 'warning', 'Lütfen ayrılacak sayfa numaralarını veya aralıklarını yazın (örneğin: 1-8,20,35,42-50,62).');
+            return;
+        }
+
+        const { pages, errors } = parseSplitPageRanges(expr, sTotalPages);
+        if (errors.length > 0) {
+            showAlert('sAlert', 'warning', `Geçersiz ifade: ${escapeHtml(errors.join(', '))}. 1 ile ${sTotalPages} arasında sayfa veya aralık yazın.`);
+            return;
+        }
+        if (pages.length === 0) {
+            showAlert('sAlert', 'warning', 'Geçerli sayfa bulunamadı.');
+            return;
+        }
+
+        const btn = document.getElementById('sStartBtn');
+        btn.disabled = true;
+        document.getElementById('sProgressWrap').classList.add('show');
+        setProgress('s', 'Sayfalar ayrılıyor...', 10);
+
+        try {
+            const srcDoc = await PDFLib.PDFDocument.load(sBytes, { ignoreEncryption: true });
+            const outDoc = await PDFLib.PDFDocument.create();
+            const indices = pages.map(n => n - 1);
+            const copied = await outDoc.copyPages(srcDoc, indices);
+            copied.forEach((page, idx) => {
+                outDoc.addPage(page);
+                setProgress('s', `Sayfa ${pages[idx]} eklendi...`, 20 + ((idx + 1) / copied.length) * 70);
+            });
+
+            const outBytes = await outDoc.save();
+            const baseName = sFile.name.replace(/\.pdf$/i, '').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'belge';
+            const outName = `${baseName}_ayrilan_sayfalar.pdf`;
+            triggerDownload(new Blob([outBytes], { type: 'application/pdf' }), outName);
+
+            setProgress('s', 'Tamamlandı', 100);
+            showAlert('sAlert', 'success', `<strong>${escapeHtml(outName)}</strong> indirildi. (${pages.length} sayfa: ${pages.join(', ')})`);
+        } catch (err) {
+            showAlert('sAlert', 'error', 'Sayfa ayırma sırasında bir hata oluştu.');
+        } finally {
+            btn.disabled = false;
+            setTimeout(() => document.getElementById('sProgressWrap').classList.remove('show'), 700);
+        }
     }
 </script>
 </body>
